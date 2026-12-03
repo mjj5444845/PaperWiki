@@ -138,6 +138,19 @@ class LinkReviewTests(unittest.TestCase):
         self.assertEqual(len(c['link_changes']), 1)
         self.assertEqual(c['link_changes'][0]['name'], 'Target')
 
+    def test_wrapping_block_markers_is_not_pure_navigation(self):
+        for visible in ('# Heading', '## Heading', '1. item', '1) item', '- item', '+ item', '---', '===', '~~~'):
+            with self.subTest(visible=visible):
+                before = dict(self.pages, **{self.path: page(visible)})
+                after = self.proposed('[[Target|'+visible+']]')
+                self.assertNotIn(self.path, self.classify(before=before, after=after)['link_pages'])
+
+    def test_label_boundary_whitespace_cannot_change_block_or_hardbreak(self):
+        for visible in ('    Target', 'Target  '):
+            before = dict(self.pages, **{self.path: page(visible)})
+            after = self.proposed('[[Target|'+visible+']]')
+            self.assertNotIn(self.path, self.classify(before=before, after=after)['link_pages'])
+
     def test_existing_effective_link_unchanged_must_not_be_removed(self):
         before = dict(self.pages, **{self.path: page('[[Other]]; A Target mechanism.')})
         after = self.proposed('[[Other]]; A [[Target]] mechanism.')
@@ -283,6 +296,39 @@ class LinkReviewTests(unittest.TestCase):
         c = self.classify(before=pages, after=pages, before_reg=old_reg)
         self.assertNotIn(self.path, c['link_pages'])
         self.assertIn('metadata link binding changed', c['excluded'][self.path])
+        self.assertIn(self.path, c['requires_full_review'])
+
+    def test_protected_literal_activation_is_conservative_full_review(self):
+        pages = dict(self.pages, **{self.path: page('`[[Target]]`')})
+        old_reg = {'entities': [self.old, self.other]}
+        c = self.classify(before=pages, after=pages, before_reg=old_reg)
+        self.assertNotIn(self.path, c['link_pages'])
+        self.assertIn(self.path, c['requires_full_review'])
+
+    def test_body_activation_already_link_reviewed_not_double_full_reviewed(self):
+        pages = dict(self.pages, **{self.path: page('A [[Target]] mechanism.')})
+        old_reg = {'entities': [self.old, self.other]}
+        c = self.classify(before=pages, after=pages, before_reg=old_reg)
+        self.assertIn(self.path, c['link_pages'])
+        self.assertNotIn(self.path, c['requires_full_review'])
+
+    def test_unsupported_activation_cannot_vanish_from_review(self):
+        pages = dict(self.pages, **{self.path: page('A [[Target|*emphasized*]] mechanism.')})
+        old_reg = {'entities': [self.old, self.other]}
+        c = self.classify(before=pages, after=pages, before_reg=old_reg)
+        self.assertNotIn(self.path, c['link_pages'])
+        self.assertIn(self.path, c['requires_full_review'])
+
+    def test_ambiguous_registry_demands_full_review_of_all_old_pages(self):
+        reg = copy.deepcopy(self.reg)
+        reg['entities'][2]['aliases'] = ['Target']
+        c = self.classify(after=self.proposed(), after_reg=reg)
+        self.assertEqual(set(c['requires_full_review']), set(self.pages))
+
+    def test_unregistered_unchanged_index_does_not_enter_article_review(self):
+        pages = dict(self.pages, **{'index.md': '# Site index\n'})
+        c = self.classify(before=pages, after=pages)
+        self.assertNotIn('index.md', c['requires_full_review'])
 
     def test_protected_literal_tokens_never_submitted(self):
         before = dict(self.pages, **{self.path: page('```\n[[Other]]\n```\n\nA Target mechanism.')})

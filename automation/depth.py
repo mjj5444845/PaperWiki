@@ -237,8 +237,9 @@ class Pipeline:
         link_changes = classify_link_only_changes(before, old_reg, current, reg,
                           primary_path=paper['markdown_path']) if old_reg else None
         link_paths = set(link_changes['link_pages']) if link_changes else set()
+        requires_full = set(link_changes.get('requires_full_review', [])) if link_changes else set()
         candidates = {p: text for p, text in current.items()
-                      if (p not in before or text != before[p]) and p not in link_paths}
+                      if (p not in before or text != before[p] or p in requires_full) and p not in link_paths}
         if paper['markdown_path'] not in candidates: raise NeedsReview('缺少候选论文页')
         # Old field renderer may only propose registry links/metadata. No generated paragraph can publish.
         draft = self.stage('depth-writing', ARTICLE,
@@ -322,7 +323,9 @@ class Pipeline:
         def check_one(path, text):
             child = Pipeline(self.runner, self.job/'factcheck-pages'/Path(path).stem,
                              images=self.images)
-            result = child._factcheck_page(work, paper, pages, {path: text}, external_sources)
+            scoped_sources = [source for source in external_sources
+                if source['url'] in text or not any(source['url'] in body for body in final.values())]
+            result = child._factcheck_page(work, paper, pages, {path: text}, scoped_sources)
             # A malformed or missing per-page verdict cannot disappear in aggregation.
             if not exact_ids(result['coverage'], 'path', [path]):
                 raise NeedsReview('逐页事实核对未完整覆盖：'+path)
@@ -364,6 +367,8 @@ class Pipeline:
         paths=list(final)
         lookup={name.casefold():e for e in reg['entities'] for name in [e['canonical_name']]+e['aliases']}
         related_ids={paper['id']}
+        related_ids.update(e['id'] for e in reg['entities']
+                           if e['type']=='论文' and e.get('markdown_path') in final)
         for text in final.values():
             for name in re.findall(r'\[\[([^\n]+?)\]\]',text):
                 e=lookup.get(name.split('|')[0].casefold())

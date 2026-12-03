@@ -230,6 +230,14 @@ def _tokens(body):
         visible = label if separator else name
         if not name or not visible or (marker and not anchor):
             raise ValueError('empty wiki-link target/label/anchor')
+        if visible != visible.strip():
+            raise ValueError('wiki-link label has boundary whitespace')
+        prefix = body[body.rfind('\n', 0, match.start())+1:match.start()]
+        if not prefix.strip() and re.match(
+                r'(?:#{1,6}(?:\s|$)|\d+[.)](?:\s|$)|[-+](?:\s|$)|-{3,}$|={3,}$|~{3,})', visible):
+            # An entire heading/list/rule/fence enclosed in a link renders as a
+            # different block even though its source-visible unwrapping is equal.
+            raise ValueError('wiki-link label could change Markdown block structure')
         tokens.append(dict(start=match.start(), end=match.end(), raw=match[0],
                            name=name, anchor=anchor if marker else '', label=visible))
     # Literal code / reference links may still contain wiki syntax in rendered
@@ -326,6 +334,21 @@ def _metadata_binding_change(metadata, source_id, old_registry, new_registry):
     return False
 
 
+def _coarse_binding_changes(text, source_id, old_registry, new_registry):
+    """Whole-file guard includes YAML and protected/unsupported literal syntax.
+
+    A false positive in code costs a full review. A newly active old link must
+    never disappear just because strict source parsing excluded its page.
+    """
+    for match in re.finditer(r'\[\[([^\n]+?)\]\]', text):
+        target = html.unescape(match[1]).partition('|')[0]
+        name, _, anchor = target.partition('#')
+        token = {'name': name.strip(), 'anchor': anchor}
+        if _binding(token, source_id, old_registry) != _binding(token, source_id, new_registry):
+            return True
+    return False
+
+
 def classify_link_only_changes(before_pages, before_registry, after_pages, after_registry, primary_path=None):
     """Return strict old-page navigation candidates, proofs and binding deltas.
 
@@ -334,6 +357,7 @@ def classify_link_only_changes(before_pages, before_registry, after_pages, after
     Byte-identical old pages with newly activated redlinks are included too.
     """
     result = {'link_pages': {}, 'proofs': {}, 'link_changes': [], 'excluded': {},
+              'requires_full_review': [],
               'review_scope': SCOPE, 'old_facts_rechecked': False,
               'before_registry_sha256': _digest(before_registry),
               'after_registry_sha256': _digest(after_registry)}
@@ -342,7 +366,22 @@ def classify_link_only_changes(before_pages, before_registry, after_pages, after
         new_registry = _registry(after_registry, after_pages)
     except (ValueError, TypeError, KeyError, yaml.YAMLError) as exc:
         result['excluded'] = {path: 'registry proof failed: '+str(exc) for path in after_pages}
+        result['requires_full_review'] = sorted(set(before_pages).intersection(after_pages))
         return result
+    required = set()
+    for path, text in after_pages.items():
+        if path not in before_pages:
+            continue
+        old_entity, new_entity = old_registry[1].get(path), new_registry[1].get(path)
+        if old_entity is None and new_entity is None:
+            continue  # Non-entity index/help pages are outside this article classifier.
+        if old_entity is None or new_entity is None:
+            required.add(path)
+            continue
+        if any(old_entity.get(key) != new_entity.get(key) for key in ('id', 'type', 'markdown_path')):
+            required.add(path)
+        elif _coarse_binding_changes(text, old_entity['id'], old_registry, new_registry):
+            required.add(path)
     for path, text in after_pages.items():
         try:
             if path == primary_path or path not in before_pages:
@@ -376,6 +415,7 @@ def classify_link_only_changes(before_pages, before_registry, after_pages, after
                 result['link_changes'].append(change)
         except (ValueError, TypeError, KeyError, yaml.YAMLError) as exc:
             result['excluded'][path] = str(exc)
+    result['requires_full_review'] = sorted(required-set(result['link_pages']))
     return result
 
 

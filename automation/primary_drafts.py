@@ -4,11 +4,39 @@ import json
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import re
+from urllib.parse import urlsplit
 
 import jsonschema
 from . import content
 from .depth import ARTICLE, NeedsReview, Pipeline, digest
 from .source_images import _read_regular, _safe_path
+
+
+def recorded_web_open(items):
+    """CLI batches encode genuine page views as ``other`` with structured results."""
+    for item in items:
+        if not isinstance(item, dict) or item.get('type') != 'web_search':
+            continue
+        action = item.get('action', {})
+        if not isinstance(action, dict):
+            continue
+        if action.get('type') == 'open_page':
+            return True
+        if action.get('type') != 'other' or not isinstance(item.get('results'), list):
+            continue
+        for result in item['results']:
+            if not isinstance(result, dict):
+                continue
+            url, reference, snippet = (result.get(key, '') for key in ('url', 'ref_id', 'snippet'))
+            if not all(isinstance(value, str) for value in (url, reference, snippet)):
+                continue
+            try: parsed = urlsplit(url)
+            except ValueError: continue
+            if (parsed.scheme == 'https' and parsed.netloc and not re.search(r'\s', url)
+                    and re.fullmatch(r'turn\d+view\d+', reference)
+                    and re.fullmatch(r'\s*Total lines:\s*[1-9]\d*\s*', snippet)):
+                return True
+    return False
 
 
 def valid_article(draft, paths):
@@ -66,6 +94,14 @@ def load_primary(pipeline, payload):
             return None
         draft = json.loads(output)
         valid_article(draft, [target])
+        # A private candidate name may have merged into a newer concept alias.
+        # Unknown links invalidate the cache; never rewrite recorded author output.
+        known = {name.casefold() for entity in payload['registry']['entities']
+                 for name in [entity['canonical_name']] + entity.get('aliases', [])}
+        for match in re.finditer(r'\[\[([^\n]+?)\]\]', draft['pages'][0]['body']):
+            name = match[1].partition('|')[0].partition('#')[0].strip().casefold()
+            if name not in known:
+                return None
         events = []
         for line in log.decode('utf-8').splitlines():
             try: events.append(json.loads(line))
@@ -75,9 +111,7 @@ def load_primary(pipeline, payload):
         messages = [item.get('text', '') for item in completed if item.get('type') == 'agent_message']
         if (not any(event.get('type') == 'turn.completed' for event in events)
                 or any(event.get('type') in {'turn.failed', 'error'} for event in events)
-                or not any(item.get('type') == 'web_search'
-                           and item.get('action', {}).get('type') == 'open_page'
-                           for item in completed)
+                or not recorded_web_open(completed)
                 or types.intersection({'command_execution', 'mcp_tool_call', 'file_change'})
                 or not messages or json.loads(messages[-1]) != draft):
             return None

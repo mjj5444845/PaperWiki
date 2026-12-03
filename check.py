@@ -30,13 +30,16 @@ def run():
             if n>1:repeats.append(e['id']+' → '+target)
         see=body.split('## 参见',1)[-1].split('## 参考文献')[0]
         if not 3<=len(re.findall(r'^- \[\[',see,re.M))<=6:see_errors.append(e['id'])
-        visible=re.sub(r'\[\[[^\n]+?\]\]|\[[^]]*\]\([^)]*\)|\[\^[^]]+\]|`[^`]+`|https?://\S+','',prose)
+        visible=re.sub(r'^#{1,6} .*$','',prose,flags=re.M)
+        visible=re.sub(r'\[\[[^\n]+?\]\]|\[[^]]*\]\([^)]*\)|\[\^[^]]+\]|`[^`]+`|https?://\S+','',visible)
         for alias in [e['canonical_name']]+e['aliases']:visible=visible.replace(alias,'')
         all_names=sorted([a for e2 in reg['entities'] for a in [e2['canonical_name']]+e2['aliases'] if len(a)>1],key=len,reverse=True)
         found={}
         for m in re.finditer('|'.join(re.escape(a) for a in all_names),visible,re.I):
             name=m.group();other=lookup[name.casefold()]
-            if name.casefold() in {'awareness','explanations','precision','replication','acf','nfc','irr','xai','rtd','framing'}:continue
+            if name.casefold() in {'awareness','explanations','precision','replication','acf','nfc','irr','xai','rtd','framing','alignment'}:continue
+            if name == '模型对齐' and visible[:m.start()].rstrip().endswith(('物理','几何','建筑')):continue
+            if name == '语言模型' and visible[:m.start()].rstrip().endswith('视觉'):continue
             if name.isascii() and ((m.start() and visible[m.start()-1].isalnum()) or (m.end()<len(visible) and visible[m.end()].isalnum())):continue
             if other['id']==e['id'] or other['id'] in targets:continue
             found.setdefault(other['id'],set()).add(name)

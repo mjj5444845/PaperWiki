@@ -10,6 +10,12 @@ from automation.role_inputs import compact_source_payload
 
 
 class InputStabilityTests(unittest.TestCase):
+    def test_visual_language_compound_is_not_linked_to_general_language_model(self):
+        entity={'id':'Clm','canonical_name':'语言模型','aliases':[]}
+        body=content.relink('视觉语言模型使用图像；语言模型预测文本。',[entity],'Pnew')
+        self.assertTrue(body.startswith('视觉语言模型使用图像；'))
+        self.assertIn('[[语言模型|语言模型]]预测文本',body)
+
     def test_projection_removes_only_exact_duplicate_fields_without_mutation(self):
         pages=[{'page':1,'text':'PDF text\n[Machine OCR; verify against image]\nOCR text',
                 'pdf_text':'PDF text','ocr_text':'OCR text','raw_unknown':'\\ud835'},

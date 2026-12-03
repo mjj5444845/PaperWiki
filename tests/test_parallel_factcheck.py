@@ -18,13 +18,18 @@ class ParallelFactcheckTests(unittest.TestCase):
                 runner = SimpleNamespace(root=root, config={'skill_path': str(Path('skills/wiki-style-writer').resolve())})
                 pipeline = Pipeline(runner, root/'review', images=['current-source.png'])
                 barrier = threading.Barrier(2)
-                paths = {'papers/Pnew.md': 'Primary facts', 'concepts/Cx.md': 'Mechanism facts'}
+                paths = {'papers/Pnew.md': 'Primary facts https://example.org/primary',
+                         'concepts/Cx.md': 'Mechanism facts https://example.org/mechanism'}
+                sources = [{'url':'https://example.org/'+name} for name in ('primary','mechanism','unbound')]
                 jobs = []
                 def check(child, work, paper, pages, final, sources):
                     jobs.append(child.job)
                     self.assertEqual(child.images, [str(Path('current-source.png').resolve())])
                     self.assertEqual(len(final), 1)
                     path = next(iter(final))
+                    expected='primary' if path.startswith('papers') else 'mechanism'
+                    self.assertEqual({s['url'] for s in sources},
+                                     {'https://example.org/'+expected,'https://example.org/unbound'})
                     barrier.wait(timeout=5)
                     child.images.append(path+'-scoped.png')
                     return {'findings': [{'path': path, 'claim': final[path], 'source': 'PDF p2',
@@ -36,7 +41,7 @@ class ParallelFactcheckTests(unittest.TestCase):
                             'review': [path+' source scope recorded']}
                 original_images = list(pipeline.images)
                 with patch.object(Pipeline, '_factcheck_page', check):
-                    audit = pipeline.factcheck(root, {'id': 'Pnew'}, [], paths, [])
+                    audit = pipeline.factcheck(root, {'id': 'Pnew'}, [], paths, sources)
                 self.assertEqual(pipeline.images, original_images)
                 self.assertEqual(len(set(jobs)), 2)
                 self.assertEqual({x['path'] for x in audit['coverage']}, set(paths))

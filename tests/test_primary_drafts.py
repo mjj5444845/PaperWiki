@@ -92,6 +92,21 @@ class PrimaryDraftTests(unittest.TestCase):
                 self.save_artifact(events=events)
                 self.assertIsNone(load_primary(self.pipeline, self.payload))
 
+    def test_primary_links_must_resolve_against_current_candidate_registry(self):
+        self.concept['aliases'] = ['Earlier name']
+        self.primary['pages'][0]['body'] = '[[ mechanism#details|label]] and [[Earlier name]] and [[Primary]]'
+        self.events[1]['item']['text'] = json.dumps(self.primary)
+        self.save_artifact()
+        self.assertIsNotNone(load_primary(self.pipeline, self.payload))
+        self.primary['pages'][0]['body'] = '[[Private concept name]]'
+        self.events[1]['item']['text'] = json.dumps(self.primary)
+        self.save_artifact()
+        snapshot = {path: path.read_bytes() for path in (self.manifest, self.stage/'output.json', self.stage/'worker.log')}
+        self.assertIsNone(load_primary(self.pipeline, self.payload))
+        self.assertEqual({path: path.read_bytes() for path in snapshot}, snapshot)
+        self.concept['aliases'].append('Private concept name')
+        self.assertIsNotNone(load_primary(self.pipeline, self.payload))
+
     def test_raw_output_and_log_tampering_and_invalid_article_are_rejected(self):
         for filename in ('output.json', 'worker.log'):
             self.save_artifact()

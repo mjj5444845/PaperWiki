@@ -160,6 +160,7 @@ def relink(body,entities,self_id):
             # A physical/geometric/architectural model may be aligned with an
             # object; this local phrase does not identify language-model alignment.
             if term == '模型对齐' and segment[:m.start()].rstrip().endswith(('物理','几何','建筑')):return term
+            if term == '语言模型' and segment[:m.start()].rstrip().endswith('视觉'):return term
             if term.isascii() and ((m.start() and segment[m.start()-1].isalnum()) or (m.end()<len(segment) and segment[m.end()].isalnum())):return term
             e=lookup[term.casefold()]
             if e['id']==self_id or e['id'] in seen:return term
