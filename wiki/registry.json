@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 50,
-    "concepts": 151,
+    "papers": 51,
+    "concepts": 154,
     "bibliographic_citation_edges": 18,
     "concept_candidates": 122
   },
@@ -6290,6 +6290,95 @@
       ],
       "cites_papers": [],
       "source_sha256": "b50529cf129662c4ed7053f4c1bf2274502bc47890d5271e9f8adfabbcfeea26"
+    },
+    {
+      "id": "C4cd2fbe5d560",
+      "canonical_name": "总变差距离",
+      "type": "概念",
+      "aliases": [
+        "total variation distance"
+      ],
+      "appears_in_papers": [
+        "P1ec8e39c74f2"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/C4cd2fbe5d560.md",
+      "html_path": "concepts/C4cd2fbe5d560.html",
+      "evidence": [
+        {
+          "page": 21,
+          "section": "A.12 Distributional Distance Metric: Total Variation",
+          "quote": "Equ. 1 represents the total variation distance, a\nmeasure for comparing the distance between two\nprobability distributions"
+        }
+      ],
+      "source_sha256": "1ec8e39c74f2ad66a1d23f9fc0aba330bf85f61cd8e92947618bcae55366a5dc"
+    },
+    {
+      "id": "Cf63cb0b13024",
+      "canonical_name": "角色引导",
+      "type": "概念",
+      "aliases": [
+        "persona steering"
+      ],
+      "appears_in_papers": [
+        "P1ec8e39c74f2"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/Cf63cb0b13024.md",
+      "html_path": "concepts/Cf63cb0b13024.html",
+      "evidence": [
+        {
+          "page": 4,
+          "section": "3.2 Steering Method",
+          "quote": "Persona Steering: Cheng et al. (2023a) define\na persona as a “natural language portrayal of an\nimagined individual belonging to some (intersec-\ntional) demographic group.” In persona steering,\nwe append a persona to the prompt and ask the LM\nto emulate behavior from this group."
+        }
+      ],
+      "source_sha256": "1ec8e39c74f2ad66a1d23f9fc0aba330bf85f61cd8e92947618bcae55366a5dc"
+    },
+    {
+      "id": "C47213c219437",
+      "canonical_name": "少样本提示",
+      "type": "概念",
+      "aliases": [
+        "few-shot prompting"
+      ],
+      "appears_in_papers": [
+        "P1ec8e39c74f2"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/C47213c219437.md",
+      "html_path": "concepts/C47213c219437.html",
+      "evidence": [
+        {
+          "page": 4,
+          "section": "3.2 Steering Method",
+          "quote": "Few Shot Steering : Inspired by the success\nof few-shot prompting in language understanding\ntasks (Brown et al., 2020), we construct a few shot\nsetting in which in-context examples of ground\ntruth group opinion distributions are provided in\naddition to the persona."
+        }
+      ],
+      "source_sha256": "1ec8e39c74f2ad66a1d23f9fc0aba330bf85f61cd8e92947618bcae55366a5dc"
+    },
+    {
+      "id": "P1ec8e39c74f2",
+      "canonical_name": "Benchmarking Distributional Alignment of Large Language Models",
+      "type": "论文",
+      "aliases": [
+        "大语言模型分布对齐的基准评测"
+      ],
+      "appears_in_papers": [
+        "P1ec8e39c74f2"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "papers/P1ec8e39c74f2.md",
+      "html_path": "papers/P1ec8e39c74f2.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Benchmarking Distributional Alignment of Large Language Models"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "1ec8e39c74f2ad66a1d23f9fc0aba330bf85f61cd8e92947618bcae55366a5dc"
     }
   ],
   "concept_candidates": [
