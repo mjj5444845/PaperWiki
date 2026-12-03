@@ -1,0 +1,60 @@
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from automation import content
+from automation.depth import NeedsReview, digest
+from automation.reprocess import PreparedPipeline, RecoveryRunner
+
+
+class ReprocessTests(unittest.TestCase):
+    def test_frozen_source_must_match_current_pages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            job=Path(tmp)/'depth';job.mkdir()
+            prepared={'notes':[{'page':1,'section':'Method','note':'mechanism','quote':'source'}],
+                      'questions':[{'id':i,'question':'How?','expected':'source',
+                                    'evidence':[{'page':1,'section':'Method','quote':'source'}]} for i in range(1,11)],
+                      'omitted_sections':[], 'review':[]}
+            pages=[{'page':1,'text':'source'}]
+            content.dump(job.parent/'prepared.json',prepared)
+            content.dump(job/'prepared.json',prepared)
+            freeze={'source_pages_sha256':digest(pages),'questions_sha256':digest(prepared['questions']),
+                    'audit':{'grades':[{'id':i,'correct':True,'reason':'checked against source'} for i in range(1,11)]}}
+            content.dump(job/'question-freeze.json',freeze)
+            pipeline=object.__new__(PreparedPipeline);pipeline.job=job
+            self.assertEqual(pipeline.prepare(pages),prepared)
+            with self.assertRaisesRegex(NeedsReview,'哈希变化'):
+                pipeline.prepare([{'page':1,'text':'changed source'}])
+            freeze['audit']['grades'][0]['correct']=False
+            content.dump(job/'question-freeze.json',freeze)
+            with self.assertRaisesRegex(NeedsReview,'独立源文审核'):
+                pipeline.prepare(pages)
+
+    def test_failed_articles_receive_new_independent_passes_without_changing_quiz(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pipeline=object.__new__(PreparedPipeline)
+            pipeline.job=Path(tmp);pipeline.images=[]
+            pipeline.runner=SimpleNamespace(note=lambda _:None)
+            prepared={'questions':[{'id':1,'question':'fixed','expected':'fixed'}]}
+            snapshot=json.dumps(prepared)
+            instances=[]
+            class FailedPass:
+                def __init__(self,runner,job,images):
+                    self.job=job;self.job.mkdir();instances.append(self)
+                def run(self,*args):
+                    raise NeedsReview('source does not support claim')
+            with patch('automation.reprocess.ArticleRevisionPipeline',FailedPass):
+                with self.assertRaises(NeedsReview):
+                    pipeline.run(None,{'canonical_name':'Paper'},[],prepared,{}, {})
+            self.assertEqual(len(instances),3)
+            self.assertIsNone(instances[0].feedback)
+            self.assertIn('source does not support claim',instances[1].feedback['failure'])
+            self.assertEqual(json.dumps(prepared),snapshot)
+            self.assertFalse((pipeline.job/'depth-qa.json').exists())
+
+
+if __name__=='__main__':
+    unittest.main()

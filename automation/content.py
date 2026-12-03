@@ -52,6 +52,16 @@ def numeric_source(text):
         if re.search(r'\b'+name+r'\s+\d{1,2}(?:,?\s+\d{4})?\b',text,re.I) or re.search(r'\b\d{1,2}\s+'+name+r'\s+\d{4}\b',text,re.I) or re.search(r'\b'+name+r'\s+\d{4}\b',text,re.I):values.append(str(number))
     return text+'\n'+' '.join(values)
 
+def numeric_values(text):
+    """Read whole numbers, keeping list commas distinct from thousands separators."""
+    text=unicodedata.normalize('NFKC',text)
+    pattern=r'(?<![\d.])(?:\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|\.\d+)(?!\d|\.\d)'
+    values=set()
+    for number in re.findall(pattern,text):
+        number=number.replace(',','')
+        values.add('0'+number if number.startswith('.') else number)
+    return values
+
 def validate(data,pages):
     import jsonschema
     jsonschema.validate(data,SCHEMA)
@@ -74,10 +84,9 @@ def validate(data,pages):
             if '[来源请求]' in f['text'] or re.search(r'革命性|突破性|最伟大|卓越',f['text']):raise ValueError('存在待查证或宣传性陈述')
             # Reject introduced numeric values. Do not infer units, percentages or denominators.
             supplied=numeric_source(unicodedata.normalize('NFKC',' '.join(e['quote'] for e in f['evidence'])))
-            supplied=re.sub(r'(?<![\w.])\.(?=\d)', '0.', supplied)
-            for number in re.findall(r'\.\d+|\d+(?:[.,]\d+)*',f['text']):
-                if number.startswith('.'):number='0'+number
-                if not re.search(r'(?<![\d.])'+re.escape(number.replace(',',''))+r'(?!\d|\.\d)',supplied.replace(',','')):raise ValueError('数字未出现在就近证据中：'+number)
+            available=numeric_values(supplied)
+            for number in numeric_values(f['text']):
+                if number not in available:raise ValueError('数字未出现在就近证据中：'+number)
     if {c['item'] for c in data['checklist']}!=set(range(1,13)):raise ValueError('风格自评未覆盖 12 项')
     if any(c['status']=='review' for c in data['checklist']):raise ValueError('风格自评存在必须修订项')
     for c in data['concepts']:

@@ -111,16 +111,10 @@ class Runner:
             if memberships:record['collections']=memberships
         self.save();return found
     def extract_pdf(self,path,job):
-        from pypdf import PdfReader
-        reader=PdfReader(path,strict=True)
-        if reader.is_encrypted and not reader.decrypt(''):raise ValueError('PDF 已加密，无法读取')
-        pages=[{'page':i+1,'text':p.extract_text() or ''} for i,p in enumerate(reader.pages)]
-        if not pages or sum(len(p['text'].strip()) for p in pages)<100:raise ValueError('PDF 无足够可提取文字（扫描件需先 OCR）')
-        if any(len(p['text'].strip())<20 for p in pages):self.review.append(path.name+'：存在文字很少的页面，图表或扫描内容需复核')
-        from .ocr import supplement_pdf
-        pages=supplement_pdf(path,pages,job)
-        content.dump(job/'source.json',pages)
-        return pages
+        from .recovery import safe_pdf_pages
+        return safe_pdf_pages(self,path,job)
+    def make_pipeline(self,job,images):
+        return Pipeline(self,job,images=images)
     def render_source_pages(self,path,job):
         import fitz
         directory=job/'page-images';directory.mkdir()
@@ -377,7 +371,7 @@ review 记录所有不确定点，不在正文猜测。checklist 对完整 skill
                 job=self.state/'logs'/self.run_id/digest;job.mkdir(parents=True,exist_ok=True)
                 path=self.source(files[0]);pages=self.extract_pdf(path,job)
                 if sha(path)!=digest:raise ValueError('读取 PDF 时文件已被替换')
-                pipeline=Pipeline(self,job/'depth',images=self.render_source_pages(path,job));prepared=pipeline.prepare(pages)
+                pipeline=self.make_pipeline(job/'depth',self.render_source_pages(path,job));prepared=pipeline.prepare(pages)
                 private_notes=self.root/'notes'/('inbox-'+digest);private_notes.mkdir(parents=True,exist_ok=True)
                 content.dump(private_notes/'reading.json',prepared)
                 content.write(private_notes/'notes.md','\n\n'.join('## PDF第'+str(n['page'])+'页 '+n['section']+'\n\n'+n['note'] for n in prepared['notes']))
