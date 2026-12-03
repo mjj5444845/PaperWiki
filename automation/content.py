@@ -51,6 +51,14 @@ def numeric_source(text):
     for number,name in enumerate(months,1):
         # Avoid reading modal "may" as a month; require a real day/year date context.
         if re.search(r'\b'+name+r'\s+\d{1,2}(?:,?\s+\d{4})?\b',text,re.I) or re.search(r'\b\d{1,2}\s+'+name+r'\s+\d{4}\b',text,re.I) or re.search(r'\b'+name+r'\s+\d{4}\b',text,re.I):values.append(str(number))
+    # Only explicit ordinal ranking phrases, not duration or fractional uses.
+    ordinals='first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth'.split()
+    rank_pattern=r'(?<![\w-])('+ '|'.join(ordinals)+r')(?:\s+|-)(?:most|least|highest|lowest)\b'
+    numeric_prefix='|'.join(list(small)+list(tens)+['hundred','thousand','million','billion'])
+    for match in re.finditer(rank_pattern,text,re.I):
+        # Do not read the final word of a larger/compound ordinal as a small rank.
+        if re.search(r'(?:\b(?:'+numeric_prefix+r')|\d+)(?:[ -]+and)?[ -]+$',text[:match.start()],re.I):continue
+        values.append(str(ordinals.index(match.group(1).lower())+1))
     return text+'\n'+' '.join(values)
 
 def numeric_values(text):
@@ -65,6 +73,9 @@ def numeric_values(text):
 
 def author_key(text):
     """Restore only known PDF spacing accents before Latin author-name letters."""
+    # PDF spacing cedilla precedes its Latin base letter, sometimes with a
+    # layout space. Restore that mark only; preserve dotless i and all letters.
+    text=re.sub(r'\u00b8[^\S\r\n]*([A-Za-z])',lambda m:m.group(1)+'\u0327',text)
     accents={'\u00b4':'\u0301','\u00a8':'\u0308'}
     text=re.sub(r'([\u00b4\u00a8])([A-Za-z])',lambda m:m.group(2)+accents[m.group(1)],text)
     text=norm(unicodedata.normalize('NFC',text))

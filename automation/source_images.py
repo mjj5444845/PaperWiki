@@ -1,0 +1,150 @@
+"""Find complete, source-matched local page images for related papers."""
+import hashlib
+import json
+import os
+import re
+import stat
+from pathlib import Path
+
+
+def _safe_path(root, path):
+    try:
+        relative = path.relative_to(root)
+    except ValueError:
+        raise ValueError('cache path is outside project root')
+    current = root
+    for part in relative.parts:
+        current = current / part
+        if current.is_symlink():
+            raise ValueError('symlink cache path rejected')
+    if not path.resolve(strict=True).is_relative_to(root):
+        raise ValueError('resolved cache path is outside project root')
+
+
+def _read_regular(root, path):
+    _safe_path(root, path)
+    before = path.lstat()
+    if not stat.S_ISREG(before.st_mode):
+        raise ValueError('cache file is not a regular file')
+    flags = os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0) | getattr(os, 'O_NONBLOCK', 0)
+    with os.fdopen(os.open(str(path), flags), 'rb') as stream:
+        opened = os.fstat(stream.fileno())
+        if not stat.S_ISREG(opened.st_mode) or (opened.st_dev, opened.st_ino) != (before.st_dev, before.st_ino):
+            raise ValueError('cache file changed before reading')
+        data = stream.read()
+        finished = os.fstat(stream.fileno())
+    _safe_path(root, path)
+    after = path.lstat()
+    identity = lambda s: (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns)
+    if identity(before) != identity(finished) or identity(before) != identity(after):
+        raise ValueError('cache file changed while reading')
+    return data
+
+
+def _numbered_pages(pages):
+    if not isinstance(pages, list) or not pages:
+        raise ValueError('source pages are empty or not a list')
+    for number, page in enumerate(pages, 1):
+        if (not isinstance(page, dict) or type(page.get('page')) is not int
+                or page['page'] != number or not isinstance(page.get('text'), str)):
+            raise ValueError('source pages do not have complete physical page numbers 1..N')
+
+
+def cached_related_images(root, primary_id, records):
+    """Return (absolute Paths, manifest rows, {paper_id: missing reason}).
+
+    Only ``pdf_page`` is removed from archived pages when matching a cache.
+    All other page fields must match exactly. A paper is attached completely or
+    not at all; an incomplete newer cache does not hide a valid older cache.
+    Manifest ``path`` and ``relative_path`` are project-relative POSIX paths.
+    """
+    root = Path(root).resolve()
+    logs = root / 'state/logs'
+    paths, manifest, missing = [], [], {}
+    try:
+        _safe_path(root, logs)
+        if not logs.is_dir():
+            raise ValueError('state/logs is not a directory')
+        runs = list(logs.iterdir())
+    except (OSError, ValueError) as error:
+        return paths, manifest, {paper_id: 'no safe source cache: '+str(error)
+                                 for paper_id in records if paper_id != primary_id}
+
+    for paper_id, record in sorted(records.items(), key=lambda item: str(item[0])):
+        if paper_id == primary_id:
+            continue
+        try:
+            if not isinstance(record, dict):
+                raise ValueError('archived source record is not an object')
+            pdf_sha = record.get('sha256', '')
+            if not isinstance(pdf_sha, str) or not re.fullmatch(r'[0-9a-f]{64}', pdf_sha):
+                raise ValueError('archived PDF SHA-256 is missing or invalid')
+            archived = record.get('pages')
+            if not isinstance(archived, list) or any(not isinstance(p, dict) for p in archived):
+                raise ValueError('archived pages are missing or invalid')
+            expected = [{key: value for key, value in page.items() if key != 'pdf_page'}
+                        for page in archived]
+            _numbered_pages(expected)
+        except ValueError as error:
+            missing[paper_id] = str(error)
+            continue
+
+        candidates, reasons = [], []
+        for run in runs:
+            if run.is_symlink():
+                reasons.append('symlink run cache ignored')
+                continue
+            if not run.is_dir():
+                continue
+            directory = run / pdf_sha
+            if not directory.exists() and not directory.is_symlink():
+                continue
+            source = directory / 'source.json'
+            try:
+                _safe_path(root, source)
+                candidates.append((source.stat().st_mtime_ns, source))
+            except (OSError, ValueError) as error:
+                reasons.append(str(error))
+
+        found = False
+        for _, source in sorted(candidates, key=lambda entry: (entry[0], str(entry[1])), reverse=True):
+            try:
+                source_bytes = _read_regular(root, source)
+                cached = json.loads(source_bytes)
+                _numbered_pages(cached)
+                if cached != expected:
+                    raise ValueError('cached source pages differ from archived source')
+                images = source.parent / 'page-images'
+                _safe_path(root, images)
+                if not images.is_dir():
+                    raise ValueError('page-images is not a directory')
+                names = {'page-%03d.png' % number for number in range(1, len(expected)+1)}
+                actual = {p.name for p in images.iterdir()
+                          if p.name.startswith('page-') and p.name.endswith('.png')}
+                if actual != names:
+                    raise ValueError('incomplete or unexpected page-image set; expected physical pages 1..%d' % len(expected))
+                paper_paths, rows = [], []
+                source_sha = hashlib.sha256(source_bytes).hexdigest()
+                for number in range(1, len(expected)+1):
+                    image = images / ('page-%03d.png' % number)
+                    image_bytes = _read_regular(root, image)
+                    if (not image_bytes.startswith(b'\x89PNG\r\n\x1a\n')
+                            or not image_bytes.endswith(b'\x00\x00\x00\x00IEND\xaeB`\x82')):
+                        raise ValueError('invalid or incomplete PNG for physical page %d' % number)
+                    relative = image.relative_to(root).as_posix()
+                    rows.append(dict(paper_id=paper_id, physical_page=number,
+                                     pdf_sha256=pdf_sha, image_sha256=hashlib.sha256(image_bytes).hexdigest(),
+                                     path=relative, relative_path=relative, source_json_sha256=source_sha))
+                    paper_paths.append(image)
+                # Recheck the source after reading the full image set.
+                if _read_regular(root, source) != source_bytes:
+                    raise ValueError('source cache changed while inspecting its images')
+                paths.extend(paper_paths)
+                manifest.extend(rows)
+                found = True
+                break
+            except (OSError, ValueError, TypeError) as error:
+                reasons.append(source.relative_to(root).as_posix()+': '+str(error))
+        if not found:
+            missing[paper_id] = 'no complete source-matched image cache: '+('; '.join(reasons[-4:]) or 'no content-addressed source.json found')
+    return paths, manifest, missing

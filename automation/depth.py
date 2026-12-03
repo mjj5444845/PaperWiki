@@ -250,21 +250,6 @@ class Pipeline:
             if body.lstrip().startswith('---') or '[来源请求]' in body: raise NeedsReview('页面含待查证内容或非正文格式')
             content.write(path, content.front(meta, content.relink(body, reg['entities'], meta['id'])))
         final = {p: content.read(Path(work)/'wiki'/p) for p in paths}
-        lookup={name.casefold():e for e in reg['entities'] for name in [e['canonical_name']]+e['aliases']}
-        related_ids={paper['id']}
-        for text in final.values():
-            for name in re.findall(r'\[\[([^\n]+?)\]\]',text):
-                e=lookup.get(name.split('|')[0].casefold())
-                if e and e['type']=='论文':related_ids.add(e['id'])
-        related_sources={}
-        for pid in related_ids:
-            source=self.runner.root/'extract/sources'/(pid+'.json')
-            if source.exists():related_sources[pid]=json.loads(source.read_text()).get('pages',[])
-        publisher_metadata=[]
-        for pid in related_ids:
-            source=self.runner.root/'extract/metadata'/(pid+'.json')
-            if source.exists():publisher_metadata.append(compact_metadata(json.loads(source.read_text())))
-
         questions = [{'id': q['id'], 'question': q['question']} for q in prepared['questions']]
         answers = self.stage('blind-reading', ANSWERS,
             '你没有读过原论文。完整阅读给定新页面及表格，再回答10题。逐题说明相关类别、数量、分母、条件、比较对象和例外，避免省略页面已经提供的关键细节；不能用已有知识或猜测补全文中缺失内容，找不到就明确说不知道。'
@@ -273,22 +258,15 @@ class Pipeline:
         grades = self.stage('independent-grading', GRADES,
             '依据全文、冻结题目及内部答案评分，每题1或0。关键组成缺失或错误计0，不能因知道原文而替读者补答案。reason写明。',
             {'pages': pages, 'questions': prepared['questions'], 'answers': answers})
-        audit = self.stage('independent-factcheck', check_schema(paths),
-            '你不是文章作者，未看作者自评或读者答案。逐页逐论点核对所有修改页面的数字、条件、结论、方法完整性、版本与引用归属。'
-            '对照提供的原文，并必须重新打开每项新外部来源检查支撑和短引文，不把作者的来源记录当证据。'
-            'findings逐项记录关键论断及原文页/节或实际外部网址，不能只给总通过。每页coverage列全部已核章节及未核处；'
-            '不能访问来源/旧页面新增事实缺原文/图表无法核实就记unverified。12项checklist及7反模式逐项理由。'
-            'coverage.unverified只列仍未核实的实际页面论断并引用原句。页面明确转述综述报告时，核其是否忠实转述，不额外要求重做全部底层实验、重分析原始数据或审计登记后台。'
-            '已提供真实原始缓存的来源不因本轮未重新下载而未核；页面如实披露的原文统计口径或资料范围限制、本轮没做的额外工作记review。findings不得把审校者自身完成状态假称页面论断。'
-            '发现任何错误记error，不自行修改后宣称已闭环。checklist第12项检查文章是否隐瞒资料缺口或虚称优良条目资格；最终独立验收由脚本在本轮事实复核后合并各角色证据，不因作者早期声明尚未执行后续验收就判定正文虚称通过。站内链接构建和独立盲读由其他角色检验，未提供这些结果不是本事实审校的缺口；coverage.unverified只记录页面事实的未核处。',
-            {'skill': self.rules, 'source_pages': pages, 'candidate_pages': final, 'external_sources': draft['sources'], 'related_original_papers': related_sources, 'publisher_metadata': publisher_metadata}, web=True)
+        audit = self.factcheck(work, paper, pages, final, draft['sources'])
         # All failed artifacts remain private; the caller records needs_review and never commits them.
         score = evaluate(answers, grades, audit, paths)
         packet = {'schema_version': 1, 'paper_id': paper['id'], 'score': score,
                   'page_hashes': {p: hashlib.sha256(t.encode()).hexdigest() for p,t in final.items()},
                   'questions_sha256': digest(prepared['questions']), 'answers': answers,
                   'grades': grades, 'audit': audit, 'external_sources': draft['sources'],
-                  'review': prepared['review']+draft['review']+audit['review']}
+                  'review': prepared['review']+draft['review']+audit['review'],
+                  'related_image_manifest': getattr(self,'related_image_manifest',[])}
         packet['artifact_hashes']=dict(packet['page_hashes'])
         for path in ['registry.json','redirects.json','index.md']:
             target=Path(work)/'wiki'/path
@@ -296,3 +274,48 @@ class Pipeline:
         content.dump(self.job/'depth-qa.json', packet)
         self.runner.review.extend(packet['review'])
         return packet
+
+    def factcheck(self, work, paper, pages, final, external_sources):
+        from .source_images import cached_related_images
+        reg=json.loads(content.read(Path(work)/'wiki/registry.json'))
+        paths=list(final)
+        lookup={name.casefold():e for e in reg['entities'] for name in [e['canonical_name']]+e['aliases']}
+        related_ids={paper['id']}
+        for text in final.values():
+            for name in re.findall(r'\[\[([^\n]+?)\]\]',text):
+                e=lookup.get(name.split('|')[0].casefold())
+                if e and e['type']=='论文':related_ids.add(e['id'])
+        related_sources={}
+        related_records={}
+        for pid in related_ids:
+            source=self.runner.root/'extract/sources'/(pid+'.json')
+            if source.exists():
+                record=json.loads(source.read_text())
+                related_records[pid]=record
+                related_sources[pid]=record.get('pages',[])
+        publisher_metadata=[]
+        for pid in related_ids:
+            source=self.runner.root/'extract/metadata'/(pid+'.json')
+            if source.exists():publisher_metadata.append(compact_metadata(json.loads(source.read_text())))
+
+        images, manifest, missing = cached_related_images(self.runner.root, paper['id'], related_records)
+        for index,row in enumerate(manifest, len(self.images)+1):
+            row['attachment_index']=index
+        content.dump(self.job/'related-image-manifest.json', {'images':manifest,'unavailable':missing})
+        self.related_image_manifest=manifest
+        original_images=self.images
+        self.images=original_images+[str(path) for path in images]
+        try:
+            audit = self.stage('independent-factcheck', check_schema(paths),
+                '附件先是当前论文的物理页，其后按related_image_manifest的attachment_index与paper_id/physical_page对应关联原论文页图。图表数值须直接核对对应页图，不以网页截图工具是否成功代替核验。'
+                '你不是文章作者，未看作者自评或读者答案。逐页逐论点核对所有修改页面的数字、条件、结论、方法完整性、版本与引用归属。'
+                '对照提供的原文，并必须重新打开每项新外部来源检查支撑和短引文，不把作者的来源记录当证据。'
+                'findings逐项记录关键论断及原文页/节或实际外部网址，不能只给总通过。每页coverage列全部已核章节及未核处；'
+                '不能访问来源/旧页面新增事实缺原文/图表无法核实就记unverified。12项checklist及7反模式逐项理由。'
+                'coverage.unverified只列仍未核实的实际页面论断并引用原句。页面明确转述综述报告时，核其是否忠实转述，不额外要求重做全部底层实验、重分析原始数据或审计登记后台。'
+                '已提供真实原始缓存的来源不因本轮未重新下载而未核；页面如实披露的原文统计口径或资料范围限制、本轮没做的额外工作记review。findings不得把审校者自身完成状态假称页面论断。'
+                '发现任何错误记error，不自行修改后宣称已闭环。checklist第12项检查文章是否隐瞒资料缺口或虚称优良条目资格；最终独立验收由脚本在本轮事实复核后合并各角色证据，不因作者早期声明尚未执行后续验收就判定正文虚称通过。站内链接构建和独立盲读由其他角色检验，未提供这些结果不是本事实审校的缺口；coverage.unverified只记录页面事实的未核处。',
+                {'skill': self.rules, 'source_pages': pages, 'candidate_pages': final, 'external_sources': external_sources, 'related_original_papers': related_sources, 'publisher_metadata': publisher_metadata, 'related_image_manifest': manifest, 'unavailable_related_images': missing}, web=True)
+        finally:
+            self.images=original_images
+        return audit
