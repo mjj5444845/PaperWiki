@@ -107,6 +107,36 @@ class SourceImageTests(unittest.TestCase):
         self.assertEqual((paths, manifest), ([], []))
         self.assertIn('incomplete PNG', missing['Prelated'])
 
+    def test_legacy_archive_coordinates_match_canonical_source_without_mutation(self):
+        self.cache()
+        legacy = dict(self.record, pages=[{k: v for k, v in p.items() if k != 'page'}
+                                          for p in self.record['pages']])
+        paths, manifest, missing = self.get({'Prelated': legacy})
+        self.assertEqual(len(paths), 2)
+        self.assertFalse(missing)
+        self.assertEqual([row['physical_page'] for row in manifest], [1, 2])
+        self.assertNotIn('page', legacy['pages'][0])
+
+    def test_explicit_legacy_cache_coordinates_are_also_supported(self):
+        legacy = [dict({k: v for k, v in p.items() if k != 'page'}, pdf_page=p['page'])
+                  for p in self.pages]
+        self.cache(pages=legacy)
+        self.assertEqual(len(self.get()[0]), 2)
+        self.assertFalse(self.get()[2])
+
+    def test_conflicting_page_aliases_in_archive_or_cache_are_rejected(self):
+        directory = self.cache()
+        conflict = [dict(self.pages[0], pdf_page=2), self.pages[1]]
+        record = dict(self.record, pages=conflict)
+        self.assertIn('disagree', self.get({'Prelated': record})[2]['Prelated'])
+        (directory/'source.json').write_text(json.dumps(conflict))
+        self.assertIn('disagree', self.get()[2]['Prelated'])
+
+    def test_unlabelled_page_order_is_not_guessed(self):
+        self.cache(pages=[{'text': 'First'}, {'text': 'Second', 'ocr_text': 'Figure label'}])
+        self.assertEqual(self.get()[0], [])
+        self.assertIn('physical page numbers', self.get()[2]['Prelated'])
+
 
 if __name__ == '__main__':
     unittest.main()

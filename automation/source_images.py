@@ -41,20 +41,30 @@ def _read_regular(root, path):
     return data
 
 
-def _numbered_pages(pages):
+def _canonical_pages(pages):
     if not isinstance(pages, list) or not pages:
         raise ValueError('source pages are empty or not a list')
+    canonical = []
     for number, page in enumerate(pages, 1):
-        if (not isinstance(page, dict) or type(page.get('page')) is not int
-                or page['page'] != number or not isinstance(page.get('text'), str)):
+        if not isinstance(page, dict) or not isinstance(page.get('text'), str):
             raise ValueError('source pages do not have complete physical page numbers 1..N')
+        physical = page.get('page') if 'page' in page else page.get('pdf_page')
+        if type(physical) is not int or physical != number:
+            raise ValueError('source pages do not have complete physical page numbers 1..N')
+        if 'pdf_page' in page and (type(page['pdf_page']) is not int or page['pdf_page'] != physical):
+            raise ValueError('page and pdf_page physical page numbers disagree')
+        clean = {key: value for key, value in page.items() if key != 'pdf_page'}
+        clean['page'] = physical
+        canonical.append(clean)
+    return canonical
 
 
 def cached_related_images(root, primary_id, records):
     """Return (absolute Paths, manifest rows, {paper_id: missing reason}).
 
-    Only ``pdf_page`` is removed from archived pages when matching a cache.
-    All other page fields must match exactly. A paper is attached completely or
+    Explicit legacy ``pdf_page`` coordinates become canonical ``page`` values;
+    if both exist they must agree. All other page fields must match exactly.
+    Page positions are never inferred from list order. A paper is attached completely or
     not at all; an incomplete newer cache does not hide a valid older cache.
     Manifest ``path`` and ``relative_path`` are project-relative POSIX paths.
     """
@@ -82,9 +92,7 @@ def cached_related_images(root, primary_id, records):
             archived = record.get('pages')
             if not isinstance(archived, list) or any(not isinstance(p, dict) for p in archived):
                 raise ValueError('archived pages are missing or invalid')
-            expected = [{key: value for key, value in page.items() if key != 'pdf_page'}
-                        for page in archived]
-            _numbered_pages(expected)
+            expected = _canonical_pages(archived)
         except ValueError as error:
             missing[paper_id] = str(error)
             continue
@@ -110,8 +118,7 @@ def cached_related_images(root, primary_id, records):
         for _, source in sorted(candidates, key=lambda entry: (entry[0], str(entry[1])), reverse=True):
             try:
                 source_bytes = _read_regular(root, source)
-                cached = json.loads(source_bytes)
-                _numbered_pages(cached)
+                cached = _canonical_pages(json.loads(source_bytes))
                 if cached != expected:
                     raise ValueError('cached source pages differ from archived source')
                 images = source.parent / 'page-images'
