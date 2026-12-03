@@ -13,7 +13,7 @@ updated: '2026-12-03'
 
 ## 从文本预测到行为目标
 
-预训练主要学习什么文本在上下文中可能出现，而用户可能要求模型按指定格式回答、承认不知道，或避免某些行为。这些目标需要另外提供信号。Ouyang等人的InstructGPT研究将示范答案与人类比较判断用于后训练，说明较高的续写能力与较符合用户意图的回答不是同一个优化目标。这里的对齐针对具体提示分布和反馈群体，评价结果也应保留相应范围。[^rlhf]
+预训练主要学习什么文本在上下文中可能出现，而用户可能要求模型按指定格式回答、承认不知道，或避免某些行为。这些目标需要另外提供信号。Ouyang等人的InstructGPT研究将示范答案与人类比较判断用于[[后训练|后训练]]，说明较高的续写能力与较符合用户意图的回答不是同一个优化目标。这里的对齐针对具体提示分布和反馈群体，评价结果也应保留相应范围。[^rlhf]
 
 对齐改变的是生成过程的概率分配，而不只是给固定答案加一层措辞。相同提示下，某些回答会变得更容易生成，另一些会变得更少出现。因此，评价既可以问某个回答是否正确，也可以问多次生成是否保留了任务所需的覆盖率、差异或随机性。[[Base Models Beat Aligned Models at Randomness and Creativity]]正是从后一类问题检验后训练版本。[^auto2]
 
@@ -49,6 +49,10 @@ West与Potts要求模型均匀生成0至10的整数。对于这个目标，7和8
 
 在[[How Do We Research Human-Robot Interaction in the Age of Large Language Models? A Systematic Review]]的“感知—交互—对齐”框架中，对齐的范围更宽：长期个性化利用用户反馈调整行为，情节记忆保留共同经历，修复机制分别处理任务执行、社会互动与伦理规范。这里是互动生命周期中的反馈维度，可涉及参数调整、检索与规则约束，不能整体等同于某一种语言模型后训练算法。[^hri]
 
+[[Chunky Post-Training: Data Driven Failures of Generalization]]把对齐目标的适用边界具体化为行为误用问题：反迎合数据原本教授模型反驳错误前提，却可能使模型连相同问法的真实前提也否定。其SURF模块搜索这类不当反驳或拒绝，TURF模块提出相关训练特征，再以数据消融检验局部关联。实验中，增加正确接受真事实的样本或减少特定反驳样本，降低了错误反驳，而正确拒绝假事实仍超过90%；这说明应同时检查行为是否出现及其使用条件。[^chunky]
+
+该论文还比较Tülu 3的SFT、DPO和最终RLVR检查点，发现不同输入特征引起的行为变化可以增强，也可以减弱。它主要追查SFT数据，消融未包含完整RL管线，因此不能据此断言偏好优化普遍修复或普遍恶化所有对齐边界。[^chunky-stages]
+
 ## 多样性与适用边界
 
 Kirk等人的摘要生成实验观察到，RLHF相对SFT降低了部分同输入多样性指标。另一方面，Shypula等人先过滤不合格输出，再按语义区分等价内容，发现偏好训练可以因提高有效答案比例而增加有效语义多样性。这些研究说明，“对齐是否降低多样性”取决于指标考察表面形式、内容差异还是合格输出集合。[^kirk][^effective]
@@ -62,6 +66,7 @@ Kirk等人的摘要生成实验观察到，RLHF相对SFT降低了部分同输入
 - [[随机数生成]]
 - [[混合策略]]
 - [[How Do We Research Human-Robot Interaction in the Age of Large Language Models? A Systematic Review]]
+- [[Chunky Post-Training: Data Driven Failures of Generalization]]
 
 ## 参考文献
 
@@ -77,3 +82,5 @@ Kirk等人的摘要生成实验观察到，RLHF相对SFT降低了部分同输入
 [^kirk]: Robert Kirk等（2024）。[Understanding the Effects of RLHF on LLM Generalisation and Diversity](https://proceedings.iclr.cc/paper_files/paper/2024/file/5a68d05006d5b05dd9463dd9c0219db0-Paper-Conference.pdf)，§6.2，PDF物理第8页。
 [^effective]: Alexander Shypula等（2025）。[Evaluating the Diversity and Quality of LLM Generated Content](https://arxiv.org/html/2504.12522v1)，§3、§5.1。
 [^vs]: Jiayi Zhang等（2025）。[Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity](https://arxiv.org/html/2510.01171v3)，§4—5。所引用版本为v3；外部来源于2026年12月3日查阅。
+[^chunky]: Seoirse Murray等（2026）。[Chunky Post-Training: Data Driven Failures of Generalization](https://arxiv.org/abs/2602.05910v1)，PDF物理第3—6、8页，§3.1、§4.1、§4.4.1、图10。
+[^chunky-stages]: 同上，PDF物理第9、18页，§5.1、附录B.2、图22。

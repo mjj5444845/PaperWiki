@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 47,
-    "concepts": 144,
+    "papers": 48,
+    "concepts": 146,
     "bibliographic_citation_edges": 18,
     "concept_candidates": 122
   },
@@ -3613,7 +3613,8 @@
         "clustering"
       ],
       "appears_in_papers": [
-        "P19"
+        "P19",
+        "Pb67436c0b60b"
       ],
       "inclusion_criterion": "essential_prerequisite",
       "inclusion_rationale": "理解P19的核心问题、方法或结果所需的稳定前置概念；不宣称由该论文首创。",
@@ -6053,6 +6054,75 @@
       ],
       "cites_papers": [],
       "source_sha256": "9e10ebe4adad23e6ee74be92f337633ac757468cab94488f520f7d53786fd6e0"
+    },
+    {
+      "id": "C22b25d7798f7",
+      "canonical_name": "后训练",
+      "type": "概念",
+      "aliases": [
+        "post-training"
+      ],
+      "appears_in_papers": [
+        "Pb67436c0b60b"
+      ],
+      "field": "大语言模型后训练与泛化",
+      "markdown_path": "concepts/C22b25d7798f7.md",
+      "html_path": "concepts/C22b25d7798f7.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "1. Introduction",
+          "quote": "Post-training transforms a base language model into a useful\nassistant by teaching it a range of behaviors: follow instruc-\ntions, refuse harmful requests, write code, show empathy,\nand so on."
+        }
+      ],
+      "source_sha256": "b67436c0b60b77b016c4fc789e757a0ce3bf4c116e409a6463569204c0b5d35a"
+    },
+    {
+      "id": "Cc0d44e65235c",
+      "canonical_name": "捷径学习",
+      "type": "概念",
+      "aliases": [
+        "Shortcut learning"
+      ],
+      "appears_in_papers": [
+        "Pb67436c0b60b"
+      ],
+      "field": "大语言模型后训练与泛化",
+      "markdown_path": "concepts/Cc0d44e65235c.md",
+      "html_path": "concepts/Cc0d44e65235c.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "2. Related Work",
+          "quote": "Shortcut learning (or spurious cues) studies the tendency\nof models to pick up on training artifacts instead of gener-\nalizing the underlying signal"
+        }
+      ],
+      "source_sha256": "b67436c0b60b77b016c4fc789e757a0ce3bf4c116e409a6463569204c0b5d35a"
+    },
+    {
+      "id": "Pb67436c0b60b",
+      "canonical_name": "Chunky Post-Training: Data Driven Failures of Generalization",
+      "type": "论文",
+      "aliases": [
+        "块状后训练：数据驱动的泛化失败",
+        "SURF（Surfacing Unintended Response Failures）",
+        "TURF（Tracing Unintended Responses via Features）"
+      ],
+      "appears_in_papers": [
+        "Pb67436c0b60b"
+      ],
+      "field": "大语言模型后训练与泛化",
+      "markdown_path": "papers/Pb67436c0b60b.md",
+      "html_path": "papers/Pb67436c0b60b.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Title",
+          "quote": "Chunky Post-Training: Data Driven Failures of Generalization"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "b67436c0b60b77b016c4fc789e757a0ce3bf4c116e409a6463569204c0b5d35a"
     }
   ],
   "concept_candidates": [

@@ -15,7 +15,7 @@ infobox:
   arXiv: '[2505.00047v2](https://arxiv.org/abs/2505.00047v2)'
 ---
 
-《Base Models Beat Aligned Models at Randomness and Creativity》是Peter West与Christopher Potts发表于COLM 2025的语言模型评估论文，研究后训练是否会削弱模型生成不可预测输出的能力。作者比较同属Llama 3.1家族的基础模型与四种对齐版本，分别测试随机整数、[[混合策略]]游戏和四行诗创作。基础模型的单整数分布更接近均匀，在受测游戏中较难被确定性对手利用，并赢得四个诗歌主题的全部原创性比赛；这些优势没有同时表现为更高的诗歌悦人性或总体偏好。研究发现的是特定模型、任务与评价指标下的差异，没有证明基础模型全面优于对齐模型，也没有证明不可预测性与其他能力之间存在必然权衡。[^identity][^numbers][^games][^poetry][^conclusion]
+《Base Models Beat Aligned Models at Randomness and Creativity》是Peter West与Christopher Potts发表于COLM 2025的语言模型评估论文，研究[[后训练|后训练]]是否会削弱模型生成不可预测输出的能力。作者比较同属Llama 3.1家族的基础模型与四种对齐版本，分别测试随机整数、[[混合策略]]游戏和四行诗创作。基础模型的单整数分布更接近均匀，在受测游戏中较难被确定性对手利用，并赢得四个诗歌主题的全部原创性比赛；这些优势没有同时表现为更高的诗歌悦人性或总体偏好。研究发现的是特定模型、任务与评价指标下的差异，没有证明基础模型全面优于对齐模型，也没有证明不可预测性与其他能力之间存在必然权衡。[^identity][^numbers][^games][^poetry][^conclusion]
 
 ## 背景与研究问题
 
@@ -177,6 +177,8 @@ Base赢得全部原创性比赛，却没有赢得悦人性比赛。平均Spearma
 
 2025年10月的Verbalized Sampling预印本明确引用West与Potts的研究作为基础模型保留生成多样性的经验依据。其方法将“给一个答案”改为“列出多个答案及各自概率”，通过改变提示所要求的对象来扩大候选分布，而不重新训练模型。该研究在诗歌续写、故事和笑话生成中，以多次生成候选的语义距离及质量评分分别评估多样性与质量，并报告多样性改善，提供了推理时缓解分布收窄的后续方向；它没有复现本文的全部整数、游戏与诗歌人评实验，也不能据此认定本文提出的开放问题已经解决。[^vs]
 
+2026年的[[Chunky Post-Training: Data Driven Failures of Generalization]]从训练数据结构研究另一类行为偏移：SURF搜索不当行为的输入条件，TURF关联训练属性，局部重训练再检验真事实反驳和固定结束语。该研究同样使用Tülu 3阶段检查点，但没有测试本文的随机整数、游戏和诗歌任务，也没有报告对本文的直接复现。两者可用于区分输出分布改变与输入特征触发行为的证据，不能把后者的数据消融当作前者全部结果的原因。[^chunky]
+
 ## 参见
 
 - [[模型对齐]]
@@ -184,6 +186,7 @@ Base赢得全部原创性比赛，却没有赢得悦人性比赛。平均Spearma
 - [[混合策略]]
 - [[大语言模型]]
 - [[评定者间信度]]
+- [[Chunky Post-Training: Data Driven Failures of Generalization]]
 
 ## 参考文献
 
@@ -213,3 +216,4 @@ Base赢得全部原创性比赛，却没有赢得悦人性比赛。平均Spearma
 [^chi]: NIST/SEMATECH。[Chi-Square Goodness-of-Fit Test](https://www.itl.nist.gov/div898/handbook/eda/section3/eda35f.htm)，§1.3.5.15，Test Statistic。
 [^effective]: Alexander Shypula等（2025）。[Evaluating the Diversity and Quality of LLM Generated Content](https://arxiv.org/html/2504.12522v1)，§3、§5.1、表2—3。
 [^vs]: Jiayi Zhang等（2025）。[Verbalized Sampling: How to Mitigate Mode Collapse and Unlock LLM Diversity](https://arxiv.org/html/2510.01171v3)，§4—5，尤其§4对West与Potts的明确引用；[版本记录](https://arxiv.org/abs/2510.01171v3)载v1为2025年10月1日、v3为10月10日。本文使用v3，外部来源均于2026年12月3日查阅。
+[^chunky]: Seoirse Murray等（2026）。[Chunky Post-Training: Data Driven Failures of Generalization](https://arxiv.org/abs/2602.05910v1)，PDF物理第3—8、16—19页，§3.1、§4.1—4.4、附录A.4、B.2—B.3；此处为两篇研究的对象与证据比较，不表示已证实直接继承关系。
