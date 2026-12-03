@@ -403,11 +403,12 @@ review 记录所有不确定点，不在正文猜测。checklist 对完整 skill
             if isinstance(e,NeedsReview):
                 r['needs_review']=True;self.review.append(r.get('title',r['filename'])+'：'+str(e))
             r.update(status='failed',error=str(e).replace(str(self.root),'<project>'));self.save();self.summary['failed'].append(r['filename']+'：'+r['error']);self.note('失败：'+r['filename']+'：'+r['error'])
-    def cleanup(self,hours=None):
+    def cleanup(self,hours=None,only=None):
         interval=self.config['cleanup_hours'] if hours is None else hours
         last=self.state/'last_cleanup.txt'
-        if last.exists() and age(content.read(last).strip())<interval*3600:self.note('未到 72 小时清理间隔');return
+        if only is None and last.exists() and age(content.read(last).strip())<interval*3600:self.note('未到 72 小时清理间隔');return
         for digest,r in self.data['papers'].items():
+            if only is not None and digest not in only:continue
             if r['status']=='published':
                 candidates=[]
                 for rel in r.get('files',[r['filename']]):
@@ -459,7 +460,8 @@ review 记录所有不确定点，不在正文猜测。checklist 对完整 skill
                             p.unlink();self.summary['purged'].append(entry['path'])
                         entry['purged_at']=stamp();self.save()
                     except Exception as e:self.note('隔离文件保留：'+str(e))
-        atomic(last,stamp()+'\n');self.save()
+        if only is None:atomic(last,stamp()+'\n')
+        self.save()
     def report(self):
         # Reports intentionally omit raw PDF quotes, absolute paths, worker output and credentials.
         lines=['# 收件箱运行简报', '', '时间：'+stamp(), '', '本次新哈希：'+str(self.summary['new'])+'；发布：'+str(len(self.summary['published']))+'；失败：'+str(len(self.summary['failed']))+'。']

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Fresh-process author/reader/auditor stages; no model may publish its own verdict."""
 import difflib
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -86,7 +87,7 @@ def evaluate(answers, grades, audit, paths):
         raise NeedsReview('12项风格检查未通过或未完整记录')
     if not exact_ids(audit['antipatterns'], 'item', range(1, 8)) or not all(x['pass'] and x['reason'].strip() for x in audit['antipatterns']):
         raise NeedsReview('7项反模式检查未通过或未完整记录')
-    if {x['path'] for x in audit['coverage']} != set(paths) or any(x['unverified'] or not x['sections'] for x in audit['coverage']):
+    if not exact_ids(audit['coverage'], 'path', paths) or any(x['unverified'] or not x['sections'] for x in audit['coverage']):
         raise NeedsReview('事实核对覆盖有缺口，转待复核')
     if not audit['findings'] or any(x['verdict'] != 'supported' or not x['source'].strip() or not x['reason'].strip() for x in audit['findings']):
         raise NeedsReview('事实核对存在未修正错误或未核实论断')
@@ -219,11 +220,20 @@ class Pipeline:
         return result
 
     def run(self, work, paper, pages, prepared, data, before):
+        from .link_reviews import classify_link_only_changes, review_link_only_changes
         reg = json.loads(content.read(Path(work)/'wiki/registry.json'))
-        candidates = {}
+        current = {}
         for e in reg['entities']:
             path = e['markdown_path']; f = Path(work)/'wiki'/path
-            if path not in before or f.read_text() != before[path]: candidates[path] = f.read_text()
+            current[path] = f.read_text()
+        previous_registry = self.runner.root/'wiki/registry.json'
+        # Absence of the baseline registry disables this optimization, never the reviews.
+        old_reg = json.loads(content.read(previous_registry)) if previous_registry.exists() else None
+        link_changes = classify_link_only_changes(before, old_reg, current, reg,
+                          primary_path=paper['markdown_path']) if old_reg else None
+        link_paths = set(link_changes['link_pages']) if link_changes else set()
+        candidates = {p: text for p, text in current.items()
+                      if (p not in before or text != before[p]) and p not in link_paths}
         if paper['markdown_path'] not in candidates: raise NeedsReview('缺少候选论文页')
         # Old field renderer may only propose registry links/metadata. No generated paragraph can publish.
         draft = self.stage('depth-writing', ARTICLE,
@@ -250,15 +260,37 @@ class Pipeline:
             if body.lstrip().startswith('---') or '[来源请求]' in body: raise NeedsReview('页面含待查证内容或非正文格式')
             content.write(path, content.front(meta, content.relink(body, reg['entities'], meta['id'])))
         final = {p: content.read(Path(work)/'wiki'/p) for p in paths}
+        link_result = None
         questions = [{'id': q['id'], 'question': q['question']} for q in prepared['questions']]
-        answers = self.stage('blind-reading', ANSWERS,
-            '你没有读过原论文。完整阅读给定新页面及表格，再回答10题。逐题说明相关类别、数量、分母、条件、比较对象和例外，避免省略页面已经提供的关键细节；不能用已有知识或猜测补全文中缺失内容，找不到就明确说不知道。'
-            '说明答案来自哪个页面章节，不自行评分。',
-            {'page': final[paper['markdown_path']], 'questions': questions})
-        grades = self.stage('independent-grading', GRADES,
-            '依据全文、冻结题目及内部答案评分，每题1或0。关键组成缺失或错误计0，不能因知道原文而替读者补答案。reason写明。',
-            {'pages': pages, 'questions': prepared['questions'], 'answers': answers})
-        audit = self.factcheck(work, paper, pages, final, draft['sources'])
+        # Reader/grader and factcheckers have disjoint inputs and fresh role processes.
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            audit_future = pool.submit(self.factcheck, work, paper, pages, final, draft['sources'])
+            if link_paths:
+                targets = {p: content.read(Path(work)/'wiki'/p) for p in current}
+                link_future = pool.submit(review_link_only_changes, link_changes,
+                                          targets, reg, self.stage)
+            answers = self.stage('blind-reading', ANSWERS,
+                '你没有读过原论文。完整阅读给定新页面及表格，再回答10题。逐题说明相关类别、数量、分母、条件、比较对象和例外，避免省略页面已经提供的关键细节；不能用已有知识或猜测补全文中缺失内容，找不到就明确说不知道。'
+                '说明答案来自哪个页面章节，不自行评分。',
+                {'page': final[paper['markdown_path']], 'questions': questions})
+            grades = self.stage('independent-grading', GRADES,
+                '依据全文、冻结题目及内部答案评分，每题1或0。关键组成缺失或错误计0，不能因知道原文而替读者补答案。reason写明。',
+                {'pages': pages, 'questions': prepared['questions'], 'answers': answers})
+            audit = audit_future.result()
+            if link_paths: link_result = link_future.result()
+        review_scopes = {path: 'full_article' for path in final}
+        if link_result:
+            if set(link_result['link_pages']) != link_paths:
+                raise NeedsReview('链接核查页面覆盖不完整')
+            for path, text in link_result['link_pages'].items():
+                if path not in link_paths: raise NeedsReview('链接核查返回非限定页面')
+                content.write(Path(work)/'wiki'/path, text)
+                final[path] = text
+                review_scopes[path] = 'unchanged_prose_and_independent_link_semantics'
+            for key in ('findings', 'coverage', 'review'):
+                audit[key].extend(link_result['audit'][key])
+            content.dump(self.job/'link-change-review.json', link_result)
+        paths = list(final)
         # All failed artifacts remain private; the caller records needs_review and never commits them.
         score = evaluate(answers, grades, audit, paths)
         packet = {'schema_version': 1, 'paper_id': paper['id'], 'score': score,
@@ -266,6 +298,9 @@ class Pipeline:
                   'questions_sha256': digest(prepared['questions']), 'answers': answers,
                   'grades': grades, 'audit': audit, 'external_sources': draft['sources'],
                   'review': prepared['review']+draft['review']+audit['review'],
+                  'review_scopes': review_scopes,
+                  'link_change_review': link_result,
+                  'detail_image_manifest': getattr(self,'detail_image_manifest',[]),
                   'related_image_manifest': getattr(self,'related_image_manifest',[])}
         packet['artifact_hashes']=dict(packet['page_hashes'])
         for path in ['registry.json','redirects.json','index.md']:
@@ -276,7 +311,50 @@ class Pipeline:
         return packet
 
     def factcheck(self, work, paper, pages, final, external_sources):
-        from .source_images import cached_related_images
+        """Check each changed article independently; retain every assessor's evidence."""
+        if len(final) < 2:
+            return self._factcheck_page(work, paper, pages, final, external_sources)
+        def check_one(path, text):
+            child = Pipeline(self.runner, self.job/'factcheck-pages'/Path(path).stem,
+                             images=self.images)
+            result = child._factcheck_page(work, paper, pages, {path: text}, external_sources)
+            # A malformed or missing per-page verdict cannot disappear in aggregation.
+            if not exact_ids(result['coverage'], 'path', [path]):
+                raise NeedsReview('逐页事实核对未完整覆盖：'+path)
+            if not exact_ids(result['style'], 'item', range(1, 13)):
+                raise NeedsReview('逐页12项风格记录不完整：'+path)
+            if not exact_ids(result['antipatterns'], 'item', range(1, 8)):
+                raise NeedsReview('逐页7项反模式记录不完整：'+path)
+            return (path, result, getattr(child, 'related_image_manifest', []),
+                    getattr(child, 'detail_image_manifest', []))
+        with ThreadPoolExecutor(max_workers=min(4, len(final))) as pool:
+            futures = [pool.submit(check_one, path, text) for path, text in final.items()]
+            checked = [future.result() for future in futures]
+        merged = {key: [row for _, audit, _, _ in checked for row in audit[key]]
+                  for key in ('findings', 'coverage', 'review')}
+        for key, count in (('style', 12), ('antipatterns', 7)):
+            merged[key] = []
+            for item in range(1, count+1):
+                rows = [(path, next(row for row in audit[key] if row['item'] == item))
+                        for path, audit, _, _ in checked]
+                merged[key].append({'item': item,
+                    'pass': all(row['pass'] and row['reason'].strip() for _, row in rows),
+                    'reason': '\n'.join(path+': '+row['reason'] for path, row in rows)})
+        directory = self.job/'independent-factcheck'
+        directory.mkdir()
+        content.dump(directory/'output.json', merged)
+        content.dump(directory/'composition.json', {
+            'review_scope': 'Each authored page has a separate fresh factchecker; all verdicts are retained.',
+            'stages': [{'path': path, 'stage': 'factcheck-pages/'+Path(path).stem+'/independent-factcheck',
+                        'audit_sha256': digest(audit)} for path, audit, _, _ in checked]})
+        self.related_image_manifest = [dict(row, review_path=path)
+            for path, _, manifest, _ in checked for row in manifest]
+        self.detail_image_manifest = [dict(row, review_path=path)
+            for path, _, _, manifest in checked for row in manifest]
+        return merged
+
+    def _factcheck_page(self, work, paper, pages, final, external_sources):
+        from .source_images import cached_related_images, cached_detail_images
         reg=json.loads(content.read(Path(work)/'wiki/registry.json'))
         paths=list(final)
         lookup={name.casefold():e for e in reg['entities'] for name in [e['canonical_name']]+e['aliases']}
@@ -301,13 +379,19 @@ class Pipeline:
         images, manifest, missing = cached_related_images(self.runner.root, paper['id'], related_records)
         for index,row in enumerate(manifest, len(self.images)+1):
             row['attachment_index']=index
+        details, detail_manifest, detail_missing = cached_detail_images(self.runner.root, paper)
+        for index,row in enumerate(detail_manifest, len(self.images)+len(images)+1):
+            row['attachment_index']=index
+        content.dump(self.job/'detail-image-manifest.json', {'images': detail_manifest, 'unavailable': detail_missing})
+        self.detail_image_manifest=detail_manifest
         content.dump(self.job/'related-image-manifest.json', {'images':manifest,'unavailable':missing})
         self.related_image_manifest=manifest
         original_images=self.images
-        self.images=original_images+[str(path) for path in images]
+        self.images=original_images+[str(path) for path in images]+[str(path) for path in details]
         try:
             audit = self.stage('independent-factcheck', check_schema(paths),
                 '附件先是当前论文的物理页，其后按related_image_manifest的attachment_index与paper_id/physical_page对应关联原论文页图。图表数值须直接核对对应页图，不以网页截图工具是否成功代替核验。'
+                '末尾如有detail_image_manifest，则是从同一哈希原PDF重新渲染并逐字节验证的高分辨率局部图；按attachment_index、physical_page及region核对密集表格，不将裁剪当作不同版本或完整页。'
                 '你不是文章作者，未看作者自评或读者答案。逐页逐论点核对所有修改页面的数字、条件、结论、方法完整性、版本与引用归属。'
                 '对照提供的原文，并必须重新打开每项新外部来源检查支撑和短引文，不把作者的来源记录当证据。'
                 'findings逐项记录关键论断及原文页/节或实际外部网址，不能只给总通过。每页coverage列全部已核章节及未核处；'
@@ -315,7 +399,7 @@ class Pipeline:
                 'coverage.unverified只列仍未核实的实际页面论断并引用原句。页面明确转述综述报告时，核其是否忠实转述，不额外要求重做全部底层实验、重分析原始数据或审计登记后台。'
                 '已提供真实原始缓存的来源不因本轮未重新下载而未核；页面如实披露的原文统计口径或资料范围限制、本轮没做的额外工作记review。findings不得把审校者自身完成状态假称页面论断。'
                 '发现任何错误记error，不自行修改后宣称已闭环。checklist第12项检查文章是否隐瞒资料缺口或虚称优良条目资格；最终独立验收由脚本在本轮事实复核后合并各角色证据，不因作者早期声明尚未执行后续验收就判定正文虚称通过。站内链接构建和独立盲读由其他角色检验，未提供这些结果不是本事实审校的缺口；coverage.unverified只记录页面事实的未核处。',
-                {'skill': self.rules, 'source_pages': pages, 'candidate_pages': final, 'external_sources': external_sources, 'related_original_papers': related_sources, 'publisher_metadata': publisher_metadata, 'related_image_manifest': manifest, 'unavailable_related_images': missing}, web=True)
+                {'skill': self.rules, 'source_pages': pages, 'candidate_pages': final, 'external_sources': external_sources, 'related_original_papers': related_sources, 'publisher_metadata': publisher_metadata, 'related_image_manifest': manifest, 'unavailable_related_images': missing, 'detail_image_manifest': detail_manifest, 'unavailable_detail_images': detail_missing}, web=True)
         finally:
             self.images=original_images
         return audit

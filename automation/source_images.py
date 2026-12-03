@@ -155,3 +155,105 @@ def cached_related_images(root, primary_id, records):
         if not found:
             missing[paper_id] = 'no complete source-matched image cache: '+('; '.join(reasons[-4:]) or 'no content-addressed source.json found')
     return paths, manifest, missing
+
+
+def cached_detail_images(root, paper):
+    """Verify optional PDF detail clips and return paths plus redacted descriptors.
+
+    Only the fixed content-addressed primary-draft manifest is considered. A
+    malformed member rejects the entire set; absence is not an error. The caller
+    assigns attachment indices after its complete primary/related page images.
+    """
+    import math
+    root = Path(root).resolve()
+    paper_id = paper.get('id', '')
+    pdf_sha = paper.get('source_sha256', '')
+    if not isinstance(pdf_sha, str) or not re.fullmatch('[0-9a-f]{64}', pdf_sha):
+        return [], [], {paper_id: 'detail cache has no valid source SHA-256'}
+    base = Path('state/primary-drafts') / pdf_sha
+    manifest_path = root / base / 'page-detail-manifest.json'
+    if not manifest_path.exists() and not manifest_path.is_symlink():
+        return [], [], {}
+    phase = 'manifest'
+    try:
+        manifest_bytes = _read_regular(root, manifest_path)
+        rows = json.loads(manifest_bytes)
+        if not isinstance(rows, list) or len(rows) > 12:
+            raise ValueError('invalid detail count')
+        if not rows:
+            return [], [], {}
+        import fitz
+        def relative_path(value, prefix=None):
+            if not isinstance(value, str):
+                raise ValueError('non-string path')
+            relative = Path(value)
+            if relative.is_absolute() or '..' in relative.parts or not relative.parts:
+                raise ValueError('unsafe relative path')
+            if prefix is not None and not relative.is_relative_to(prefix):
+                raise ValueError('detail path escapes source cache')
+            return root / relative
+        phase = 'source PDF'
+        pdf_path = relative_path(rows[0]['source_pdf_path'])
+        pdf_bytes = _read_regular(root, pdf_path)
+        if hashlib.sha256(pdf_bytes).hexdigest() != pdf_sha:
+            raise ValueError('source PDF hash mismatch')
+        paths, descriptors, seen = [], [], set()
+        pixels = 0
+        with fitz.open(stream=pdf_bytes, filetype='pdf') as pdf:
+            if pdf.is_encrypted:
+                raise ValueError('encrypted source PDF')
+            for row in rows:
+                phase = 'source identity'
+                if (row['source_pdf_path'] != rows[0]['source_pdf_path']
+                        or row['source_pdf_sha256'] != pdf_sha
+                        or row.get('pdf_sha256', pdf_sha) != pdf_sha):
+                    raise ValueError('mixed source PDFs')
+                phase = 'geometry'
+                page, region = row['physical_page'], row['region']
+                if (type(page) is not int or not 1 <= page <= len(pdf)
+                        or not isinstance(region, str) or not region.strip() or len(region) > 160):
+                    raise ValueError('invalid detail locator')
+                matrix, bounds, alpha = row['render_matrix'], row['pdf_clip_points'], row['alpha']
+                finite = lambda value: type(value) in (int, float) and math.isfinite(value)
+                if (not isinstance(matrix, list) or len(matrix) != 2
+                        or any(not finite(x) or not 0 < x <= 4 for x in matrix)
+                        or not isinstance(bounds, list) or len(bounds) != 4
+                        or any(not finite(x) for x in bounds) or type(alpha) is not bool):
+                    raise ValueError('invalid rendering parameters')
+                rectangle = pdf[page-1].rect
+                if not (rectangle.x0 <= bounds[0] < bounds[2] <= rectangle.x1
+                        and rectangle.y0 <= bounds[1] < bounds[3] <= rectangle.y1):
+                    raise ValueError('clip outside physical page')
+                clip = fitz.Rect(bounds)
+                width, height = clip.width * matrix[0], clip.height * matrix[1]
+                pixels += math.ceil(width+1) * math.ceil(height+1)
+                if max(width, height) > 4096 or pixels > 24000000:
+                    raise ValueError('detail rendering exceeds limits')
+                phase = 'image bytes'
+                path = relative_path(row['path'], base)
+                if path in seen:
+                    raise ValueError('duplicate detail image')
+                seen.add(path)
+                image_bytes = _read_regular(root, path)
+                image_sha = hashlib.sha256(image_bytes).hexdigest()
+                if (image_sha != row['sha256'] or row.get('image_sha256', image_sha) != image_sha
+                        or row.get('relative_path', row['path']) != row['path']
+                        or not image_bytes.startswith(b'\x89PNG\r\n\x1a\n')
+                        or not image_bytes.endswith(b'\x00\x00\x00\x00IEND\xaeB`\x82')):
+                    raise ValueError('invalid detail PNG')
+                phase = 'PDF rendering'
+                rendered = pdf[page-1].get_pixmap(matrix=fitz.Matrix(*matrix), clip=clip,
+                                                 alpha=alpha).tobytes('png')
+                if rendered != image_bytes:
+                    raise ValueError('detail image does not reproduce the source PDF')
+                paths.append(path)
+                descriptors.append(dict(paper_id=paper_id, physical_page=page, region=region,
+                                        clip=list(bounds), image_sha256=image_sha))
+        phase = 'stable source'
+        if (_read_regular(root, manifest_path) != manifest_bytes
+                or _read_regular(root, pdf_path) != pdf_bytes):
+            raise ValueError('detail source changed during verification')
+        return paths, descriptors, {}
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, IndexError, RuntimeError):
+        # Exceptions may contain local paths; never put those into role payloads.
+        return [], [], {paper_id: 'detail image cache failed '+phase+' verification'}

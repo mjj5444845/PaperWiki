@@ -13,6 +13,26 @@ from automation.reprocess import PreparedPipeline, RecoveryRunner, scan_requeste
 
 
 class ReprocessTests(unittest.TestCase):
+    def test_explicit_cohort_cleanup_preserves_unrequested_published_sources(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            config=json.loads(Path('automation/config.json').read_text())
+            runner=RecoveryRunner(root,config)
+            hashes={}
+            for name in ('original.pdf','later.pdf'):
+                path=runner.inbox/name;path.write_bytes(name.encode())
+                os.utime(path,(time.time()-1200,)*2)
+                h=hashlib.sha256(path.read_bytes()).hexdigest();hashes[name]=h
+                runner.data['papers'][h]={'sha256':h,'filename':name,'files':[name],
+                    'status':'published','commit_sha':'verified-public-commit'}
+            with patch.object(runner,'remote_has',return_value=True),patch.object(runner,'deployed',return_value='verified'):
+                runner.cleanup(0,only={hashes['original.pdf']})
+            self.assertFalse((runner.inbox/'original.pdf').exists())
+            self.assertTrue((runner.inbox/'later.pdf').exists())
+            self.assertEqual(runner.data['papers'][hashes['later.pdf']]['status'],'published')
+            self.assertFalse((runner.state/'last_cleanup.txt').exists())
+
     def test_recovery_cohort_does_not_scan_or_register_new_exam_sources(self):
         import hashlib
         with tempfile.TemporaryDirectory() as tmp:

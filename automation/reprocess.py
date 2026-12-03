@@ -126,7 +126,16 @@ class PreparedPipeline(Pipeline):
 
 
 class ArticleRevisionPipeline(Pipeline):
+    def run(self, work, paper, pages, prepared, data, before):
+        self.primary_paper = paper
+        return super().run(work, paper, pages, prepared, data, before)
+
     def stage(self, name, schema, instruction, payload, web=False):
+        if name == 'depth-writing' and getattr(self, 'feedback', None) is None:
+            from .primary_drafts import compose_primary
+            composed = compose_primary(self, instruction, payload)
+            if composed is not None:
+                return composed
         if name == 'depth-writing' and self.feedback:
             payload = dict(payload, independent_correction_requests=self.feedback)
             instruction += (' 上一版没有通过独立验收。逐项回原文/可靠来源修正反馈，'
@@ -195,7 +204,7 @@ def main():
                         runner.summary['failed'].append(r['filename']+'：'+str(exc))
                         runner.note('准备失败：'+r['filename']+'：'+str(exc))
                         runner.save()
-            runner.cleanup(0)
+            runner.cleanup(0,only=requested or None)
         finally:
             runner.save()
             runner.report()
