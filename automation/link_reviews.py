@@ -19,6 +19,7 @@ from .schema import S, array, obj
 
 
 SCOPE = 'new_or_rebound_internal_link_semantics_only'
+_MATH = re.compile(r'\\\(.+?\\\)|\\\[.+?\\\]|\$\$.+?\$\$|(?<!\\)\$[^\n$]*\$', re.S)
 LINKCHECK = obj({'decisions': array(obj({
     'id': S, 'verdict': {'type': 'string', 'enum': ['supported', 'error', 'unverified']},
     'reason': S})), 'review': array(S)})
@@ -138,8 +139,11 @@ def _ranges(body):
         protected.append((start, len(body)))
     def blocked(a, b):
         return any(a < right and b > left for left, right in protected)
+    # Math comparisons are not HTML. Preserve offsets while hiding math before
+    # scanning tags, so x_{<t} cannot consume prose up to a later T>0.
+    html_body = _MATH.sub(lambda match: re.sub(r'[^\n]', ' ', match[0]), body)
     # HTML attributes/comments and entire raw blocks are never unwrapped by this classifier.
-    for match in re.finditer(r'<!--[\s\S]*?(?:-->|$)|<(a|code|pre|script|style)\b[^>]*>[\s\S]*?</\1\s*>|<[^>]*>', body, re.I):
+    for match in re.finditer(r'<!--[\s\S]*?(?:-->|$)|<(a|code|pre|script|style)\b[^>]*>[\s\S]*?</\1\s*>|<[^>]*>', html_body, re.I):
         protected.append(match.span())
     cursor = 0
     while cursor < len(body):
@@ -209,7 +213,7 @@ def _rendered_tokens(body):
 
 def _tokens(body):
     protected = _ranges(body)
-    for match in re.finditer(r'\\\(.+?\\\)|\\\[.+?\\\]|\$\$.+?\$\$|(?<!\\)\$[^\n$]*\$', body, re.S):
+    for match in _MATH.finditer(body):
         protected.append(match.span())
     tokens = []
     for match in re.finditer(r'\[\[([^\n]+?)\]\]', body):

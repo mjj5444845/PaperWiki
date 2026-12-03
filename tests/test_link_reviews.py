@@ -138,6 +138,24 @@ class LinkReviewTests(unittest.TestCase):
         self.assertEqual(len(c['link_changes']), 1)
         self.assertEqual(c['link_changes'][0]['name'], 'Target')
 
+    def test_causal_math_comparisons_do_not_swallow_prose_as_html(self):
+        old = '$p(x_t \\mid x_{<t})$\n\nA Target mechanism.\n\nTemperature $T>0$.'
+        new = old.replace('A Target mechanism.', 'A [[Target]] mechanism.')
+        before = dict(self.pages, **{self.path: page(old)})
+        after = self.proposed(new)
+        c = self.classify(before=before, after=after)
+        self.assertIn(self.path, c['link_pages'])
+        self.assertEqual([row['name'] for row in c['link_changes']], ['Target'])
+
+    def test_math_mask_preserves_real_html_attributes_and_code_literals(self):
+        for old_literal, new_literal in (
+                ('<span title="Target">X</span>', '<span title="[[Target]]">X</span>'),
+                ('<code>Target</code>', '<code>[[Target]]</code>')):
+            old = '$x_{<t}$\n\n'+old_literal+'\n\n$T>0$'
+            new = '$x_{<t}$\n\n'+new_literal+'\n\n$T>0$'
+            before = dict(self.pages, **{self.path: page(old)})
+            self.assertNotIn(self.path, self.classify(before=before, after=self.proposed(new))['link_pages'])
+
     def test_wrapping_block_markers_is_not_pure_navigation(self):
         for visible in ('# Heading', '## Heading', '1. item', '1) item', '- item', '+ item', '---', '===', '~~~'):
             with self.subTest(visible=visible):
