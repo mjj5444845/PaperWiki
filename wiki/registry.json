@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 45,
-    "concepts": 138,
+    "papers": 46,
+    "concepts": 141,
     "bibliographic_citation_edges": 18,
     "concept_candidates": 122
   },
@@ -5863,6 +5863,107 @@
       ],
       "cites_papers": [],
       "source_sha256": "f02df370ca3e8c76d339cdc8af8c3031305141d705d0686abc188136133a864d"
+    },
+    {
+      "id": "Ca6660f0641ee",
+      "canonical_name": "图形用户界面智能体",
+      "type": "概念",
+      "aliases": [
+        "graphical user interface (GUI) agents"
+      ],
+      "appears_in_papers": [
+        "P4239aef125fe"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/Ca6660f0641ee.md",
+      "html_path": "concepts/Ca6660f0641ee.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "1 Introduction",
+          "quote": "graphical user interface (GUI) agents,\nor Computer-Using Agents (CUA) - autonomous\nsystems that perform diverse digital tasks by con-\ntrolling mouse and keyboard inputs to interact with\nvisual elements on platforms such as web, mobile,\nand OS"
+        }
+      ],
+      "source_sha256": "4239aef125fed69aad9c131bd74e8ab45feac5ca99461769768787daab35cef9"
+    },
+    {
+      "id": "C1402ec444c1a",
+      "canonical_name": "部分可观测马尔可夫决策过程",
+      "type": "概念",
+      "aliases": [
+        "POMDP"
+      ],
+      "appears_in_papers": [
+        "P4239aef125fe"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/C1402ec444c1a.md",
+      "html_path": "concepts/C1402ec444c1a.html",
+      "evidence": [
+        {
+          "page": 4,
+          "section": "3.1 Problem Formulation",
+          "quote": "We cast FlashAdventure gameplay as a partially-\nobservable Markov decision process (POMDP)\n⟨S, A, O, Ω, T , R⟩. The hidden state space S de-\nnotes the internal configuration of the game run-\ntime (e.g., memory, object stacks), while the ob-\nservation space O is the RGB frame buffer ren-\ndered each step."
+        },
+        {
+          "page": 4,
+          "section": "3.1 Problem Formulation",
+          "quote": "Upon executing\nat ∈ A, the game engine advances according to\nthe transition kernel T : S × A → S, yielding the\nnext hidden state st+1 and its observation ot+1."
+        },
+        {
+          "page": 4,
+          "section": "3.1 Problem Formulation",
+          "quote": "a reward func-\ntion R : S × A → {0, 1} produces a binary suc-\ncess indicator at the end of an episode"
+        }
+      ],
+      "source_sha256": "4239aef125fed69aad9c131bd74e8ab45feac5ca99461769768787daab35cef9"
+    },
+    {
+      "id": "C43b05de58b0a",
+      "canonical_name": "横向思维",
+      "type": "概念",
+      "aliases": [
+        "lateral thinking"
+      ],
+      "appears_in_papers": [
+        "P4239aef125fe"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/C43b05de58b0a.md",
+      "html_path": "concepts/C43b05de58b0a.html",
+      "evidence": [
+        {
+          "page": 24,
+          "section": "B.1.1 Detailed Prompts，COAST: Clue Mapper Prompt",
+          "quote": "lateral thinking: creative, indirect associations\nbeyond surface similarity"
+        }
+      ],
+      "source_sha256": "4239aef125fed69aad9c131bd74e8ab45feac5ca99461769768787daab35cef9"
+    },
+    {
+      "id": "P4239aef125fe",
+      "canonical_name": "FlashAdventure: A Benchmark for GUI Agents Solving Full Story Arcs in Diverse Adventure Games",
+      "type": "论文",
+      "aliases": [
+        "FlashAdventure：评测GUI智能体在多样冒险游戏中完成完整故事线的基准",
+        "CUA-as-a-Judge",
+        "COAST"
+      ],
+      "appears_in_papers": [
+        "P4239aef125fe"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "papers/P4239aef125fe.md",
+      "html_path": "papers/P4239aef125fe.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "FlashAdventure: A Benchmark for GUI Agents Solving Full Story Arcs in\nDiverse Adventure Games"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "4239aef125fed69aad9c131bd74e8ab45feac5ca99461769768787daab35cef9"
     }
   ],
   "concept_candidates": [
