@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 46,
-    "concepts": 141,
+    "papers": 47,
+    "concepts": 144,
     "bibliographic_citation_edges": 18,
     "concept_candidates": 122
   },
@@ -5964,6 +5964,95 @@
       ],
       "cites_papers": [],
       "source_sha256": "4239aef125fed69aad9c131bd74e8ab45feac5ca99461769768787daab35cef9"
+    },
+    {
+      "id": "C4af74cbcb08b",
+      "canonical_name": "模型对齐",
+      "type": "概念",
+      "aliases": [
+        "alignment"
+      ],
+      "appears_in_papers": [
+        "P9e10ebe4adad"
+      ],
+      "field": "自然语言处理与大语言模型评估",
+      "markdown_path": "concepts/C4af74cbcb08b.md",
+      "html_path": "concepts/C4af74cbcb08b.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Alignment has quickly become a default ingredient in LLM development,\nwith techniques such as reinforcement learning from human feedback\nmaking models act safely, follow instructions, and perform ever-better on\ncomplex tasks."
+        }
+      ],
+      "source_sha256": "9e10ebe4adad23e6ee74be92f337633ac757468cab94488f520f7d53786fd6e0"
+    },
+    {
+      "id": "C162e613c9fd4",
+      "canonical_name": "随机数生成",
+      "type": "概念",
+      "aliases": [
+        "random number generation"
+      ],
+      "appears_in_papers": [
+        "P9e10ebe4adad"
+      ],
+      "field": "自然语言处理与大语言模型评估",
+      "markdown_path": "concepts/C162e613c9fd4.md",
+      "html_path": "concepts/C162e613c9fd4.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "2 Basic Randomness: Number Generation",
+          "quote": "we begin with random\nnumber generation, in which each generated number should not be predictable beyond\nrandom chance."
+        }
+      ],
+      "source_sha256": "9e10ebe4adad23e6ee74be92f337633ac757468cab94488f520f7d53786fd6e0"
+    },
+    {
+      "id": "C90b4f6993426",
+      "canonical_name": "混合策略",
+      "type": "概念",
+      "aliases": [
+        "mixed strategies"
+      ],
+      "appears_in_papers": [
+        "P9e10ebe4adad"
+      ],
+      "field": "自然语言处理与大语言模型评估",
+      "markdown_path": "concepts/C90b4f6993426.md",
+      "html_path": "concepts/C90b4f6993426.html",
+      "evidence": [
+        {
+          "page": 4,
+          "section": "3.1 Background: Mixed Strategy Games",
+          "quote": "In the context of game theory, pure strategies give a complete, deterministic description of a\nplayer’s moves. These are a special case ofmixed strategies(von Neumann & Morgenstern,\n1947) which provide a probability distribution over potential pure strategies."
+        }
+      ],
+      "source_sha256": "9e10ebe4adad23e6ee74be92f337633ac757468cab94488f520f7d53786fd6e0"
+    },
+    {
+      "id": "P9e10ebe4adad",
+      "canonical_name": "Base Models Beat Aligned Models at Randomness and Creativity",
+      "type": "论文",
+      "aliases": [
+        "基础模型在随机性与创造力上优于对齐模型"
+      ],
+      "appears_in_papers": [
+        "P9e10ebe4adad"
+      ],
+      "field": "自然语言处理与大语言模型评估",
+      "markdown_path": "papers/P9e10ebe4adad.md",
+      "html_path": "papers/P9e10ebe4adad.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Base Models Beat Aligned Models at\nRandomness and Creativity"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "9e10ebe4adad23e6ee74be92f337633ac757468cab94488f520f7d53786fd6e0"
     }
   ],
   "concept_candidates": [
