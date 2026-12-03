@@ -128,8 +128,18 @@ def compose_primary(pipeline, instruction, payload):
     target = provenance['paper_path']
     remaining = {path: body for path, body in payload['candidates'].items() if path != target}
     result = primary
+    concept_proposals = []
     if remaining:
         def author_one(path, body):
+            from .new_concept_drafts import load_new_concept
+            proposal = load_new_concept(pipeline, payload, path)
+            if proposal is not None:
+                draft, record = proposal
+                directory = pipeline.job/'primary-composition'/Path(path).stem/'depth-writing'
+                directory.mkdir(parents=True)
+                content.dump(directory/'output.json', draft)
+                content.dump(directory/'reused-new-concept.json', record)
+                return draft, record
             author = Pipeline(pipeline.runner,
                 pipeline.job/'primary-composition'/Path(path).stem, images=pipeline.images)
             draft = author.stage('depth-writing', ARTICLE,
@@ -141,10 +151,12 @@ def compose_primary(pipeline, instruction, payload):
                 valid_article(draft, [path])
             except (ValueError, jsonschema.ValidationError) as exc:
                 raise NeedsReview(str(exc)) from exc
-            return draft
+            return draft, None
         with ThreadPoolExecutor(max_workers=min(4, len(remaining))) as pool:
             futures = [pool.submit(author_one, path, body) for path, body in remaining.items()]
-            drafts = [future.result() for future in futures]
+            results = [future.result() for future in futures]
+            drafts = [result[0] for result in results]
+            concept_proposals = [result[1] for result in results if result[1] is not None]
         result = {key: primary[key] + [row for draft in drafts for row in draft[key]]
                   for key in ('pages', 'sources', 'review')}
     valid_article(result, payload['candidates'])
@@ -155,5 +167,6 @@ def compose_primary(pipeline, instruction, payload):
         composed_payload_sha256=digest(result),
         composed_output_sha256=hashlib.sha256((directory/'output.json').read_bytes()).hexdigest(),
         remaining_stages=['primary-composition/'+Path(path).stem+'/depth-writing' for path in remaining],
+        new_concept_proposals=concept_proposals,
         remaining_stage=None if not remaining else 'See remaining_stages'))
     return result
