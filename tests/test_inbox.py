@@ -171,6 +171,32 @@ class InboxTests(unittest.TestCase):
             paragraph='论文进一步将判别结果联系到总变差距离。'
             self.assertEqual(content.relink(heading+'\n\n'+paragraph,entities,'Psurvey'),
                 heading+'\n\n论文进一步将判别结果联系到[[总变差距离|总变差距离]]。')
+    def test_explicit_heading_link_consumes_first_prose_link(self):
+        entities=[dict(id='Ctv',canonical_name='总变差距离',aliases=['total variation distance'])]
+        for level in range(1,7):
+            for link in ('[[总变差距离]]','[[total variation distance|TV]]'):
+                text='#'*level+' 从准确率到'+link+'\n\n总变差距离用于比较分布。'
+                self.assertEqual(content.relink(text,entities,'Psurvey'),text)
+    def test_heading_protected_literals_do_not_consume_first_prose_link(self):
+        entities=[dict(id='Ctv',canonical_name='总变差距离',aliases=[])]
+        for literal in ('`[[总变差距离]]`','[说明](https://example.org/[[总变差距离]])','[[未知目标|总变差距离]]'):
+            text='### '+literal+'\n\n总变差距离用于比较分布。'
+            self.assertEqual(content.relink(text,entities,'Psurvey'),
+                '### '+literal+'\n\n[[总变差距离|总变差距离]]用于比较分布。')
+    def test_published_explicit_heading_links_do_not_repeat_in_prose(self):
+        cases=[
+            ('P03','C044','技术框架','### [[技术框架|技术框架]]不是功能清单',
+             '论文以技术框架（technological frames）描述人们关于技术及其工作用途的假设、期待和解释。'),
+            ('P11','C017','冷启动','### 如何解决[[冷启动|冷启动]]',
+             '这是一种冷启动安排，不是论文对300名用户做有效性实验。'),
+            ('C019','C024','参与式设计','### [[参与式设计|参与式设计]]中的利益相关者理解',
+             '这里，半结构访谈是参与式设计中理解利益相关者的一种技术；参与式设计则是让受设计影响的人参与设计过程的更广泛安排。'),
+            ('P305e0b7caac9','C156874a88ab6','机器人形态','### [[机器人形态|机器人形态]]：分开记录四类线索',
+             '机器人形态在这里不限于外壳，而包括外观、交流、运动和情境信息四个维度。')]
+        for paper_id,target_id,name,heading,paragraph in cases:
+            with self.subTest(paper_id=paper_id):
+                text=heading+'\n\n'+paragraph
+                self.assertEqual(content.relink(text,[dict(id=target_id,canonical_name=name,aliases=[])],paper_id),text)
     def test_pull_conflict_cannot_commit_candidate(self):
         from automation import inbox
         calls=[]

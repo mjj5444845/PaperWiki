@@ -147,6 +147,11 @@ def relink(body,entities,self_id):
     for segment in re.split(r'(^#{1,6}[ \t]+.*?$)',body,flags=re.M):
         if re.match(r'^#{1,6}[ \t]+',segment):
             if segment.startswith('## '):nav=segment.strip() in ['## 参见','## 参考文献']
+            if not nav:
+                for match in pat.finditer(segment):
+                    if match.group(1):
+                        entity=lookup.get(match.group(1).partition('|')[0].casefold())
+                        if entity:seen.add(entity['id'])
             out.append(segment);continue
         if nav:out.append(segment);continue
         def sub(m):
