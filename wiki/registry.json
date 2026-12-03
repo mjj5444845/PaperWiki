@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 48,
-    "concepts": 146,
+    "papers": 49,
+    "concepts": 149,
     "bibliographic_citation_edges": 18,
     "concept_candidates": 122
   },
@@ -6123,6 +6123,95 @@
       ],
       "cites_papers": [],
       "source_sha256": "b67436c0b60b77b016c4fc789e757a0ce3bf4c116e409a6463569204c0b5d35a"
+    },
+    {
+      "id": "Cdfb62ce6a43b",
+      "canonical_name": "语言模型",
+      "type": "概念",
+      "aliases": [
+        "language models"
+      ],
+      "appears_in_papers": [
+        "P4e427077216e"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/Cdfb62ce6a43b.md",
+      "html_path": "concepts/Cdfb62ce6a43b.html",
+      "evidence": [
+        {
+          "page": 5,
+          "section": "3.1 Extracting the output distribution",
+          "quote": "To obtain this distribution, we\nprompt the model and obtain the next-token log probabilities. Speciﬁcally, we measure the log\nprobabilities assigned to each of the answer choices"
+        }
+      ],
+      "source_sha256": "4e427077216e584b757849409abcc6f1690dfa0df6f85e8d12e8a1356e0d56d0"
+    },
+    {
+      "id": "Ce37f19565a3c",
+      "canonical_name": "民意调查",
+      "type": "概念",
+      "aliases": [
+        "public opinion surveys"
+      ],
+      "appears_in_papers": [
+        "P4e427077216e"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/Ce37f19565a3c.md",
+      "html_path": "concepts/Ce37f19565a3c.html",
+      "evidence": [
+        {
+          "page": 4,
+          "section": "2.1 The power of surveys",
+          "quote": "Finally,\nsurveys determine humans’ opinions on these topics through extensive polling of the public at\nlarge."
+        }
+      ],
+      "source_sha256": "4e427077216e584b757849409abcc6f1690dfa0df6f85e8d12e8a1356e0d56d0"
+    },
+    {
+      "id": "C60fb4dd3c29e",
+      "canonical_name": "一阶瓦瑟斯坦距离",
+      "type": "概念",
+      "aliases": [
+        "1-Wasserstein distance"
+      ],
+      "appears_in_papers": [
+        "P4e427077216e"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/C60fb4dd3c29e.md",
+      "html_path": "concepts/C60fb4dd3c29e.html",
+      "evidence": [
+        {
+          "page": 6,
+          "section": "3.2 Evaluating the model’s response",
+          "quote": "We thus choose the 1-Wasserstein distance (WD ), which for a pair of distributions D1 and D2, is\ndeﬁned as the minimum cost for transforming D1 into D2. Note that here the cost of transformation\naccounts for the similarity between answer choices."
+        }
+      ],
+      "source_sha256": "4e427077216e584b757849409abcc6f1690dfa0df6f85e8d12e8a1356e0d56d0"
+    },
+    {
+      "id": "P4e427077216e",
+      "canonical_name": "Whose Opinions Do Language Models Reflect?",
+      "type": "论文",
+      "aliases": [
+        "语言模型反映了谁的观点？"
+      ],
+      "appears_in_papers": [
+        "P4e427077216e"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "papers/P4e427077216e.md",
+      "html_path": "papers/P4e427077216e.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Whose Opinions Do Language Models Reﬂect?"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "4e427077216e584b757849409abcc6f1690dfa0df6f85e8d12e8a1356e0d56d0"
     }
   ],
   "concept_candidates": [

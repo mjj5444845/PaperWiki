@@ -15,7 +15,7 @@ infobox:
   arXiv: '[2505.00047v2](https://arxiv.org/abs/2505.00047v2)'
 ---
 
-《Base Models Beat Aligned Models at Randomness and Creativity》是Peter West与Christopher Potts发表于COLM 2025的语言模型评估论文，研究[[后训练|后训练]]是否会削弱模型生成不可预测输出的能力。作者比较同属Llama 3.1家族的基础模型与四种对齐版本，分别测试随机整数、[[混合策略]]游戏和四行诗创作。基础模型的单整数分布更接近均匀，在受测游戏中较难被确定性对手利用，并赢得四个诗歌主题的全部原创性比赛；这些优势没有同时表现为更高的诗歌悦人性或总体偏好。研究发现的是特定模型、任务与评价指标下的差异，没有证明基础模型全面优于对齐模型，也没有证明不可预测性与其他能力之间存在必然权衡。[^identity][^numbers][^games][^poetry][^conclusion]
+《Base Models Beat Aligned Models at Randomness and Creativity》是Peter West与Christopher Potts发表于COLM 2025的[[语言模型|语言模型]]评估论文，研究[[后训练|后训练]]是否会削弱模型生成不可预测输出的能力。作者比较同属Llama 3.1家族的基础模型与四种对齐版本，分别测试随机整数、[[混合策略]]游戏和四行诗创作。基础模型的单整数分布更接近均匀，在受测游戏中较难被确定性对手利用，并赢得四个诗歌主题的全部原创性比赛；这些优势没有同时表现为更高的诗歌悦人性或总体偏好。研究发现的是特定模型、任务与评价指标下的差异，没有证明基础模型全面优于对齐模型，也没有证明不可预测性与其他能力之间存在必然权衡。[^identity][^numbers][^games][^poetry][^conclusion]
 
 ## 背景与研究问题
 
