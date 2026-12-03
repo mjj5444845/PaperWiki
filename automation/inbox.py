@@ -55,11 +55,20 @@ class Runner:
     def __init__(self,root=ROOT,config=None):
         self.root=Path(root);self.config=config or json.loads(content.read(self.root/'automation/config.json'))
         self.state=self.root/'state';self.inbox=self.root/'inbox';self.reports=self.root/'reports'
+        collections_path=self.root/'wiki/collections.json'
+        self.collections=json.loads(content.read(collections_path)) if collections_path.exists() else {}
+        for key,collection in self.collections.items():
+            directory=Path(collection['inbox_directory'])
+            if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',key) or directory.is_absolute() or not directory.parts or any(p in ['..','.trash'] for p in directory.parts):
+                raise ValueError('材料栏目配置含非法收件箱目录')
+            target=self.inbox/directory
+            if not target.resolve().is_relative_to(self.inbox.resolve()):raise ValueError('材料目录不能指向收件箱外')
+            target.mkdir(parents=True,exist_ok=True)
         for p in [self.state/'logs',self.inbox/'.trash',self.reports]:p.mkdir(parents=True,exist_ok=True)
         self.ledger=self.state/'manifest.json';self.data=json.loads(content.read(self.ledger)) if self.ledger.exists() else {'schema_version':1,'papers':{}}
         if self.data.get('schema_version')!=1 or not isinstance(self.data.get('papers'),dict):raise ValueError('台账格式错误，拒绝重新创建')
         self.run_id=now().strftime('%Y%m%dT%H%M%S')+'-'+uuid.uuid4().hex[:6];self.events=[];self.review=[];self.started=time.monotonic()
-        self.summary={'new':0,'published':[],'failed':[],'duplicates':[],'concepts':[],'modified':[],'trashed':[],'purged':[]}
+        self.summary={'new':0,'published':[],'tagged':[],'failed':[],'duplicates':[],'concepts':[],'modified':[],'trashed':[],'purged':[]}
     def save(self):atomic(self.ledger,self.data)
     def note(self,text):
         text=text.replace(str(self.root),'<project>');self.events.append(text)
@@ -70,6 +79,12 @@ class Runner:
         path=self.inbox/rel
         if path.is_symlink() or not path.resolve().is_relative_to(self.inbox.resolve()):raise ValueError('不接受收件箱外的文件或符号链接')
         return path
+    def collections_for(self,files):
+        return sorted(key for key,collection in self.collections.items() if any(
+            not Path(rel).is_absolute() and '..' not in Path(rel).parts and
+            Path(collection['inbox_directory']) in Path(rel).parents for rel in files))
+    def retains_source(self,rel):
+        return any(self.collections[key].get('retain_source',False) for key in self.collections_for([rel]))
     def scan(self):
         found={}
         for path in sorted(self.inbox.rglob('*')):
@@ -92,6 +107,8 @@ class Runner:
                 record=dict(sha256=digest,filename=files[0],files=files,title='',status='pending',page_path=None,commit_sha=None,page_url=None,attempts=0,first_seen=stamp(),published_at=None,error=None)
                 self.data['papers'][digest]=record;self.summary['new']+=1
                 if len(files)>1:self.summary['duplicates'].append('同批重复：'+'、'.join(files[1:]))
+            memberships=sorted(set(record.get('collections',[]))|set(self.collections_for(files)))
+            if memberships:record['collections']=memberships
         self.save();return found
     def extract_pdf(self,path,job):
         from pypdf import PdfReader
@@ -219,8 +236,70 @@ review 记录所有不确定点，不在正文猜测。checklist 对完整 skill
             if not candidate.resolve().is_relative_to((Path(work)/'wiki').resolve()) or sha(candidate)!=expected:
                 raise NeedsReview('验收后候选内容变化，必须重新核对：'+path)
 
+    def tag_paper(self,work,record):
+        path=Path(work)/'wiki/registry.json';registry=json.loads(content.read(path))
+        matches=[e for e in registry['entities'] if e['type']=='论文' and (
+            e.get('source_sha256')==record['sha256'] or 'wiki/'+e['markdown_path']==record.get('page_path'))]
+        if len(matches)!=1:raise ValueError('无法唯一定位待标注的已收录论文')
+        paper=matches[0];memberships=sorted(set(paper.get('collections',[]))|set(record.get('collections',[])))
+        if memberships==paper.get('collections',[]):return False
+        paper['collections']=memberships;content.dump(path,registry);return True
+
+    def verify_collection_update(self,work,record):
+        # Folder membership changes navigation only; no article, evidence or other registry metadata may change.
+        original=json.loads(content.read(self.root/'wiki/registry.json'))
+        candidate=json.loads(content.read(Path(work)/'wiki/registry.json'))
+        expected=json.loads(json.dumps(original))
+        matches=[e for e in expected['entities'] if e['type']=='论文' and (
+            e.get('source_sha256')==record['sha256'] or 'wiki/'+e['markdown_path']==record.get('page_path'))]
+        if len(matches)!=1:raise ValueError('材料标签更新没有唯一论文目标')
+        paper=matches[0]
+        allowed=set(self.collections_for(record.get('files',[record['filename']])))
+        if not set(record.get('collections',[]))<=allowed:raise ValueError('材料标签缺少对应收件箱目录')
+        paper['collections']=sorted(set(paper.get('collections',[]))|set(record.get('collections',[])))
+        if candidate!=expected:raise ValueError('材料标签更新包含其他注册表修改')
+        source_dir=self.root/'wiki';candidate_dir=Path(work)/'wiki'
+        paths={p.relative_to(directory) for directory in [source_dir,candidate_dir]
+               for p in directory.rglob('*') if p.is_file() and p.suffix in ['.md','.json']}
+        for rel in paths-{Path('registry.json')}:
+            original_path=source_dir/rel;path=candidate_dir/rel
+            if not original_path.exists() or not path.exists() or path.is_symlink() or path.read_bytes()!=original_path.read_bytes():
+                raise ValueError('材料标签更新不能修改正文或其他材料')
+
+    def sync_collections(self,record):
+        memberships=record.get('collections',[])
+        if not memberships or set(memberships)<=set(record.get('published_collections',[])):return
+        try:
+            self.clean_git();baseline=git('rev-parse','HEAD',cwd=self.root)
+            job=self.state/'logs'/self.run_id/(record['sha256']+'-collections-'+uuid.uuid4().hex[:6]);job.mkdir(parents=True,exist_ok=True)
+            work=self.make_work(job)
+            if self.tag_paper(work,record):
+                self.verify_collection_update(work,record);self.check(work)
+                self.publish_changes(work,record,baseline,'标注备考材料：'+record['title'],commit_key='collection_commit_sha')
+            else:
+                # The process can stop after commit but before recording its SHA. In that case HEAD
+                # must also be verified remotely before declaring the existing local tag published.
+                commit=record.get('collection_commit_sha') or baseline
+                if not self.remote_has(commit):
+                    try:git('pull','--rebase','origin',self.config['branch'],cwd=self.root)
+                    except Exception:
+                        git('rebase','--abort',cwd=self.root,check=False);raise ValueError('材料标签推送重试同步失败；已撤销 rebase')
+                    if subprocess.run(['git','merge-base','--is-ancestor',commit,'HEAD'],cwd=self.root,capture_output=True).returncode:
+                        raise ValueError('待重试的材料标签提交已改写，需人工核验')
+                    git('push','origin',self.config['branch'],cwd=self.root)
+                    if not self.remote_has(commit):raise ValueError('材料标签提交尚未推送')
+                record['collection_commit_sha']=commit
+            record['published_collections']=memberships[:];record.pop('collection_error',None);self.save()
+            self.summary['tagged'].append(record['title']);self.note('材料栏目已同步：'+record['title'])
+        except Exception as e:
+            record['collection_error']=str(e).replace(str(self.root),'<project>');self.save()
+            self.review.append('材料栏目待同步：'+record['title']+'：'+record['collection_error']);self.note(self.review[-1])
+
     def publish(self,work,record,baseline):
         self.verify_depth(work,record)
+        self.publish_changes(work,record,baseline,'新增论文：'+record['title']+'（共 1 篇）')
+
+    def publish_changes(self,work,record,baseline,message,commit_key='commit_sha'):
         self.clean_git()
         if git('rev-parse','HEAD',cwd=self.root)!=baseline:raise ValueError('生成期间本地提交变化，下次重做')
         # Pull before copying candidate files or committing. A conflict cannot create a content commit.
@@ -245,16 +324,18 @@ review 记录所有不确定点，不在正文猜测。checklist 对完整 skill
             if set(staged)!=set(changed):raise ValueError('暂存清单与本次生成文件不一致')
             if any(not p.startswith('wiki/') or not p.endswith(('.md','.json')) for p in staged):raise ValueError('暂存含不允许上传文件')
             git('diff','--cached','--check',cwd=self.root)
-            git('commit','-m','新增论文：'+record['title']+'（共 1 篇）',cwd=self.root)
+            git('commit','-m',message,cwd=self.root)
         except Exception:
             git('reset','--quiet','--',*changed,cwd=self.root,check=False)
             for path,old in backups.items():
                 if old is None:path.unlink(missing_ok=True)
                 else:path.write_bytes(old)
             raise
-        record['commit_sha']=git('rev-parse','HEAD',cwd=self.root);record['phase']='committed';self.save()
+        record[commit_key]=git('rev-parse','HEAD',cwd=self.root)
+        if commit_key=='commit_sha':record['phase']='committed'
+        self.save()
         git('push','origin',self.config['branch'],cwd=self.root)
-        if not self.remote_has(record['commit_sha']):raise ValueError('推送后远端未包含提交')
+        if not self.remote_has(record[commit_key]):raise ValueError('推送后远端未包含提交')
     def deployed(self,record):
         repo=self.config['repository'];workflow=self.config['workflow'];branch=self.config['branch']
         runs=json.loads(command(['gh','api',f'repos/{repo}/actions/workflows/{workflow}/runs?branch={branch}&per_page=1'],cwd=self.root))['workflow_runs']
@@ -278,7 +359,9 @@ review 记录所有不确定点，不在正文猜测。checklist 对完整 skill
         raise ValueError('部署验证待下次重试：'+last)
     def process(self,digest,files):
         r=self.data['papers'][digest]
-        if r['status'] in ['published','cleaned'] or r.get('needs_review') or r['attempts']>=self.config['max_attempts']:return
+        if r['status'] in ['published','cleaned']:
+            self.sync_collections(r);return
+        if r.get('needs_review') or r['attempts']>=self.config['max_attempts']:return
         r['status']='processing';r['attempts']+=1;r['error']=None;self.save()
         try:
             if r.get('commit_sha'):
@@ -307,6 +390,7 @@ review 记录所有不确定点，不在正文猜测。checklist 对完整 skill
                     if old['status'] in ['published','cleaned'] and cached.exists():histories.append(json.loads(content.read(cached)))
                 before={p.relative_to(work/'wiki').as_posix():content.read(p) for p in (work/'wiki').rglob('*.md')}
                 paper,concepts,changed=content.generate(work,data,pages,digest,self.review,histories)
+                self.tag_paper(work,r)
                 self.archive_source(digest,paper,pages,path)
                 content.update_home_batch(work,paper['id'],self.run_id)
                 packet=pipeline.run(work,paper,pages,prepared,data,before)
@@ -318,6 +402,7 @@ review 记录所有不确定点，不在正文猜测。checklist 对完整 skill
                 extract=self.root/'extract'/('inbox-'+digest+'.json');content.dump(extract,{'sha256':digest,'paper_id':paper['id'],**data})
             r.update(status='published',published_at=r.get('published_at') or stamp(),phase='pushed',error=None);self.save()
             self.summary['published'].append(r['title']);self.note('已推送：'+r['title'])
+            self.sync_collections(r)
             try:r['deployment_url']=self.wait_deployed(r);r['verified_at']=stamp();self.save();self.note('部署与线上标题验证通过：'+r['title'])
             except Exception as e:self.note(str(e));self.review.append(r['title']+'：'+str(e))
         except Exception as e:
@@ -333,6 +418,7 @@ review 记录所有不确定点，不在正文猜测。checklist 对完整 skill
                 candidates=[]
                 for rel in r.get('files',[r['filename']]):
                     try:
+                        if self.retains_source(rel):continue
                         p=self.source(rel)
                         if p.exists():
                             if sha(p)!=digest:raise ValueError('同名文件哈希已变化，保留 '+rel)
@@ -355,6 +441,7 @@ review 记录所有不确定点，不在正文猜测。checklist 对完整 skill
                     r['deployment_url']=self.deployed(r)
                     for rel,p in candidates:
                         # Recheck immediately before rename; replacements never qualify.
+                        if self.retains_source(rel):continue
                         if sha(p)!=digest:raise ValueError('移动前哈希变化，保留 '+rel)
                         dest=self.inbox/'.trash'/digest/(uuid.uuid4().hex[:8]+'-'+p.name);dest.parent.mkdir(parents=True,exist_ok=True)
                         entry={'path':dest.relative_to(self.inbox).as_posix(),'source':rel,'trashed_at':stamp(),'purged_at':None}
@@ -368,6 +455,7 @@ review 记录所有不确定点，不在正文猜测。checklist 对完整 skill
             # Only ledger-recorded, hash-verified files with an elapsed 14-day retention may be purged.
             if r['status']=='cleaned':
                 for entry in r.get('trash',[]):
+                    if self.retains_source(entry.get('source','')) or self.retains_source(entry['path']):continue
                     if entry.get('purged_at') or age(entry['trashed_at'])<self.config['trash_days']*86400:continue
                     try:
                         p=self.source(entry['path'])
@@ -381,7 +469,7 @@ review 记录所有不确定点，不在正文猜测。checklist 对完整 skill
     def report(self):
         # Reports intentionally omit raw PDF quotes, absolute paths, worker output and credentials.
         lines=['# 收件箱运行简报', '', '时间：'+stamp(), '', '本次新哈希：'+str(self.summary['new'])+'；发布：'+str(len(self.summary['published']))+'；失败：'+str(len(self.summary['failed']))+'。']
-        labels={'published':'已发布','failed':'失败','duplicates':'重复文件（未重新处理）','concepts':'新建概念','modified':'修改已有页面','trashed':'移入隔离区（保留 14 天）','purged':'已满保留期并彻底删除'}
+        labels={'published':'已发布','tagged':'已同步材料栏目','failed':'失败','duplicates':'重复文件（未重新处理正文）','concepts':'新建概念','modified':'修改已有页面','trashed':'移入隔离区（保留 14 天）','purged':'已满保留期并彻底删除'}
         for key,label in labels.items():lines+=['','## '+label,'']+(['- '+v for v in dict.fromkeys(self.summary[key])] or ['无。'])
         lines+=['','## 待复核','']+(['- '+x for x in dict.fromkeys(self.review)] or ['无。'])
         exhausted=[r['filename'] for r in self.data['papers'].values() if r['status']=='failed' and r['attempts']>=self.config['max_attempts']]

@@ -4,6 +4,10 @@
 
 [访问论文百科](https://mjj5444845.github.io/PaperWiki/)
 
+## Comprehensive Exam
+
+将备考论文 PDF 放到 `inbox/comprehensive-exam/`，会按现有流程处理并加入网站的 Comprehensive Exam 专题。该目录中的原始 PDF 长期保留。已收录的相同论文只补充专题标签，不重复建页。具体流程见[论文收件箱说明](automation/README.md)。
+
 ## 领域范围
 
 - 交互技术与评估

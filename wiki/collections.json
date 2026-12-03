@@ -1,0 +1,8 @@
+{
+  "comprehensive-exam": {
+    "title": "Comprehensive Exam",
+    "description": "用于综合考试准备的论文与阅读材料。",
+    "inbox_directory": "comprehensive-exam",
+    "retain_source": true
+  }
+}

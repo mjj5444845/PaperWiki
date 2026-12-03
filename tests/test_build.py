@@ -3,6 +3,66 @@ from unittest.mock import patch
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('builder',ROOT/'build.py');builder=importlib.util.module_from_spec(spec);spec.loader.exec_module(builder)
 class BuildTests(unittest.TestCase):
+    def collection_fixture(self, root, marked=True, with_definition=True):
+        (root/'wiki').mkdir()
+        (root/'templates').symlink_to(ROOT/'templates',target_is_directory=True)
+        (root/'assets').symlink_to(ROOT/'assets',target_is_directory=True)
+        (root/'wiki/index.md').write_text('论文阅读库。',encoding='utf-8')
+        if with_definition:
+            (root/'wiki/collections.json').write_text((ROOT/'wiki/collections.json').read_text(),encoding='utf-8')
+        entities=[]
+        for pid,kind,member in [('P1','论文',marked),('P2','论文',False),('C1','概念',True)]:
+            folder='papers' if kind=='论文' else 'concepts'
+            path=root/'wiki'/folder/(pid+'.md')
+            path.parent.mkdir(exist_ok=True)
+            # Frontmatter is deliberately unmarked: registry membership is authoritative.
+            path.write_text('---\ntitle: '+pid+'\n---\n'+pid+'简介。',encoding='utf-8')
+            entities.append(dict(id=pid,type=kind,canonical_name=pid,aliases=[],field='原有领域',
+                markdown_path=folder+'/'+pid+'.md',html_path=folder+'/'+pid+'.html',
+                collections=['comprehensive-exam'] if member else []))
+        (root/'wiki/registry.json').write_text(json.dumps({'entities':entities}),encoding='utf-8')
+
+    def test_collection_membership_preserves_regular_lists_and_paths(self):
+        for base in ['/','/PaperWiki/','/renamed-repo/']:
+            with self.subTest(base=base),tempfile.TemporaryDirectory() as tmp:
+                root=pathlib.Path(tmp)
+                self.collection_fixture(root)
+                with patch.dict(os.environ,{'BASE_URL':base}),patch.object(builder,'R',root),patch.object(builder,'OUT',root/'site'):
+                    pages=builder.build()
+                site=root/'site'
+                collection=(site/'comprehensive-exam.html').read_text()
+                article=collection.split('<article class="prose">',1)[1].split('</article>',1)[0]
+                self.assertIn('共 1 篇论文',article)
+                self.assertIn('href="'+base+'papers/P1.html"',article)
+                self.assertNotIn('P2',article)
+                self.assertNotIn('C1',article)
+                self.assertIn('href="'+base+'comprehensive-exam.html"',(site/'index.html').read_text().split('<article class="prose">',1)[1])
+                for pid in ['P1','P2','C1']:
+                    page=(site/pages[pid]['path']).read_text()
+                    self.assertIn('href="'+base+'comprehensive-exam.html"',page.split('</nav>',1)[0])
+                    categories=page.split('<div class="categories">',1)[1].split('</div>',1)[0]
+                    self.assertEqual('Comprehensive Exam' in categories,pid=='P1')
+                    self.assertEqual(pages[pid]['field'],'原有领域')
+                for filename in ['all.html','papers.html']:
+                    regular=(site/filename).read_text().split('<article class="prose">',1)[1]
+                    self.assertIn('data-page="P1"',regular)
+                    self.assertIn('data-page="P2"',regular)
+                self.assertEqual(json.loads((site/'link-report.json').read_text())['errors'],[])
+
+    def test_collection_empty_state_and_legacy_fixtures(self):
+        for with_definition in [True,False]:
+            with self.subTest(with_definition=with_definition),tempfile.TemporaryDirectory() as tmp:
+                root=pathlib.Path(tmp)
+                self.collection_fixture(root,marked=False,with_definition=with_definition)
+                with patch.dict(os.environ,{'BASE_URL':'/'}),patch.object(builder,'R',root),patch.object(builder,'OUT',root/'site'):
+                    builder.build()
+                collection=root/'site/comprehensive-exam.html'
+                self.assertEqual(collection.exists(),with_definition)
+                if with_definition:
+                    text=collection.read_text()
+                    self.assertIn('共 0 篇论文',text)
+                    self.assertIn('尚未收录标记为此专题的论文',text)
+
     def test_footnote_reuse_is_valid_but_conflicting_definitions_fail(self):
         builder.validate_footnotes('A[^source] B[^source]\n\n[^source]: A source')
         with self.assertRaisesRegex(ValueError, 'Duplicate footnote'):

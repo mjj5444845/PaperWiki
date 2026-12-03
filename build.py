@@ -84,6 +84,13 @@ def validate_footnotes(body):
 def build():
     base = base_url()
     registry = json.loads((R/'wiki/registry.json').read_text())
+    collection_file = R/'wiki/collections.json'
+    collection_definitions = json.loads(collection_file.read_text()) if collection_file.exists() else {}
+    reading_collections = {}
+    for key, value in collection_definitions.items():
+        if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', key) or key in {'index','all','papers','concepts','help','missing','resolve','404'}:
+            raise ValueError('Invalid collection ID: '+key)
+        reading_collections[key] = dict(id=key,title=value['title'],description=value.get('description',''),path=key+'.html')
     entities = {e['id']:e for e in registry['entities']}
     pages, lookup = {}, {}
     for e in entities.values():
@@ -95,6 +102,7 @@ def build():
         lead = body.split('\n## ',1)[0]
         pages[pid] = dict(id=pid,title=title,body=body,meta=meta,path=e['html_path'],kind=e['type'],
             aliases=e['aliases'],field=meta.get('field',e.get('field','研究方法与基础概念')),
+            collections=[c for key,c in reading_collections.items() if e['type']=='论文' and key in e.get('collections',[])],
             intro=plain(lead)[:700],outlinks=set(),redlinks=set(),backlinks=[])
         for name in [title,e['canonical_name']]+e['aliases']:
             key=name.casefold()
@@ -126,6 +134,7 @@ def build():
     env=Environment(loader=FileSystemLoader(R/'templates'),autoescape=select_autoescape(['html']))
     template=env.get_template('page.html')
     site={'base':base,'name':os.environ.get('SITE_NAME','论文百科'),'repo_url':'https://github.com/'+os.environ.get('GITHUB_REPOSITORY','mjj5444845/PaperWiki'),'papers':sum(p['kind']=='论文' for p in pages.values()),'concepts':sum(p['kind']=='概念' for p in pages.values())}
+    site['collections'] = list(reading_collections.values())
     def write(path,page):
         dest=OUT/path;dest.parent.mkdir(parents=True,exist_ok=True)
         dest.write_text(template.render(site=site,page=page),encoding='utf-8')
@@ -137,6 +146,15 @@ def build():
         if p['kind']=='论文':groups[p['field']].append(p)
     meta,indexbody=read_page(R/'wiki/index.md')
     home=linker.render(markdown.markdown(indexbody,extensions=['tables']),{'id':''},record=False)
+    if reading_collections:
+        home+='<h2>阅读专题</h2><ul class="page-list">'
+        for collection in reading_collections.values():
+            members=[p for p in allpages if collection in p['collections']]
+            home+='<li><a href="'+base+collection['path']+'">'+html.escape(collection['title'])+'</a><p>'+html.escape(collection['description'])+' 共 '+str(len(members))+' 篇论文。</p></li>'
+            body='<p>'+html.escape(collection['description'])+'</p><p>共 '+str(len(members))+' 篇论文。</p>'
+            body+=listing('收录论文',members) if members else '<p>尚未收录标记为此专题的论文。</p>'
+            write(collection['path'],dict(id='',title=collection['title'],intro=collection['description'],content=body,kind='专题',meta={},backlinks=[],field='阅读专题',toc=''))
+        home+='</ul>'
     latest=[]
     for pid in meta.get('latest_papers',[]):
         if pid not in pages or pages[pid]['kind']!='论文':
