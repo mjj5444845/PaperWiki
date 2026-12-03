@@ -144,8 +144,10 @@ def relink(body,entities,self_id):
     if not names:return body
     pat=re.compile(r'\[\[([^\n]+?)\]\]|\[[^\]\n]*\]\([^\n)]*\)|\[\^[^]]+\]|`[^`]+`|https?://\S+|(?P<term>'+ '|'.join(re.escape(n) for n in names)+')',re.I)
     seen=set();out=[];nav=False
-    for segment in re.split(r'(^## .*?$)',body,flags=re.M):
-        if segment.startswith('## '):nav=segment.strip() in ['## 参见','## 参考文献'];out.append(segment);continue
+    for segment in re.split(r'(^#{1,6}[ \t]+.*?$)',body,flags=re.M):
+        if re.match(r'^#{1,6}[ \t]+',segment):
+            if segment.startswith('## '):nav=segment.strip() in ['## 参见','## 参考文献']
+            out.append(segment);continue
         if nav:out.append(segment);continue
         def sub(m):
             if m.group(1):

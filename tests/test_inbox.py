@@ -164,6 +164,13 @@ class InboxTests(unittest.TestCase):
         entities=[dict(id='C1',canonical_name='测试',aliases=['testing'])]
         text=content.relink('测试 testing 测试\n\n## 参见\n\n- [[测试]]',entities,'P1')
         self.assertEqual(text.split('## 参见')[0].count('[['),1)
+    def test_subheading_does_not_consume_first_prose_link(self):
+        entities=[dict(id='Ctv',canonical_name='总变差距离',aliases=['total variation distance'])]
+        for level in range(1,7):
+            heading='#'*level+' 从准确率到总变差距离的条件'
+            paragraph='论文进一步将判别结果联系到总变差距离。'
+            self.assertEqual(content.relink(heading+'\n\n'+paragraph,entities,'Psurvey'),
+                heading+'\n\n论文进一步将判别结果联系到[[总变差距离|总变差距离]]。')
     def test_pull_conflict_cannot_commit_candidate(self):
         from automation import inbox
         calls=[]
