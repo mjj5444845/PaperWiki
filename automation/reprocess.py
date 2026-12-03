@@ -2,6 +2,8 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
+import re
+from pathlib import Path
 
 from . import content
 from .depth import Pipeline, NeedsReview, digest
@@ -133,21 +135,44 @@ class ArticleRevisionPipeline(Pipeline):
         return super().stage(name, schema, instruction, payload, web)
 
 
+def scan_requested(runner, requested):
+    """Limit recovery to recorded source paths before scanning or modifying the ledger."""
+    if not requested:
+        return runner.scan()
+    missing = set(requested)-runner.data['papers'].keys()
+    if missing:
+        raise ValueError('未登记的恢复哈希：'+','.join(sorted(missing)))
+    paths = {runner.source(rel) for h in requested
+             for rel in runner.data['papers'][h].get('files',[runner.data['papers'][h]['filename']])}
+    return runner.scan(paths=[p for p in paths if p.is_file()])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--workers', type=int, default=3, choices=range(1,5))
     parser.add_argument('--sha', action='append', help='仅重处理指定的完整SHA-256，可重复')
+    parser.add_argument('--cohort', type=Path, help='仅处理JSON列表记载的已知PDF哈希，不扫描其他材料')
+    parser.add_argument('--batch-id', help='继续同一首页批次，同时为日志使用新的运行ID')
     args = parser.parse_args()
     runner = RecoveryRunner()
     # This explicit user-triggered batch may need longer than a scheduled scan.
     runner.config = dict(runner.config, max_run_seconds=86400)
+    runner.batch_id = args.batch_id or runner.run_id
+    requested = set(args.sha or [])
+    if args.cohort:
+        cohort = json.loads(content.read(args.cohort))
+        if not isinstance(cohort,list) or not cohort:
+            raise ValueError('cohort必须是完整SHA-256列表')
+        requested.update(cohort)
+    if any(not isinstance(h,str) or not re.fullmatch('[0-9a-f]{64}',h) for h in requested):
+        raise ValueError('必须提供完整SHA-256')
     runner.clean_git()
     with Lock(runner.state/'run.lock', runner.config['lock_seconds']):
         runner.data = json.loads(content.read(runner.ledger))
         atomic(runner.state/('manifest-before-'+runner.run_id+'.json'), runner.data)
-        found = runner.scan()
+        found = scan_requested(runner, requested)
         selected = {h:f for h,f in found.items()
-                    if (not args.sha or h in args.sha)
+                    if (not requested or h in requested)
                     and runner.data['papers'][h]['status'] not in ('published','cleaned')}
         for digest in selected:
             r = runner.data['papers'][digest]

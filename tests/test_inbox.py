@@ -132,6 +132,26 @@ class InboxTests(unittest.TestCase):
     def test_evidence_must_match_physical_page(self):
         with self.assertRaises(ValueError):content.validate_evidence([{'page':2,'quote':'42','section':'Results'}],[{'text':'42'}])
         content.validate_evidence([{'page':1,'quote':'4 2','section':'Results'}],[{'text':'42'}])
+    def test_alignment_alias_requires_explicit_disambiguation(self):
+        entities=[dict(id='Calign',canonical_name='模型对齐',aliases=['alignment'])]
+        geometry='The alignment of geometric display positions is adjusted.'
+        self.assertEqual(content.relink(geometry,entities,'Ptest'),geometry)
+        heading='Alignment controls the position of physical objects.'
+        self.assertEqual(content.relink(heading,entities,'Ptest'),heading)
+        for prefix in ['物理','几何','建筑']:
+            sentence='系统让地图中的第二个地标也与'+prefix+'模型对齐。'
+            self.assertEqual(content.relink(sentence,entities,'Ptest'),sentence)
+        model='语言模型对齐用于训练语言模型。'
+        self.assertEqual(content.relink(model,entities,'Ptest'),'语言[[模型对齐|模型对齐]]用于训练语言模型。')
+        embodied='物理世界中的语言模型对齐仍是语言模型训练问题。'
+        self.assertEqual(content.relink(embodied,entities,'Ptest'),'物理世界中的语言[[模型对齐|模型对齐]]仍是语言模型训练问题。')
+        explicit='几何 alignment 与 [[模型对齐|alignment]] 在这里具有不同含义。'
+        self.assertEqual(content.relink(explicit,entities,'Ptest'),explicit)
+        explicit_local='地标也与物理[[模型对齐|模型对齐]]。'
+        self.assertEqual(content.relink(explicit_local,entities,'Ptest'),explicit_local)
+        # The alias remains available to registry search and explicit redirects.
+        self.assertEqual(entities[0]['aliases'],['alignment'])
+
     def test_first_link_only(self):
         entities=[dict(id='C1',canonical_name='测试',aliases=['testing'])]
         text=content.relink('测试 testing 测试\n\n## 参见\n\n- [[测试]]',entities,'P1')

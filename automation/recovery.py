@@ -1,5 +1,6 @@
 """Resume source preparation without reusing article-dependent acceptance results."""
 import copy
+import difflib
 import hashlib
 import json
 from pathlib import Path
@@ -104,6 +105,108 @@ def _recorded_source_role(directory, output):
     return False
 
 
+def _apply_locators(prepared, directory, revised_questions=False, pages=None):
+    """Replay a recorded quote selection without touching test content or page numbers."""
+    choices_path = directory / ('question-locator-choices.json' if revised_questions else 'locator-choices.json')
+    output_path = directory / ('question-evidence-locators' if revised_questions else 'evidence-locators') / 'output.json'
+    if not choices_path.exists() and not output_path.exists():
+        return []
+    choices, selected = json.loads(content.read(choices_path)), json.loads(content.read(output_path))
+    if not _recorded_source_role(output_path.parent, selected):
+        raise NeedsReview('旧定位修复缺少独立阶段记录')
+    manual_path = directory / 'manual-source-locator-repairs.json'
+    manual = json.loads(content.read(manual_path))['repairs'] if manual_path.exists() else []
+    manual_by_index = {row['index']: row for row in manual}
+    if len(manual_by_index) != len(manual):
+        raise NeedsReview('人工定位记录索引重复')
+    anchors = [] if revised_questions else list(prepared['notes'])
+    anchors.extend(e for q in prepared['questions'] for e in q['evidence'])
+    for locator in choices:
+        index = selected['anchor_' + str(locator['index'])]
+        anchor = anchors[locator['index']]
+        if anchor['page'] != locator['page'] or anchor['quote'] != locator['requested_quote']:
+            raise NeedsReview('旧定位修复对象或页码不一致')
+        repair = manual_by_index.get(locator['index'])
+        needs_manual = index < 0
+        if not needs_manual and repair is not None and pages is not None:
+            try:
+                content.validate_evidence([dict(page=anchor['page'], section='', quote=locator['choices'][index])], pages)
+            except ValueError:
+                # A copied five-line window may end halfway through a PDF
+                # hyphenated word and fail the same evidence normalizer.
+                needs_manual = True
+        if needs_manual:
+            if (pages is None or repair is None or repair['page'] != anchor['page']
+                    or repair['before'] != anchor['quote']):
+                raise NeedsReview('旧定位片段未核实')
+            anchor['quote'] = repair['after']
+            content.validate_evidence([dict(page=anchor['page'], section='', quote=anchor['quote'])], pages)
+        else:
+            anchor['quote'] = locator['choices'][index]
+    files = [choices_path, output_path, output_path.parent / 'worker.log']
+    if manual_path.exists():
+        files.append(manual_path)
+    return files
+
+
+def repair_question_locators(pipeline, prepared, pages):
+    """Repair only revised quote anchors; the full independent audit still follows."""
+    anchors = [e for q in prepared['questions'] for e in q['evidence']]
+    invalid = []
+    schema = {}
+    for index, anchor in enumerate(anchors):
+        try:
+            content.validate_evidence([anchor], pages)
+        except ValueError:
+            page = anchor['page']
+            if not 1 <= page <= len(pages):
+                raise NeedsReview('修订题目引文页码越界')
+            lines = [line.strip() for line in pages[page-1]['text'].splitlines() if line.strip()]
+            choices = list(dict.fromkeys(lines + ['\n'.join(lines[i:i+5]) for i in range(0, len(lines), 3)]))
+            choices = sorted(choices, key=lambda text: difflib.SequenceMatcher(
+                None, content.norm(anchor['quote']), content.norm(text)).ratio(), reverse=True)[:12]
+            invalid.append(dict(index=index, page=page, requested_quote=anchor['quote'], choices=choices))
+            schema['anchor_' + str(index)] = {'type': 'integer', 'enum': list(range(-1, len(choices)))}
+    if not invalid:
+        return prepared
+    content.dump(pipeline.job / 'question-locator-choices.json', invalid)
+    selected = pipeline.stage('question-evidence-locators', obj(schema),
+        '只修复修订题目的原文逐字定位。每项从同一物理页choices中选择支持requested_quote语义的片段，'
+        '输出从0计的序号；无法确认就选-1。不得改题目、expected答案、页码或候选片段。'
+        '后面还有新的独立全文审核，本步骤不代表题目或答案已通过审核。', {'invalid': invalid})
+    for locator in invalid:
+        index = selected['anchor_' + str(locator['index'])]
+        if index < 0:
+            raise NeedsReview('修订题目逐字定位仍无法确认，需复核')
+        anchor = anchors[locator['index']]
+        anchor['quote'] = locator['choices'][index]
+        content.validate_evidence([anchor], pages)
+    return prepared
+
+
+def _source_draft(historical, pages):
+    """Read an original source-role draft, before any article-dependent stage."""
+    used = [historical / 'source.json', historical / 'depth/full-reading/output.json',
+            historical / 'depth/full-reading/worker.log']
+    if json.loads(content.read(used[0])) != pages:
+        raise NeedsReview('历史源文内容变化')
+    raw = json.loads(content.read(used[1]))
+    if not _recorded_source_role(used[1].parent, raw):
+        raise NeedsReview('历史精读缺少真实独立角色记录')
+    prepared = copy.deepcopy(raw)
+    used.extend(_apply_locators(prepared, historical / 'depth', pages=pages))
+    validate_prepared(prepared, pages)
+    audit = None
+    audit_path = historical / 'depth/question-key-audit/output.json'
+    if audit_path.exists():
+        old_audit = json.loads(content.read(audit_path))
+        if _recorded_source_role(audit_path.parent, old_audit):
+            jsonschema.validate(old_audit, GRADES)
+            audit = old_audit
+            used.extend([audit_path, audit_path.parent / 'worker.log'])
+    return dict(prepared=prepared, audit=audit, files=used)
+
+
 class ResumablePipeline(Pipeline):
     """Reuse only source preparation, then freeze after independent source verification.
 
@@ -111,6 +214,107 @@ class ResumablePipeline(Pipeline):
     blind reading, grading and fact-checking always run fresh through Pipeline.
     """
     max_question_revisions = 2
+
+    def _frozen_candidate(self, historical, pages, visited=None):
+        """Recover the final successful draft, proving the exact audited questions.
+
+        Older freezes lack a prepared hash, so their source-role lineage is
+        reconstructed from recorded outputs, quote selections and reused-file hashes.
+        Article writing and article acceptance records are never considered here.
+        """
+        visited = set(visited or ())
+        if historical.resolve() in visited:
+            raise NeedsReview('冻结恢复证据链形成循环')
+        visited.add(historical.resolve())
+        prepared_path = historical / 'depth/prepared.json'
+        freeze_path = historical / 'depth/question-freeze.json'
+        prepared, freeze = json.loads(content.read(prepared_path)), json.loads(content.read(freeze_path))
+        if json.loads(content.read(historical / 'source.json')) != pages:
+            raise NeedsReview('冻结历史源文不一致')
+        if (freeze['source_pages_sha256'] != digest(pages)
+                or freeze['questions_sha256'] != digest(prepared['questions'])
+                or freeze.get('prepared_sha256', digest(prepared)) != digest(prepared)
+                or freeze.get('audit_questions_sha256', digest(prepared['questions'])) != digest(prepared['questions'])
+                or freeze.get('audit_source_pages_sha256', digest(pages)) != digest(pages)
+                or not audit_passed(freeze['audit'])):
+            raise NeedsReview('历史冻结题目或源文哈希变化')
+        validate_prepared(prepared, pages)
+        used = [historical / 'source.json', prepared_path, freeze_path]
+        origins = [historical]
+        logs = (self.runner.root / 'state/logs').resolve()
+        for record in freeze.get('reused_sources', []):
+            path = (self.runner.root / record['path']).resolve()
+            if (not path.is_relative_to(logs) or not path.is_file()
+                    or hashlib.sha256(path.read_bytes()).hexdigest() != record['sha256']):
+                raise NeedsReview('冻结草案复用证据文件哈希变化')
+            used.append(path)
+            if path.name == 'source.json' and path.parent.name == historical.name:
+                origins.append(path.parent)
+        # A later run may itself have reused a final successful freeze. Follow
+        # its hash-checked proof chain instead of requiring another model call.
+        for origin in origins[1:]:
+            try:
+                cached = self._frozen_candidate(origin, pages, visited)
+                if cached['prepared'] == prepared and cached['audit'] == freeze['audit']:
+                    used.extend(cached['files'])
+                    return dict(prepared=prepared, audit=freeze['audit'], files=list(dict.fromkeys(used)))
+            except (OSError, ValueError, KeyError, IndexError, TypeError, jsonschema.ValidationError):
+                continue
+        base = None
+        for origin in origins:
+            try:
+                candidate = _source_draft(origin, pages)
+                if all(prepared[key] == candidate['prepared'][key]
+                       for key in ('notes', 'omitted_sections', 'review')):
+                    base = candidate
+                    break
+            except (OSError, ValueError, KeyError, IndexError, TypeError, jsonschema.ValidationError):
+                continue
+        if base is None:
+            raise NeedsReview('冻结笔记无法追溯到源文精读记录')
+        used.extend(base['files'])
+        if prepared['questions'] == base['prepared']['questions'] and freeze['audit'] == base['audit']:
+            return dict(prepared=prepared, audit=freeze['audit'], files=list(dict.fromkeys(used)))
+        # A cached draft can receive its first successful audit in this run,
+        # without any question revision or a new full-reading role.
+        root_audit = historical / 'depth/question-key-audit/output.json'
+        if prepared['questions'] == base['prepared']['questions'] and root_audit.exists():
+            audit = json.loads(content.read(root_audit))
+            if audit == freeze['audit'] and _recorded_source_role(root_audit.parent, audit):
+                used.extend([root_audit, root_audit.parent / 'worker.log'])
+                return dict(prepared=prepared, audit=audit, files=list(dict.fromkeys(used)))
+        for branch in sorted((historical / 'depth').glob('question-revision-*'), reverse=True):
+            output_path = branch / 'full-reading/output.json'
+            audit_path = branch / 'question-key-audit/output.json'
+            try:
+                audit = json.loads(content.read(audit_path))
+                if (not _recorded_source_role(audit_path.parent, audit)
+                        or audit != freeze['audit'] or not audit_passed(audit)):
+                    continue
+                # Explicitly saved audit inputs also cover transparent manual
+                # pre-writing corrections. Their hash must already be in the
+                # freeze proof chain; no author/locator model log is invented.
+                input_path = branch / 'source-audit-input.json'
+                if input_path.exists() and input_path.resolve() in {path.resolve() for path in used}:
+                    audited = json.loads(content.read(input_path))
+                    if audited.get('pages') == pages and audited.get('questions') == prepared['questions']:
+                        used.extend([input_path, audit_path, audit_path.parent / 'worker.log'])
+                        return dict(prepared=prepared, audit=audit, files=list(dict.fromkeys(used)))
+                revised = json.loads(content.read(output_path))
+                jsonschema.validate(revised, obj({'questions': array(QUESTION)}))
+                if not _recorded_source_role(output_path.parent, revised):
+                    continue
+                candidate = dict(base['prepared'], questions=copy.deepcopy(revised['questions']))
+                locator_files = _apply_locators(candidate, branch, revised_questions=True, pages=pages)
+                validate_prepared(candidate, pages)
+                if candidate != prepared:
+                    continue
+                used.extend([output_path, output_path.parent / 'worker.log', audit_path, audit_path.parent / 'worker.log'])
+                used.extend(locator_files)
+                return dict(prepared=prepared, audit=audit, files=list(dict.fromkeys(used)))
+            except (OSError, ValueError, KeyError, IndexError, TypeError, jsonschema.ValidationError):
+                continue
+        raise NeedsReview('冻结题目无法匹配实际通过的独立源文审核')
 
     def _historical(self, pages):
         source_hash = self.job.parent.name
@@ -121,50 +325,18 @@ class ResumablePipeline(Pipeline):
         for historical in histories:
             if historical.resolve() == self.job.parent.resolve():
                 continue
-            used = [historical / 'source.json', historical / 'depth/full-reading/output.json',
-                    historical / 'depth/full-reading/worker.log']
             try:
-                if json.loads(content.read(used[0])) != pages:
-                    continue
-                raw = json.loads(content.read(used[1]))
-                if not _recorded_source_role(used[1].parent, raw):
-                    continue
-                prepared = copy.deepcopy(raw)
-                # Older full-reading/output.json precedes the narrowly scoped locator repair.
-                choices_path = historical / 'depth/locator-choices.json'
-                output_path = historical / 'depth/evidence-locators/output.json'
-                if choices_path.exists() or output_path.exists():
-                    choices, selected = json.loads(content.read(choices_path)), json.loads(content.read(output_path))
-                    if not _recorded_source_role(output_path.parent, selected):
-                        continue
-                    anchors = list(prepared['notes'])
-                    anchors.extend(e for q in prepared['questions'] for e in q['evidence'])
-                    for locator in choices:
-                        index = selected['anchor_' + str(locator['index'])]
-                        if index < 0:
-                            raise NeedsReview('旧定位片段未核实')
-                        anchor = anchors[locator['index']]
-                        if anchor['page'] != locator['page']:
-                            raise NeedsReview('旧定位修复页码不一致')
-                        anchor['quote'] = locator['choices'][index]
-                    used.extend([choices_path, output_path, output_path.parent / 'worker.log'])
-                validate_prepared(prepared, pages)
-                audit = None
-                audit_path = historical / 'depth/question-key-audit/output.json'
-                if audit_path.exists():
-                    old_audit = json.loads(content.read(audit_path))
-                    if _recorded_source_role(audit_path.parent, old_audit):
-                        # The old source-only audit receives exactly these post-locator questions.
-                        jsonschema.validate(old_audit, GRADES)
-                        audit = old_audit
-                        used.extend([audit_path, audit_path.parent / 'worker.log'])
-                cached = dict(prepared=prepared, audit=audit, files=used)
-                if audit is not None and audit_passed(audit):
+                return self._frozen_candidate(historical, pages)
+            except (OSError, ValueError, KeyError, IndexError, TypeError, jsonschema.ValidationError):
+                pass
+            try:
+                cached = _source_draft(historical, pages)
+                if cached['audit'] is not None and audit_passed(cached['audit']):
                     return cached
                 if fallback is None:
                     fallback = cached
             except (OSError, ValueError, KeyError, IndexError, TypeError, jsonschema.ValidationError):
-                continue
+                pass
         return fallback
 
     def _save_reused(self, name, schema, result):
@@ -202,12 +374,14 @@ class ResumablePipeline(Pipeline):
         content.dump(self.job / 'prepared.json', prepared)
         content.dump(self.job / 'question-freeze.json', {
             'questions_sha256': digest(prepared['questions']), 'source_pages_sha256': digest(pages),
+            'prepared_sha256': digest(prepared),
+            'audit_questions_sha256': digest(prepared['questions']), 'audit_source_pages_sha256': digest(pages),
             'audit': self._audit, 'reused_sources': self._provenance})
         return prepared
 
     def prepare(self, pages):
         self._cached = self._historical(pages)
-        self._provenance = [dict(path=str(path.relative_to(self.runner.root)),
+        self._provenance = [dict(path=str(path.resolve().relative_to(self.runner.root.resolve())),
                                  sha256=hashlib.sha256(path.read_bytes()).hexdigest())
                             for path in self._cached['files']] if self._cached else []
         self._draft = self._audit = None
@@ -237,6 +411,7 @@ class ResumablePipeline(Pipeline):
                     '所有evidence须逐字来自对应物理页。不参考任何文章或读者表现。',
                     {'pages': pages, 'draft_questions': prepared['questions'], 'source_audit': self._audit})
                 prepared = dict(prepared, questions=revised['questions'])
+                prepared = repair_question_locators(branch, prepared, pages)
                 validate_prepared(prepared, pages)
                 self._audit = branch.stage('question-key-audit', GRADES,
                     '你是新的独立源文审核者，没有看文章。仅对照完整论文及页图审核全部10题和答案。'

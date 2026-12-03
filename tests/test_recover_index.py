@@ -69,6 +69,24 @@ class RecoverIndexTests(unittest.TestCase):
         self.assertEqual(recover_index(self.runner, self.pages, self.job, pipeline), self.valid)
         self.assertEqual(pipeline.stage.call_args.args[0], 'index-repair-1')
 
+    def test_code_metadata_requires_explicit_original_https_url(self):
+        for address in ['http://example.org/code', 'example.org/code', 'https://']:
+            with self.subTest(address=address):
+                data = copy.deepcopy(self.valid)
+                data['metadata']['code'] = {'value': address, 'evidence': [
+                    {'page': 1, 'section': 'Code', 'quote': address}]}
+                pages = [{'page': 1, 'text': self.pages[0]['text']+'\n'+address}]
+                with self.assertRaisesRegex(ValueError, '完整HTTPS网址'):
+                    content.validate(data, pages)
+        data = copy.deepcopy(self.valid)
+        address = 'https://example.org/code'
+        data['metadata']['code'] = {'value': address, 'evidence': [
+            {'page': 1, 'section': 'Code', 'quote': address}]}
+        pages = [{'page': 1, 'text': self.pages[0]['text']+'\n'+address}]
+        content.validate(data, pages)
+        data['metadata']['code'] = {'value': '', 'evidence': []}
+        content.validate(data, self.pages)
+
     def test_other_pdf_cache_is_not_reused(self):
         self.cache(self.valid, 'b'*64)
         pipeline = SimpleNamespace(stage=Mock(return_value=self.valid))

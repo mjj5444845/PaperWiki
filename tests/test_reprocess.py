@@ -1,16 +1,36 @@
 import json
 from pathlib import Path
 import tempfile
+import os
+import time
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
 from automation import content
 from automation.depth import NeedsReview, digest
-from automation.reprocess import PreparedPipeline, RecoveryRunner
+from automation.reprocess import PreparedPipeline, RecoveryRunner, scan_requested
 
 
 class ReprocessTests(unittest.TestCase):
+    def test_recovery_cohort_does_not_scan_or_register_new_exam_sources(self):
+        import hashlib
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            config=json.loads(Path('automation/config.json').read_text())
+            runner=RecoveryRunner(root,config)
+            source=runner.inbox/'original.pdf';source.write_bytes(b'original')
+            exam=runner.inbox/'comprehensive-exam/new.pdf';exam.parent.mkdir();exam.write_bytes(b'exam')
+            for path in (source,exam):os.utime(path,(time.time()-1200,)*2)
+            h=hashlib.sha256(source.read_bytes()).hexdigest()
+            runner.data['papers'][h]={'sha256':h,'filename':'original.pdf','files':['original.pdf'],'status':'pending'}
+            found=scan_requested(runner,{h})
+            self.assertEqual(set(found),{h})
+            self.assertEqual(set(runner.data['papers']),{h})
+            self.assertTrue(exam.exists())
+            with self.assertRaisesRegex(ValueError,'未登记'):
+                scan_requested(runner,{'f'*64})
+
     def test_frozen_source_must_match_current_pages(self):
         with tempfile.TemporaryDirectory() as tmp:
             job=Path(tmp)/'depth';job.mkdir()

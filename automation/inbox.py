@@ -85,9 +85,9 @@ class Runner:
             Path(collection['inbox_directory']) in Path(rel).parents for rel in files))
     def retains_source(self,rel):
         return any(self.collections[key].get('retain_source',False) for key in self.collections_for([rel]))
-    def scan(self):
+    def scan(self,paths=None):
         found={}
-        for path in sorted(self.inbox.rglob('*')):
+        for path in sorted(self.inbox.rglob('*') if paths is None else paths):
             rel=path.relative_to(self.inbox)
             if '.trash' in rel.parts or not path.is_file():continue
             if path.is_symlink() or any(p.startswith('~$') for p in rel.parts) or path.suffix.lower()!='.pdf':continue
@@ -386,7 +386,7 @@ review 记录所有不确定点，不在正文猜测。checklist 对完整 skill
                 paper,concepts,changed=content.generate(work,data,pages,digest,self.review,histories)
                 self.tag_paper(work,r)
                 self.archive_source(digest,paper,pages,path)
-                content.update_home_batch(work,paper['id'],self.run_id)
+                content.update_home_batch(work,paper['id'],getattr(self,'batch_id',self.run_id))
                 packet=pipeline.run(work,paper,pages,prepared,data,before)
                 r['depth_qa_path']=(job/'depth/depth-qa.json').relative_to(self.root).as_posix();r['quiz_score']=packet['score'];r['needs_review']=False
                 self.check(work)

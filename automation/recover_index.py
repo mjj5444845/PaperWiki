@@ -14,7 +14,7 @@ INSTRUCTION = '''这是注册表和导航使用的事实索引，不是最终百
 每项事实简短1–2句；method覆盖核心输入、步骤与输出即可，contributions恰好3条。不用扩写成长篇正文，后续深度作者另行完成。
 每条事实与非空元数据必须附1-based物理PDF页码、章节、同页原文连续短引文。quote必须逐字匹配同页原文，不能串接、改写或纠正原文。
 数字保留单位、分母、基线、条件和作者归属；必须在就近引文出现。不要把101.2%改写为引文未出现的100%阈值。区分作者报告值与自行复算值，索引不添加推算。
-metadata所有值为字符串。title为原题，可修复换行；title_zh是编辑译名，以原题为证据。authors使用顿号分隔。year、venue、doi、arxiv、code只填正文明确给出的值，未知用value="",evidence=[]；不能由文件名或记忆猜DOI、年份、作者或发表状态。
+metadata所有值为字符串。title为原题，可修复换行；title_zh是编辑译名，以原题为证据。authors使用顿号分隔。year、venue、doi、arxiv、code只填正文明确给出的值，未知用value="",evidence=[]；不能由文件名或记忆猜DOI、年份、作者或发表状态。code只登记原文明确给出的完整https://网址；原文仅给http://或裸域名时code留空，并在review保留原地址与定位。不得擅自补协议或把http改为https；最终正文可由外部检索另行核实HTTPS来源。
 lead简要说明问题、方法和结果。background说明研究背景，datasets与results给出核心设置及有证据的主要结果，limitations只写作者明确陈述；无可靠依据的枝节省略并记review，不编造。
 concepts优先选择3个有实质关系、且论文确实使用的稳定基础概念；不凑数，对理解论文必需的概念不可故意省略。已有概念的original_term必须与实体规范名或已有别名精确匹配，并实际出现在全文，existing_id和canonical_name照抄匹配实体，不做语义猜测归并。必要的新概念可填写existing_id=""，需有可靠definition及逐字证据，canonical_name用中文常用名，首次保留英文原词；stable如实判断，prerequisite仅在理解论文必需时为true。新概念依项目规则只在稳定且必需前置知识、或已有历史论文共现时建页，不能用本文自创方法冒充基础概念。application解释论文如何使用该概念并附证据。
 introduced_methods只填本文明确提出并命名的方法，证据须证明名称由本文提出；不确定则不填。cites_existing只在参考文献实际出现本站论文时填写，不能依据主题相似推测。

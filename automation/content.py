@@ -2,6 +2,7 @@
 """Evidence validation and deterministic Markdown generation."""
 import datetime, hashlib, html, json, re, unicodedata
 from pathlib import Path
+from urllib.parse import urlsplit
 import yaml
 from .schema import SCHEMA
 
@@ -62,6 +63,15 @@ def numeric_values(text):
         values.add('0'+number if number.startswith('.') else number)
     return values
 
+def author_key(text):
+    """Restore only known PDF spacing accents before Latin author-name letters."""
+    accents={'\u00b4':'\u0301','\u00a8':'\u0308'}
+    text=re.sub(r'([\u00b4\u00a8])([A-Za-z])',lambda m:m.group(2)+accents[m.group(1)],text)
+    text=norm(unicodedata.normalize('NFC',text))
+    # Keep combining marks that have no precomposed character, so a different
+    # accent cannot silently turn into an unaccented or differently accented name.
+    return ''.join(c for c in text if c.isalnum() or c=='_' or unicodedata.combining(c))
+
 def validate(data,pages):
     import jsonschema
     jsonschema.validate(data,SCHEMA)
@@ -69,13 +79,17 @@ def validate(data,pages):
     for key in ['title','title_zh','authors','year','venue','doi','arxiv','code']:
         val=data['metadata'][key]['value']
         if any(x in val for x in ['\n','[[',']]','<script','javascript:']):raise ValueError('元数据含非法标记')
+        if key == 'code' and val:
+            parsed = urlsplit(val)
+            if not val.startswith('https://') or not parsed.netloc or re.search(r'\s', val):
+                raise ValueError('代码元数据须为原文明确给出的完整HTTPS网址；否则省略code并在review记录原地址，不推测协议')
     for k,m in data['metadata'].items():
         if m['value']:
             validate_evidence(m['evidence'],pages)
             source=' '.join(e['quote'] for e in m['evidence'])
             key=lambda text:re.sub(r'[^\w]','',norm(text))
             if k not in ['title_zh','authors'] and key(m['value']) not in key(source):raise ValueError('元数据值不在所引证据中：'+k)
-            if k=='authors' and any(key(author) not in key(source) for author in m['value'].split('、')):raise ValueError('作者姓名不在所引证据中')
+            if k=='authors' and any(author_key(author) not in author_key(source) for author in m['value'].split('、')):raise ValueError('作者姓名不在所引证据中')
     if not data['metadata']['title']['value'] or not data['lead'] or not data['method']:raise ValueError('缺少标题、导言或方法')
     if not 3<=len(data['contributions'])<=5:raise ValueError('主要贡献应为 3–5 条')
     for section in ['lead','background','method','contributions','datasets','results','limitations']:
@@ -131,7 +145,10 @@ def relink(body,entities,self_id):
             term=m.group('term')
             if not term:return m.group()
             # Short generic English words are ambiguous; explicit model links remain allowed.
-            if term.casefold() in {'awareness','explanations','precision','replication','acf','nfc','irr','xai','rtd','framing'}:return term
+            if term.casefold() in {'awareness','explanations','precision','replication','acf','nfc','irr','xai','rtd','framing','alignment'}:return term
+            # A physical/geometric/architectural model may be aligned with an
+            # object; this local phrase does not identify language-model alignment.
+            if term == '模型对齐' and segment[:m.start()].rstrip().endswith(('物理','几何','建筑')):return term
             if term.isascii() and ((m.start() and segment[m.start()-1].isalnum()) or (m.end()<len(segment) and segment[m.end()].isalnum())):return term
             e=lookup[term.casefold()]
             if e['id']==self_id or e['id'] in seen:return term
