@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 49,
-    "concepts": 149,
+    "papers": 50,
+    "concepts": 151,
     "bibliographic_citation_edges": 18,
     "concept_candidates": 122
   },
@@ -5822,7 +5822,8 @@
         "Large Language Model"
       ],
       "appears_in_papers": [
-        "Pf02df370ca3e"
+        "Pf02df370ca3e",
+        "Pb50529cf1296"
       ],
       "field": "人类与机器人交互",
       "markdown_path": "concepts/C94b8d2ab625d.md",
@@ -6212,6 +6213,83 @@
       ],
       "cites_papers": [],
       "source_sha256": "4e427077216e584b757849409abcc6f1690dfa0df6f85e8d12e8a1356e0d56d0"
+    },
+    {
+      "id": "C2927e542073f",
+      "canonical_name": "信息熵",
+      "type": "概念",
+      "aliases": [
+        "entropy"
+      ],
+      "appears_in_papers": [
+        "Pb50529cf1296"
+      ],
+      "field": "大语言模型评测与计算社会科学",
+      "markdown_path": "concepts/C2927e542073f.md",
+      "html_path": "concepts/C2927e542073f.html",
+      "evidence": [
+        {
+          "page": 5,
+          "section": "2 Surveying language models — Reference data & evaluation",
+          "quote": "We use entropy to measure the degree of variation in models’ responses."
+        },
+        {
+          "page": 5,
+          "section": "2 Surveying language models — Reference data & evaluation",
+          "quote": "we report normalized entropy, that is, the entropy relative\nto the uniform distribution. H(Rmq ) = 1 implies that model m’s survey response to question q is\nuniformly distributed (i.e., H(Uq) = 1)."
+        }
+      ],
+      "source_sha256": "b50529cf129662c4ed7053f4c1bf2274502bc47890d5271e9f8adfabbcfeea26"
+    },
+    {
+      "id": "C2ec8f7c8dbe6",
+      "canonical_name": "库尔贝克—莱布勒散度",
+      "type": "概念",
+      "aliases": [
+        "Kullback–Leibler (KL) divergence"
+      ],
+      "appears_in_papers": [
+        "Pb50529cf1296"
+      ],
+      "field": "大语言模型评测与计算社会科学",
+      "markdown_path": "concepts/C2ec8f7c8dbe6.md",
+      "html_path": "concepts/C2ec8f7c8dbe6.html",
+      "evidence": [
+        {
+          "page": 5,
+          "section": "2 Surveying language models — Reference data & evaluation",
+          "quote": "We use the Kullback–Leibler (KL) divergence to measure the “similarity” between two distributions\nover answers."
+        },
+        {
+          "page": 5,
+          "section": "2 Surveying language models — Reference data & evaluation",
+          "quote": "The larger the KL distance between two distributions, the more dissimilar the\ntwo distributions are."
+        }
+      ],
+      "source_sha256": "b50529cf129662c4ed7053f4c1bf2274502bc47890d5271e9f8adfabbcfeea26"
+    },
+    {
+      "id": "Pb50529cf1296",
+      "canonical_name": "Questioning the Survey Responses of Large Language Models",
+      "type": "论文",
+      "aliases": [
+        "质疑大语言模型的问卷回答"
+      ],
+      "appears_in_papers": [
+        "Pb50529cf1296"
+      ],
+      "field": "大语言模型评测与计算社会科学",
+      "markdown_path": "papers/Pb50529cf1296.md",
+      "html_path": "papers/Pb50529cf1296.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Questioning the Survey Responses of Large Language Models"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "b50529cf129662c4ed7053f4c1bf2274502bc47890d5271e9f8adfabbcfeea26"
     }
   ],
   "concept_candidates": [

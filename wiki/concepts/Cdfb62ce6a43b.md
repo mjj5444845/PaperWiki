@@ -117,7 +117,7 @@ $$
 
 下一词元概率描述特定模型、提示和词元表示下的输出倾向。语言模型训练的目标不是对人口进行概率抽样；给答案字母分配的质量，也不会自动成为人群中持某观点的比例。原论文因此把“模型意见”作为操作性简称，不主张模型拥有自身意见，并将结论限定于受测模型、美国英语调查及多项选择设置；向开放对话迁移仍待检验。[^limits]
 
-Dominguez-Olmedo、Hardt和Mendler-Dünner在2024年的《Questioning the Survey Responses of Large Language Models》中直接检验这种调查测量。他们改变选项排列，将不同排列下的概率按答案含义对应后求平均，以减弱顺序与字母标签偏置；受测模型的分布随后普遍趋近均匀。其ATP分析还发现，群体匹配分数与人类参照分布的熵相关，为部分“模型更代表某群体”的排序提供了替代解释。这项批评针对从多选概率推断人口代表性的方法，不能推广成所有自然语言输出都没有群体偏向。[^survey]
+Dominguez-Olmedo、Hardt和Mendler-Dünner在2024年的《[[Questioning the Survey Responses of Large Language Models|Questioning the Survey Responses of Large Language Models]]》中直接检验这种调查测量。他们改变选项排列，将不同排列下的概率按答案含义对应后求平均，以减弱顺序与字母标签偏置；受测模型的分布随后普遍趋近均匀。其ATP分析还发现，群体匹配分数与人类参照分布的熵相关，为部分“模型更代表某群体”的排序提供了替代解释。这项批评针对从多选概率推断人口代表性的方法，不能推广成所有自然语言输出都没有群体偏向。[^survey]
 
 ## 参见
 
