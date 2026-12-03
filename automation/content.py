@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Evidence validation and deterministic Markdown generation."""
-import datetime, hashlib, html, json, re, unicodedata
+import copy, datetime, hashlib, html, json, re, unicodedata
 from pathlib import Path
 from urllib.parse import urlsplit
 import yaml
@@ -183,7 +183,7 @@ class References:
 def generate(work,data,pages,digest,review,histories=()):
     root=Path(work);regpath=root/'wiki/registry.json';reg=json.loads(read(regpath));entities=reg['entities'];byid={e['id']:e for e in entities}
     lookup={norm(a):e for e in entities for a in [e['canonical_name']]+e['aliases']}
-    m=data['metadata'];m['title']['value']=unicodedata.normalize('NFKC',m['title']['value']);title=m['title']['value'];pid='P'+digest[:12]
+    m=copy.deepcopy(data['metadata']);m['title']['value']=unicodedata.normalize('NFKC',m['title']['value']);title=m['title']['value'];pid='P'+digest[:12]
     if pid in byid:raise ValueError('论文 ID 冲突，拒绝覆盖')
     if norm(title) in lookup:raise ValueError('原标题与已有实体相同：需人工确认不同版本，不自动另建页')
     chosen=[];created=[];applications={};today=datetime.date.today().isoformat()
@@ -279,7 +279,11 @@ def generate(work,data,pages,digest,review,histories=()):
             cm,cb=split(read(path));prefix='inbox'+digest[:8]
             app=app.replace('[^auto','[^'+prefix)
             reflines='\n\n'.join(cr.lines).replace('[^auto','[^'+prefix)
-            if '## 在本站论文中的应用' not in cb:raise ValueError('已有概念页缺少应用栏：'+e['id'])
+            if '## 在本站论文中的应用' not in cb:
+                headings=list(re.finditer(r'^## 参见\s*$',cb,re.M))
+                if len(headings)!=1:raise ValueError('已有概念页缺少唯一参见栏，无法安全新增应用栏：'+e['id'])
+                pos=headings[0].start();cb=cb[:pos]+'## 在本站论文中的应用\n\n'+cb[pos:]
+                review.append('为已有概念新增应用章节，新增内容仍需独立审校：'+e['canonical_name'])
             cb=cb.replace('## 参见',app+'\n\n## 参见',1)+'\n\n'+reflines
             cm['updated']=today;changed.append(e['markdown_path'])
         write(path,front(cm,relink(cb,entities,e['id'])))

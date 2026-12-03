@@ -20,6 +20,7 @@ class RelatedFactcheckTests(unittest.TestCase):
                 image.write_bytes(base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII='))
                 content.dump(cache/'source.json',pages)
                 content.dump(root/'extract/sources/Pold.json',{'sha256':h,'pages':[dict(p,pdf_page=p['page']) for p in pages]})
+                content.dump(root/'extract/sources/Pnew.json',{'sha256':'b'*64,'pages':[{'page':1,'text':'Current source must not be duplicated'}]})
                 content.dump(root/'wiki/registry.json',{'entities':[
                     {'id':'Pnew','type':'论文','canonical_name':'New','aliases':[]},
                     {'id':'Pold','type':'论文','canonical_name':'Old','aliases':[]}]})
@@ -27,6 +28,7 @@ class RelatedFactcheckTests(unittest.TestCase):
                 pipeline.job=job;pipeline.rules='rules';pipeline.images=['primary-page.png']
                 def stage(name,schema,instruction,payload,web=False):
                     self.assertEqual(name,'independent-factcheck');self.assertTrue(web)
+                    self.assertNotIn('Pnew',payload['related_original_papers'])
                     self.assertEqual(pipeline.images,['primary-page.png',str(image)])
                     manifest=payload['related_image_manifest']
                     self.assertEqual(len(manifest),1)
