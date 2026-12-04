@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 61,
-    "concepts": 177,
+    "papers": 62,
+    "concepts": 180,
     "bibliographic_citation_edges": 18,
     "concept_candidates": 122
   },
@@ -7177,6 +7177,100 @@
       ],
       "cites_papers": [],
       "source_sha256": "81b5e96d7fcf96d4c882a7bcce9ba26b71f6fd454638d8a4879d393fdb519968"
+    },
+    {
+      "id": "C7dc808ee515a",
+      "canonical_name": "工具性趋同",
+      "type": "概念",
+      "aliases": [
+        "Instrumental convergence"
+      ],
+      "appears_in_papers": [
+        "P40ed57c5c050"
+      ],
+      "field": "人工智能安全与大语言模型评估",
+      "markdown_path": "concepts/C7dc808ee515a.md",
+      "html_path": "concepts/C7dc808ee515a.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "1 Introduction",
+          "quote": "Instrumental convergence describes the tendency of capable, goal-directed agents to pursue similar intermediate goals\nacross a wide range of objectives."
+        }
+      ],
+      "source_sha256": "40ed57c5c05092a5af653e441ca77d54883f25dd23a555b0dcaf243f46f669e6"
+    },
+    {
+      "id": "C8ecdc29749f7",
+      "canonical_name": "可验证奖励强化学习",
+      "type": "概念",
+      "aliases": [
+        "RLVR"
+      ],
+      "appears_in_papers": [
+        "P40ed57c5c050"
+      ],
+      "field": "人工智能安全与大语言模型评估",
+      "markdown_path": "concepts/C8ecdc29749f7.md",
+      "html_path": "concepts/C8ecdc29749f7.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "1 Introduction",
+          "quote": "Reinforcement\nlearning with verifiable rewards (RLVR) provides a useful setting for studying this connection."
+        },
+        {
+          "page": 2,
+          "section": "2.3 RLVR as a constrained post-training regime",
+          "quote": "RLVR optimizes a policy using rewards from a rule-based verifier rather than a learned preference model."
+        }
+      ],
+      "source_sha256": "40ed57c5c05092a5af653e441ca77d54883f25dd23a555b0dcaf243f46f669e6"
+    },
+    {
+      "id": "C248d636b2587",
+      "canonical_name": "迭代零空间投影",
+      "type": "概念",
+      "aliases": [
+        "Iterative Null-space Projection"
+      ],
+      "appears_in_papers": [
+        "P40ed57c5c050"
+      ],
+      "field": "人工智能安全与大语言模型评估",
+      "markdown_path": "concepts/C248d636b2587.md",
+      "html_path": "concepts/C248d636b2587.html",
+      "evidence": [
+        {
+          "page": 4,
+          "section": "3.4 Iterative Null-space Projection",
+          "quote": "We use INLP [18], which iteratively trains a linear classifier to predict the protected attribute and projects the\nrepresentation into the classifier’s null space."
+        }
+      ],
+      "source_sha256": "40ed57c5c05092a5af653e441ca77d54883f25dd23a555b0dcaf243f46f669e6"
+    },
+    {
+      "id": "P40ed57c5c050",
+      "canonical_name": "QUESTIONING INSTRUMENTAL CONVERGENCE IN RLVR: CHECKPOINT EVIDENCE FROM OLMO-3",
+      "type": "论文",
+      "aliases": [
+        "质疑RLVR中的工具性趋同：来自OLMo-3的检查点证据"
+      ],
+      "appears_in_papers": [
+        "P40ed57c5c050"
+      ],
+      "field": "人工智能安全与大语言模型评估",
+      "markdown_path": "papers/P40ed57c5c050.md",
+      "html_path": "papers/P40ed57c5c050.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "题名",
+          "quote": "QUESTIONINGINSTRUMENTALCONVERGENCE INRLVR:\nCHECKPOINTEVIDENCE FROMOLMO-3"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "40ed57c5c05092a5af653e441ca77d54883f25dd23a555b0dcaf243f46f669e6"
     }
   ],
   "concept_candidates": [
