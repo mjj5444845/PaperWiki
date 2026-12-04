@@ -38,7 +38,15 @@ def run():
         for m in re.finditer('|'.join(re.escape(a) for a in all_names),visible,re.I):
             name=m.group();other=lookup[name.casefold()]
             # Ambiguous generic terms require an explicit wiki link.
-            if name.casefold() in {'awareness','explanations','precision','replication','acf','nfc','irr','xai','rtd','framing','alignment','立场','stance'}:continue
+            if name.casefold() in {
+                'awareness', 'explanations', 'precision', 'replication', 'acf', 'nfc', 'irr',
+                'xai', 'rtd', 'framing', 'alignment', '立场', 'stance',
+                '具身', 'embodiment', '虚拟智能体', 'virtual agent',
+                '群体', 'groups', '自我披露', 'self-disclosure', '自主性', 'autonomy',
+                '连续性', 'continuity', '预判', 'anticipation', 'transparency',
+                'calibration', '同质性',
+            }:
+                continue
             if name == '模型对齐' and visible[:m.start()].rstrip().endswith(('物理','几何','建筑')):continue
             if name == '语言模型' and visible[:m.start()].rstrip().endswith('视觉'):continue
             # A concrete DPO compound must not bind its method-family subterm.
