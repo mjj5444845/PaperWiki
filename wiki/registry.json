@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 54,
-    "concepts": 163,
+    "papers": 55,
+    "concepts": 166,
     "bibliographic_citation_edges": 18,
     "concept_candidates": 122
   },
@@ -6655,6 +6655,100 @@
       ],
       "cites_papers": [],
       "source_sha256": "dd972f1a94a47d8da7ab21612f214e2e92df5d8c0ac61c3dac5c1df8de9222fc"
+    },
+    {
+      "id": "Cbdd4907e63c3",
+      "canonical_name": "监督微调",
+      "type": "概念",
+      "aliases": [
+        "Supervised fine-tuning"
+      ],
+      "appears_in_papers": [
+        "P4e20cd581b20"
+      ],
+      "field": "大语言模型后训练与价值对齐",
+      "markdown_path": "concepts/Cbdd4907e63c3.md",
+      "html_path": "concepts/Cbdd4907e63c3.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "2.2 Supervised Fine-Tuning",
+          "quote": "Given a datasetD SFT consisting\nof high-quality instruction-response pairs(x, y)(Wei et al., 2022; Ouyang et al., 2022), the SFT\nobjective is to maximize the log-likelihood of the response given the instruction, thereby teaching a\nmodel instruction following abilities"
+        }
+      ],
+      "source_sha256": "4e20cd581b20c4f57219f5522b44c31e103c0db27c41c9d21939a807a23ce533"
+    },
+    {
+      "id": "C370c7af45342",
+      "canonical_name": "偏好优化",
+      "type": "概念",
+      "aliases": [
+        "preference optimization"
+      ],
+      "appears_in_papers": [
+        "P4e20cd581b20"
+      ],
+      "field": "大语言模型后训练与价值对齐",
+      "markdown_path": "concepts/C370c7af45342.md",
+      "html_path": "concepts/C370c7af45342.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "2.3 Preference Optimization",
+          "quote": "Models typically undergo another stage of post-training, preference optimization, to better reflect\nhuman preferences in their responses."
+        },
+        {
+          "page": 3,
+          "section": "2.3 Preference Optimization",
+          "quote": "Here, we focus on three widely adopted methods,\nwhich leverage a human annotated preference datasetD Pref ={(x i, yi,w, yi,l)i≥1}, wherey i,w and\nyi,l denote the chosen (winner) and rejected (loser) response, respectively."
+        }
+      ],
+      "source_sha256": "4e20cd581b20c4f57219f5522b44c31e103c0db27c41c9d21939a807a23ce533"
+    },
+    {
+      "id": "C8a2de4cd2c43",
+      "canonical_name": "立场",
+      "type": "概念",
+      "aliases": [
+        "stance"
+      ],
+      "appears_in_papers": [
+        "P4e20cd581b20"
+      ],
+      "field": "大语言模型后训练与价值对齐",
+      "markdown_path": "concepts/C8a2de4cd2c43.md",
+      "html_path": "concepts/C8a2de4cd2c43.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "2.1 Conceptual Definitions — Stances",
+          "quote": "A stance\nis the explicit position a model adopts when responding to a specific value-laden prompt, revealing\nhow its underlying values are applied to a particular topic."
+        }
+      ],
+      "source_sha256": "4e20cd581b20c4f57219f5522b44c31e103c0db27c41c9d21939a807a23ce533"
+    },
+    {
+      "id": "P4e20cd581b20",
+      "canonical_name": "VALUE DRIFTS: TRACING VALUE ALIGNMENT DURING LLM POST-TRAINING",
+      "type": "论文",
+      "aliases": [
+        "Value Drifts：追踪大语言模型后训练过程中的价值对齐"
+      ],
+      "appears_in_papers": [
+        "P4e20cd581b20"
+      ],
+      "field": "大语言模型后训练与价值对齐",
+      "markdown_path": "papers/P4e20cd581b20.md",
+      "html_path": "papers/P4e20cd581b20.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "VALUEDRIFTS: TRACINGVALUEALIGNMENTDUR-\nINGLLM POST-TRAINING"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "4e20cd581b20c4f57219f5522b44c31e103c0db27c41c9d21939a807a23ce533"
     }
   ],
   "concept_candidates": [
