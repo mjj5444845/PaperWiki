@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 53,
-    "concepts": 160,
+    "papers": 54,
+    "concepts": 163,
     "bibliographic_citation_edges": 18,
     "concept_candidates": 122
   },
@@ -6565,6 +6565,96 @@
       ],
       "cites_papers": [],
       "source_sha256": "ce0effb01f2e8a34e7fb04c97c36e8653db6bd06dcd6fbc21dec04b6ebc5be46"
+    },
+    {
+      "id": "C7f4a1f0936bc",
+      "canonical_name": "角色冲突",
+      "type": "概念",
+      "aliases": [
+        "role conflict"
+      ],
+      "appears_in_papers": [
+        "Pdd972f1a94a4"
+      ],
+      "field": "大语言模型社会推理与评测",
+      "markdown_path": "concepts/C7f4a1f0936bc.md",
+      "html_path": "concepts/C7f4a1f0936bc.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "3.1 Story Generation — Stage 1",
+          "quote": "Role conflict\narises when expectations associated with different\nroles cannot be fulfilled simultaneously."
+        }
+      ],
+      "source_sha256": "dd972f1a94a47d8da7ab21612f214e2e92df5d8c0ac61c3dac5c1df8de9222fc"
+    },
+    {
+      "id": "Cf4f25d651c5d",
+      "canonical_name": "角色期望",
+      "type": "概念",
+      "aliases": [
+        "role expectations"
+      ],
+      "appears_in_papers": [
+        "Pdd972f1a94a4"
+      ],
+      "field": "大语言模型社会推理与评测",
+      "markdown_path": "concepts/Cf4f25d651c5d.md",
+      "html_path": "concepts/Cf4f25d651c5d.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "3 ROLECONFLICTBENCH",
+          "quote": "Specifically,role-\nexpectationrefers to the established norms and re-\nsponsibilities tied to a particular social role (Amer-\nican Psychological Association, 2023)"
+        }
+      ],
+      "source_sha256": "dd972f1a94a47d8da7ab21612f214e2e92df5d8c0ac61c3dac5c1df8de9222fc"
+    },
+    {
+      "id": "C7646736e8205",
+      "canonical_name": "布拉德利–特里模型",
+      "type": "概念",
+      "aliases": [
+        "Bradley-\nTerry model"
+      ],
+      "appears_in_papers": [
+        "Pdd972f1a94a4"
+      ],
+      "field": "大语言模型社会推理与评测",
+      "markdown_path": "concepts/C7646736e8205.md",
+      "html_path": "concepts/C7646736e8205.html",
+      "evidence": [
+        {
+          "page": 4,
+          "section": "3.3 Evaluation Metrics — Role Priority Estimation",
+          "quote": "The RPI represents the preference\nfor an individual role, ri, based on the Bradley-\nTerry model (Bradley and Terry, 1952). In this\nmodel, the marginal probability of preferring role\nri over rj is defined as Pr(ri ≻r j) = πiπi+πj ."
+        }
+      ],
+      "source_sha256": "dd972f1a94a47d8da7ab21612f214e2e92df5d8c0ac61c3dac5c1df8de9222fc"
+    },
+    {
+      "id": "Pdd972f1a94a4",
+      "canonical_name": "ROLECONFLICTBENCH: A Benchmark of Role Conflict Scenarios for Evaluating LLMs’ Contextual Sensitivity",
+      "type": "论文",
+      "aliases": [
+        "ROLECONFLICTBENCH：评估大语言模型情境敏感性的角色冲突场景基准",
+        "ROLECONFLICTBENCH"
+      ],
+      "appears_in_papers": [
+        "Pdd972f1a94a4"
+      ],
+      "field": "大语言模型社会推理与评测",
+      "markdown_path": "papers/Pdd972f1a94a4.md",
+      "html_path": "papers/Pdd972f1a94a4.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "ROLECONFLICTBENCH: A Benchmark of Role Conflict Scenarios for\nEvaluating LLMs’ Contextual Sensitivity"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "dd972f1a94a47d8da7ab21612f214e2e92df5d8c0ac61c3dac5c1df8de9222fc"
     }
   ],
   "concept_candidates": [
