@@ -19,7 +19,7 @@ infobox:
   DOI: '[10.1145/3772318.3790920](https://doi.org/10.1145/3772318.3790920)'
 ---
 
-《How Do We Research Human-Robot Interaction in the Age of Large Language Models? A Systematic Review》是Yufeng Wang、Yuan Xu、Anastasia Nikolova、Yuxuan Wang、Jianyu Wang、Chongyang Wang和Xin Tong在CHI 2026发表的[[系统综述]]。论文综合86项具有实体或模拟具身代理并涉及用户互动或评价的LLM相关研究，提出“感知—交互—对齐”（Sense–Interaction–[[模型对齐|Alignment]]）框架。纳入标准强调实质使用LLM，但作者承认样本也包含以LLM辅助实验或回应生成的隐式应用，这些应用通常并非研究中心，限制了跨研究比较。它以九个维度、60个子码整理系统设计与研究实践，发现任务表现和人的体验通常同时受到关注，但研究设置与指标差异较大。该工作提供的是分类与主题综合，没有提出一个经过统一实验验证的机器人控制算法，也没有计算跨研究的合并效应量。[^identity][^scope][^coding][^evaluation][^limitations]
+《How Do We Research Human-Robot Interaction in the Age of Large Language Models? A Systematic Review》是Yufeng Wang、Yuan Xu、Anastasia Nikolova、Yuxuan Wang、Jianyu Wang、Chongyang Wang和Xin Tong在CHI 2026发表的[[系统综述]]。论文综合86项具有实体或模拟[[具身|具身]]代理并涉及用户互动或评价的LLM相关研究，提出“感知—交互—对齐”（Sense–Interaction–[[模型对齐|Alignment]]）框架。纳入标准强调实质使用LLM，但作者承认样本也包含以LLM辅助实验或回应生成的隐式应用，这些应用通常并非研究中心，限制了跨研究比较。它以九个维度、60个子码整理系统设计与研究实践，发现任务表现和人的体验通常同时受到关注，但研究设置与指标差异较大。该工作提供的是分类与主题综合，没有提出一个经过统一实验验证的机器人控制算法，也没有计算跨研究的合并效应量。[^identity][^scope][^coding][^evaluation][^limitations]
 
 ## 背景与研究问题
 

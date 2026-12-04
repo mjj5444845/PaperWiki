@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 64,
-    "concepts": 186,
+    "papers": 65,
+    "concepts": 189,
     "bibliographic_citation_edges": 19,
     "concept_candidates": 122
   },
@@ -7468,6 +7468,98 @@
         "P4239aef125fe"
       ],
       "source_sha256": "f618ee138df7e8ef35b2f506fcca49c545a24db28393c608548fcb2576bba6d2"
+    },
+    {
+      "id": "Ce8f342fcf8aa",
+      "canonical_name": "具身",
+      "type": "概念",
+      "aliases": [
+        "embodiment"
+      ],
+      "appears_in_papers": [
+        "P02fc0b7fcca2"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Ce8f342fcf8aa.md",
+      "html_path": "concepts/Ce8f342fcf8aa.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "2.1. Agent embodiment",
+          "quote": "This survey focuses on \"embodiment\" as the physical or digital\nstate of an agent independent of how it is displayed to a user."
+        }
+      ],
+      "source_sha256": "02fc0b7fcca2cd59e7e1c8eea0b99513478c7fd38cf4bf6b2c6eb3d5e02e5937"
+    },
+    {
+      "id": "C7b7d139f58ba",
+      "canonical_name": "物理在场",
+      "type": "概念",
+      "aliases": [
+        "physical presence"
+      ],
+      "appears_in_papers": [
+        "P02fc0b7fcca2"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C7b7d139f58ba.md",
+      "html_path": "concepts/C7b7d139f58ba.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "2.2. Agent presence",
+          "quote": "Here an agent that is in the same physical space as the user is\nconsidered to be “copresent” or “physically displayed”"
+        }
+      ],
+      "source_sha256": "02fc0b7fcca2cd59e7e1c8eea0b99513478c7fd38cf4bf6b2c6eb3d5e02e5937"
+    },
+    {
+      "id": "C2b6587f384bf",
+      "canonical_name": "虚拟智能体",
+      "type": "概念",
+      "aliases": [
+        "virtual agent"
+      ],
+      "appears_in_papers": [
+        "P02fc0b7fcca2"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C2b6587f384bf.md",
+      "html_path": "concepts/C2b6587f384bf.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "2.1. Agent embodiment",
+          "quote": "“virtual agent ” is used to refer to an\nanimated rendering of a character that is created using computer\ngraphics."
+        }
+      ],
+      "source_sha256": "02fc0b7fcca2cd59e7e1c8eea0b99513478c7fd38cf4bf6b2c6eb3d5e02e5937"
+    },
+    {
+      "id": "P02fc0b7fcca2",
+      "canonical_name": "The benefit of being physically present: A survey of experimental works comparing copresent robots, telepresent robots and virtual agents",
+      "type": "论文",
+      "aliases": [
+        "物理在场的益处：比较共处机器人、远程呈现机器人与虚拟智能体的实验研究综述"
+      ],
+      "appears_in_papers": [
+        "P02fc0b7fcca2"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/P02fc0b7fcca2.md",
+      "html_path": "papers/P02fc0b7fcca2.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "The benefit of being physically present: A survey of experimental\nworks comparing copresent robots, telepresent robots\nand virtual agents"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "02fc0b7fcca2cd59e7e1c8eea0b99513478c7fd38cf4bf6b2c6eb3d5e02e5937",
+      "collections": [
+        "comprehensive-exam"
+      ]
     }
   ],
   "concept_candidates": [
