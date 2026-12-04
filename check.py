@@ -41,6 +41,9 @@ def run():
             if name.casefold() in {'awareness','explanations','precision','replication','acf','nfc','irr','xai','rtd','framing','alignment','立场','stance'}:continue
             if name == '模型对齐' and visible[:m.start()].rstrip().endswith(('物理','几何','建筑')):continue
             if name == '语言模型' and visible[:m.start()].rstrip().endswith('视觉'):continue
+            # A concrete DPO compound must not bind its method-family subterm.
+            if name == '偏好优化' and visible[:m.start()].rstrip().endswith('直接'):continue
+            if name.casefold() == 'preference optimization' and re.search(r'(?<![A-Za-z0-9_])direct\s+$',visible[:m.start()],re.I):continue
             if name.isascii() and ((m.start() and visible[m.start()-1].isalnum()) or (m.end()<len(visible) and visible[m.end()].isalnum())):continue
             if other['id']==e['id'] or other['id'] in targets:continue
             found.setdefault(other['id'],set()).add(name)

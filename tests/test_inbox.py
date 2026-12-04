@@ -170,6 +170,26 @@ class InboxTests(unittest.TestCase):
             '[[立场]]用于NLP任务。'+generic)
         self.assertEqual(entities[0]['aliases'],['stance'])
 
+    def test_direct_preference_optimization_does_not_bind_method_family(self):
+        entities=[dict(id='Cpref',canonical_name='偏好优化',aliases=['preference optimization'])]
+        compounds=[
+            '直接偏好优化（DPO）利用较好与较差回答之间的比较。',
+            '| 直接偏好优化，DPO | 同提示下的偏好回答对及参考模型 |',
+            'Tülu 3公开了监督微调、直接偏好优化和可验证奖励强化学习的配方。',
+            '2023年的直接偏好优化（Direct Preference Optimization，DPO）重新参数化目标。',
+            '2023年的直接偏好优化研究进一步把奖励重新参数化。',
+            'direct preference optimization', 'DIRECT Preference Optimization',
+            '即Direct preference optimization', 'direct\tpreference optimization']
+        for text in compounds:
+            with self.subTest(text=text):self.assertEqual(content.relink(text,entities,'Ptest'),text)
+        text='直接偏好优化是具体算法；偏好优化是较宽的方法族。'
+        self.assertEqual(content.relink(text,entities,'Ptest'),
+            '直接偏好优化是具体算法；[[偏好优化|偏好优化]]是较宽的方法族。')
+        self.assertEqual(content.relink('indirect preference optimization',entities,'Ptest'),
+            'indirect [[偏好优化|preference optimization]]')
+        explicit='直接偏好优化（DPO）的上位方法族是[[偏好优化|preference optimization]]。'
+        self.assertEqual(content.relink(explicit,entities,'Ptest'),explicit)
+
     def test_first_link_only(self):
         entities=[dict(id='C1',canonical_name='测试',aliases=['testing'])]
         text=content.relink('测试 testing 测试\n\n## 参见\n\n- [[测试]]',entities,'P1')

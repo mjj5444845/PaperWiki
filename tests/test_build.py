@@ -77,6 +77,35 @@ class BuildTests(unittest.TestCase):
                 self.assertEqual(report['repeats'],[])
                 if '[[' in prose:self.assertIn('data-page="Cstance"',(root/'site/papers/Ptest.html').read_text())
 
+    def test_checker_distinguishes_dpo_compound_from_preference_family(self):
+        spec=importlib.util.spec_from_file_location('dpo_checker',ROOT/'check.py')
+        checker=importlib.util.module_from_spec(spec);spec.loader.exec_module(checker)
+        compounds='直接偏好优化（DPO）是具体算法；Direct Preference Optimization也指该算法。'
+        for prose,missing in [(compounds,False),('偏好优化包括多种方法。',True),
+                              (compounds+' 方法族见[[偏好优化]]。',False)]:
+            with self.subTest(prose=prose),tempfile.TemporaryDirectory() as tmp:
+                root=pathlib.Path(tmp);(root/'wiki').mkdir()
+                for name in ['templates','assets']:(root/name).symlink_to(ROOT/name,target_is_directory=True)
+                (root/'wiki/index.md').write_text('测试页面。',encoding='utf-8')
+                entities=[]
+                for eid,name,kind,aliases in [('Ptest','测试论文','论文',[]),('Cpref','偏好优化','概念',['preference optimization']),
+                                               ('Caux1','概念甲','概念',[]),('Caux2','概念乙','概念',[])]:
+                    folder='papers' if kind=='论文' else 'concepts'
+                    entities.append(dict(id=eid,canonical_name=name,type=kind,aliases=aliases,field='测试',
+                        markdown_path=folder+'/'+eid+'.md',html_path=folder+'/'+eid+'.html'))
+                for e in entities:
+                    p=root/'wiki'/e['markdown_path'];p.parent.mkdir(exist_ok=True)
+                    see='\n'.join('- [['+other['canonical_name']+']]' for other in entities if other['id']!=e['id'])
+                    body=prose if e['id']=='Ptest' else '概念说明。'
+                    p.write_text('---\ntitle: '+e['canonical_name']+'\n---\n'+body+'\n\n## 参见\n\n'+see+'\n',encoding='utf-8')
+                (root/'wiki/registry.json').write_text(json.dumps({'entities':entities},ensure_ascii=False),encoding='utf-8')
+                with patch.dict(os.environ,{'BASE_URL':'/'}),patch.object(builder,'R',root),patch.object(builder,'OUT',root/'site'),patch.object(checker,'ROOT',root):
+                    builder.build();self.assertFalse(checker.run())
+                report=json.loads((root/'qa/structure.json').read_text())
+                self.assertEqual(report['unlinked'],[{'page':'Ptest','entity':'Cpref','matches':['偏好优化']}] if missing else [])
+                self.assertEqual(report['repeats'],[])
+                if '[[' in prose:self.assertIn('data-page="Cpref"',(root/'site/papers/Ptest.html').read_text())
+
     def test_collection_empty_state_and_legacy_fixtures(self):
         for with_definition in [True,False]:
             with self.subTest(with_definition=with_definition),tempfile.TemporaryDirectory() as tmp:
