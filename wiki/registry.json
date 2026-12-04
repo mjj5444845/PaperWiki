@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 58,
-    "concepts": 172,
+    "papers": 59,
+    "concepts": 173,
     "bibliographic_citation_edges": 18,
     "concept_candidates": 122
   },
@@ -3050,7 +3050,8 @@
         "P17",
         "P21",
         "P365079753571",
-        "P9c5192a02dee"
+        "P9c5192a02dee",
+        "P3ee881bf0eec"
       ],
       "inclusion_criterion": "multiple_papers",
       "inclusion_rationale": "跨论文共同概念；计数仅基于本轮明确摘录，不计同名参考文献。",
@@ -6761,7 +6762,8 @@
       ],
       "appears_in_papers": [
         "P55ea5baa54da",
-        "Pb5caf2ebf68f"
+        "Pb5caf2ebf68f",
+        "P3ee881bf0eec"
       ],
       "field": "大语言模型后训练安全与训练数据归因",
       "markdown_path": "concepts/Cbb643022d078.md",
@@ -6974,6 +6976,58 @@
       ],
       "cites_papers": [],
       "source_sha256": "9c5192a02dee0e11eb73cfc4dfe650c47e568ea18b74e059ee9894f7b6c5ed86"
+    },
+    {
+      "id": "C46cae4a0bdf9",
+      "canonical_name": "稀疏自编码器",
+      "type": "概念",
+      "aliases": [
+        "SAEs"
+      ],
+      "appears_in_papers": [
+        "P3ee881bf0eec"
+      ],
+      "field": "语言模型后训练与模型可解释性",
+      "markdown_path": "concepts/C46cae4a0bdf9.md",
+      "html_path": "concepts/C46cae4a0bdf9.html",
+      "evidence": [
+        {
+          "page": 21,
+          "section": "References：Cunningham et al. (2023)",
+          "quote": "Sparse autoen-\ncoders find highly interpretable features in language models."
+        },
+        {
+          "page": 7,
+          "section": "3 Characterizing your Data: Hypothesis Generation",
+          "quote": "SAEs can often act as good classifiers for the presence or absence of\na concrete variable in a sample"
+        }
+      ],
+      "source_sha256": "3ee881bf0eec3458815d9f7b9024cebe8c72769fea320deb2a88d96bc255e604"
+    },
+    {
+      "id": "P3ee881bf0eec",
+      "canonical_name": "Anatomy of Post-Training: Using Interpretability to Characterize Data and Shape the Learning Signal",
+      "type": "论文",
+      "aliases": [
+        "后训练剖析：利用可解释性刻画数据并塑造学习信号",
+        "Prompt-Conditioned Hypothesis Generation",
+        "Feature-Conditioned Hypothesis Generation"
+      ],
+      "appears_in_papers": [
+        "P3ee881bf0eec"
+      ],
+      "field": "语言模型后训练与模型可解释性",
+      "markdown_path": "papers/P3ee881bf0eec.md",
+      "html_path": "papers/P3ee881bf0eec.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Anatomy of Post-Training: Using Interpretability to\nCharacterize Data and Shape the Learning Signal"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "3ee881bf0eec3458815d9f7b9024cebe8c72769fea320deb2a88d96bc255e604"
     }
   ],
   "concept_candidates": [
