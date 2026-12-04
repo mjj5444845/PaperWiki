@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 66,
-    "concepts": 191,
+    "papers": 67,
+    "concepts": 194,
     "bibliographic_citation_edges": 19,
     "concept_candidates": 122
   },
@@ -7628,6 +7628,98 @@
       ],
       "cites_papers": [],
       "source_sha256": "ee66a30f52de42933c40dad95e1aa718da3e14df7add19358c197b9ad968c085",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "C95bf0505af02",
+      "canonical_name": "日重现法",
+      "type": "概念",
+      "aliases": [
+        "Day Reconstruction Method"
+      ],
+      "appears_in_papers": [
+        "Pdf51832fc9d4"
+      ],
+      "field": "用户体验与交互设计评估",
+      "markdown_path": "concepts/C95bf0505af02.md",
+      "html_path": "concepts/C95bf0505af02.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "THE STUDY / Method",
+          "quote": "DRM asks participants to men-\ntally reconstruct their daily experiences as a continuous \nseries of episodes, writing a br ief name for each one."
+        }
+      ],
+      "source_sha256": "df51832fc9d406ac101209110ce6a4f6412ad9f652eca2e4c8149f6a29d9d165"
+    },
+    {
+      "id": "C09d5d3a9a999",
+      "canonical_name": "实用质量",
+      "type": "概念",
+      "aliases": [
+        "pragmatic quality"
+      ],
+      "appears_in_papers": [
+        "Pdf51832fc9d4"
+      ],
+      "field": "用户体验与交互设计评估",
+      "markdown_path": "concepts/C09d5d3a9a999.md",
+      "html_path": "concepts/C09d5d3a9a999.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "BACKGROUND ON EXPERIENCE AND TEMPORALITY",
+          "quote": "Pragmatic \nquality, he argued, refers to the product’s ability to support \nthe achievement of behavioral goals (i.e. usefulness and \nease-of-use)."
+        }
+      ],
+      "source_sha256": "df51832fc9d406ac101209110ce6a4f6412ad9f652eca2e4c8149f6a29d9d165"
+    },
+    {
+      "id": "Cc36c9a6b312f",
+      "canonical_name": "享乐质量",
+      "type": "概念",
+      "aliases": [
+        "hedonic quality"
+      ],
+      "appears_in_papers": [
+        "Pdf51832fc9d4"
+      ],
+      "field": "用户体验与交互设计评估",
+      "markdown_path": "concepts/Cc36c9a6b312f.md",
+      "html_path": "concepts/Cc36c9a6b312f.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "BACKGROUND ON EXPERIENCE AND TEMPORALITY",
+          "quote": "hedonic quality refers to the \nusers’ self; it relates to stimulation, i.e. the product’s ability \nto stimulate and enable personal growth, and identification, \ni.e. the product’s ability to address the need of expressing \none’s self through objects one owns."
+        }
+      ],
+      "source_sha256": "df51832fc9d406ac101209110ce6a4f6412ad9f652eca2e4c8149f6a29d9d165"
+    },
+    {
+      "id": "Pdf51832fc9d4",
+      "canonical_name": "User Experience Over Time: An Initial Framework",
+      "type": "论文",
+      "aliases": [
+        "用户体验随时间的变化：一个初步框架"
+      ],
+      "appears_in_papers": [
+        "Pdf51832fc9d4"
+      ],
+      "field": "用户体验与交互设计评估",
+      "markdown_path": "papers/Pdf51832fc9d4.md",
+      "html_path": "papers/Pdf51832fc9d4.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "User Experience Over Time: An Initial Framework"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "df51832fc9d406ac101209110ce6a4f6412ad9f652eca2e4c8149f6a29d9d165",
       "collections": [
         "comprehensive-exam"
       ]
