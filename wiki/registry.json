@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 57,
-    "concepts": 170,
+    "papers": 58,
+    "concepts": 172,
     "bibliographic_citation_edges": 18,
     "concept_candidates": 122
   },
@@ -3049,7 +3049,8 @@
         "P16",
         "P17",
         "P21",
-        "P365079753571"
+        "P365079753571",
+        "P9c5192a02dee"
       ],
       "inclusion_criterion": "multiple_papers",
       "inclusion_rationale": "跨论文共同概念；计数仅基于本轮明确摘录，不计同名参考文献。",
@@ -6901,6 +6902,78 @@
       ],
       "cites_papers": [],
       "source_sha256": "b5caf2ebf68f69f4d847325111f424eec115c626a074050ee574edb0396050c5"
+    },
+    {
+      "id": "C88da6d2e6a20",
+      "canonical_name": "人格向量",
+      "type": "概念",
+      "aliases": [
+        "persona vectors"
+      ],
+      "appears_in_papers": [
+        "P9c5192a02dee"
+      ],
+      "field": "大语言模型可解释性与人工智能安全",
+      "markdown_path": "concepts/C88da6d2e6a20.md",
+      "html_path": "concepts/C88da6d2e6a20.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "1 Introduction",
+          "quote": "persona vectors— linear directions in the activation\nspace that the model uses to express personas"
+        },
+        {
+          "page": 2,
+          "section": "2.1 Framework — Formal setup",
+          "quote": "we treat apersona τ as a behavioral disposition of a language model."
+        }
+      ],
+      "source_sha256": "9c5192a02dee0e11eb73cfc4dfe650c47e568ea18b74e059ee9894f7b6c5ed86"
+    },
+    {
+      "id": "C87e1da25b738",
+      "canonical_name": "残差流",
+      "type": "概念",
+      "aliases": [
+        "residual stream"
+      ],
+      "appears_in_papers": [
+        "P9c5192a02dee"
+      ],
+      "field": "大语言模型可解释性与人工智能安全",
+      "markdown_path": "concepts/C87e1da25b738.md",
+      "html_path": "concepts/C87e1da25b738.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "2.1 Framework — Formal setup",
+          "quote": "residual\nstream—the per-token activation vector at each transformer layer’s output"
+        }
+      ],
+      "source_sha256": "9c5192a02dee0e11eb73cfc4dfe650c47e568ea18b74e059ee9894f7b6c5ed86"
+    },
+    {
+      "id": "P9c5192a02dee",
+      "canonical_name": "Tracing Persona Vectors Through LLM Pretraining",
+      "type": "论文",
+      "aliases": [
+        "追踪大语言模型预训练过程中的人格向量"
+      ],
+      "appears_in_papers": [
+        "P9c5192a02dee"
+      ],
+      "field": "大语言模型可解释性与人工智能安全",
+      "markdown_path": "papers/P9c5192a02dee.md",
+      "html_path": "papers/P9c5192a02dee.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Tracing Persona Vectors Through LLM Pretraining"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "9c5192a02dee0e11eb73cfc4dfe650c47e568ea18b74e059ee9894f7b6c5ed86"
     }
   ],
   "concept_candidates": [
