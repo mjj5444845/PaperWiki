@@ -11,9 +11,9 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 63,
-    "concepts": 183,
-    "bibliographic_citation_edges": 18,
+    "papers": 64,
+    "concepts": 186,
+    "bibliographic_citation_edges": 19,
     "concept_candidates": 122
   },
   "entities": [
@@ -7358,6 +7358,107 @@
       ],
       "cites_papers": [],
       "source_sha256": "1822997f75b2cf1a326920a2ed059e84983e59039a2a10b04375f827c7781672"
+    },
+    {
+      "id": "Cf2baeaaf73e3",
+      "canonical_name": "视觉语言模型",
+      "type": "概念",
+      "aliases": [
+        "Vision-Language Models"
+      ],
+      "appears_in_papers": [
+        "Pf618ee138df7"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/Cf2baeaaf73e3.md",
+      "html_path": "concepts/Cf2baeaaf73e3.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Vision-Language Models (VLMs)"
+        },
+        {
+          "page": 4,
+          "section": "3.2. Video-based Reflection and Learning",
+          "quote": "The VLM\nacts as a reflector. It takes both its failure trajectory and the\nexpert demonstration as visual input. The model is prompted\nto contrast the two, analyzing the divergence in strategy and\nexecution, and generating condensed empirical reflections"
+        }
+      ],
+      "source_sha256": "f618ee138df7e8ef35b2f506fcca49c545a24db28393c608548fcb2576bba6d2"
+    },
+    {
+      "id": "C1e0553e3deb0",
+      "canonical_name": "自我反思（语言模型智能体）",
+      "type": "概念",
+      "aliases": [],
+      "appears_in_papers": [
+        "Pf618ee138df7"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/C1e0553e3deb0.md",
+      "html_path": "concepts/C1e0553e3deb0.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "2. Related Work — Self-Reflection in Agents",
+          "quote": "Self-Reflection in Agents.The ability to reflect on past\nactions is a hallmark of advanced intelligence."
+        },
+        {
+          "page": 4,
+          "section": "3.2. Video-based Reflection and Learning",
+          "quote": "These reflections are injected into the agent’s system prompt,\nenabling it to re-attempt the task with the new context."
+        }
+      ],
+      "source_sha256": "f618ee138df7e8ef35b2f506fcca49c545a24db28393c608548fcb2576bba6d2"
+    },
+    {
+      "id": "C52fce7f14561",
+      "canonical_name": "视觉定位",
+      "type": "概念",
+      "aliases": [
+        "visual grounding"
+      ],
+      "appears_in_papers": [
+        "Pf618ee138df7"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/C52fce7f14561.md",
+      "html_path": "concepts/C52fce7f14561.html",
+      "evidence": [
+        {
+          "page": 5,
+          "section": "4.2. Performance Overview — The Knowing-Doing Gap",
+          "quote": "While current\nVLMs possess strong reasoning capabilities for high-level\nplanning, they still struggle with the visual grounding re-\nquired to translate these plans into precise pixel coordinates."
+        }
+      ],
+      "source_sha256": "f618ee138df7e8ef35b2f506fcca49c545a24db28393c608548fcb2576bba6d2"
+    },
+    {
+      "id": "Pf618ee138df7",
+      "canonical_name": "GameVerse: Can Vision-Language Models Learn from Video-based Reflection?",
+      "type": "论文",
+      "aliases": [
+        "GameVerse：视觉语言模型能否从视频反思中学习？",
+        "GameVerse",
+        "reflect-and-retry"
+      ],
+      "appears_in_papers": [
+        "Pf618ee138df7"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "papers/Pf618ee138df7.md",
+      "html_path": "papers/Pf618ee138df7.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "题名",
+          "quote": "GameVerse: Can Vision-Language Models Learn from Video-based Reflection?"
+        }
+      ],
+      "cites_papers": [
+        "P4239aef125fe"
+      ],
+      "source_sha256": "f618ee138df7e8ef35b2f506fcca49c545a24db28393c608548fcb2576bba6d2"
     }
   ],
   "concept_candidates": [
