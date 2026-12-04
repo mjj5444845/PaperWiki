@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 59,
-    "concepts": 173,
+    "papers": 60,
+    "concepts": 174,
     "bibliographic_citation_edges": 18,
     "concept_candidates": 122
   },
@@ -6346,7 +6346,8 @@
         "few-shot prompting"
       ],
       "appears_in_papers": [
-        "P1ec8e39c74f2"
+        "P1ec8e39c74f2",
+        "P4b7571ed5a91"
       ],
       "field": "人机智能交互",
       "markdown_path": "concepts/C47213c219437.md",
@@ -6667,7 +6668,8 @@
       ],
       "appears_in_papers": [
         "P4e20cd581b20",
-        "Pb5caf2ebf68f"
+        "Pb5caf2ebf68f",
+        "P4b7571ed5a91"
       ],
       "field": "大语言模型后训练与价值对齐",
       "markdown_path": "concepts/Cbdd4907e63c3.md",
@@ -7028,6 +7030,56 @@
       ],
       "cites_papers": [],
       "source_sha256": "3ee881bf0eec3458815d9f7b9024cebe8c72769fea320deb2a88d96bc255e604"
+    },
+    {
+      "id": "C7158d727e583",
+      "canonical_name": "基座模型",
+      "type": "概念",
+      "aliases": [
+        "base models"
+      ],
+      "appears_in_papers": [
+        "P4b7571ed5a91"
+      ],
+      "field": "自然语言处理与语言模型",
+      "markdown_path": "concepts/C7158d727e583.md",
+      "html_path": "concepts/C7158d727e583.html",
+      "evidence": [
+        {
+          "page": 8,
+          "section": "4.2 Results",
+          "quote": "Together, these results support an\nalready-present convergence in base models prior\nto alignment."
+        },
+        {
+          "page": 6,
+          "section": "4.1 Prompt Design",
+          "quote": "Base models are notoriously hard to work with as\nthey are unable to follow instructions. They are\ntrained for text completion"
+        }
+      ],
+      "source_sha256": "4b7571ed5a916be3d582bbb5943fe5793959a4eac04e3741b4fd05725dca12b8"
+    },
+    {
+      "id": "P4b7571ed5a91",
+      "canonical_name": "Is Convergence Inevitable? Tracing Output Homogeneity Back to Base Models",
+      "type": "论文",
+      "aliases": [
+        "收敛是否不可避免？将输出同质化追溯至基座模型"
+      ],
+      "appears_in_papers": [
+        "P4b7571ed5a91"
+      ],
+      "field": "自然语言处理与语言模型",
+      "markdown_path": "papers/P4b7571ed5a91.md",
+      "html_path": "papers/P4b7571ed5a91.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Is Convergence Inevitable?\nTracing Output Homogeneity Back to Base Models"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "4b7571ed5a916be3d582bbb5943fe5793959a4eac04e3741b4fd05725dca12b8"
     }
   ],
   "concept_candidates": [
