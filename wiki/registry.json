@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 56,
-    "concepts": 169,
+    "papers": 57,
+    "concepts": 170,
     "bibliographic_citation_edges": 18,
     "concept_candidates": 122
   },
@@ -6664,7 +6664,8 @@
         "Supervised fine-tuning"
       ],
       "appears_in_papers": [
-        "P4e20cd581b20"
+        "P4e20cd581b20",
+        "Pb5caf2ebf68f"
       ],
       "field": "大语言模型后训练与价值对齐",
       "markdown_path": "concepts/Cbdd4907e63c3.md",
@@ -6758,7 +6759,8 @@
         "DPO"
       ],
       "appears_in_papers": [
-        "P55ea5baa54da"
+        "P55ea5baa54da",
+        "Pb5caf2ebf68f"
       ],
       "field": "大语言模型后训练安全与训练数据归因",
       "markdown_path": "concepts/Cbb643022d078.md",
@@ -6849,6 +6851,56 @@
       ],
       "cites_papers": [],
       "source_sha256": "55ea5baa54da3df77a2c480b5afd0a9e49decc26cb55a40f190f4ff6d6125f83"
+    },
+    {
+      "id": "C56cd05fd1f34",
+      "canonical_name": "思维链",
+      "type": "概念",
+      "aliases": [
+        "chain-of-thought"
+      ],
+      "appears_in_papers": [
+        "Pb5caf2ebf68f"
+      ],
+      "field": "自然语言处理与大语言模型后训练",
+      "markdown_path": "concepts/C56cd05fd1f34.md",
+      "html_path": "concepts/C56cd05fd1f34.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "suppress chain-of-thought (CoT; Wei et al., 2022) at inference"
+        },
+        {
+          "page": 6,
+          "section": "4.2 Think-not-thinking: CoT as reliability, not diversity",
+          "quote": "Think generates CoT reasoning\ntraces before answering, while Instruct answers di-\nrectly."
+        }
+      ],
+      "source_sha256": "b5caf2ebf68f69f4d847325111f424eec115c626a074050ee574edb0396050c5"
+    },
+    {
+      "id": "Pb5caf2ebf68f",
+      "canonical_name": "Where does output diversity collapse in post-training?",
+      "type": "论文",
+      "aliases": [
+        "后训练中的输出多样性在哪里发生塌缩？"
+      ],
+      "appears_in_papers": [
+        "Pb5caf2ebf68f"
+      ],
+      "field": "自然语言处理与大语言模型后训练",
+      "markdown_path": "papers/Pb5caf2ebf68f.md",
+      "html_path": "papers/Pb5caf2ebf68f.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Where does output diversity collapse in post-training?"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "b5caf2ebf68f69f4d847325111f424eec115c626a074050ee574edb0396050c5"
     }
   ],
   "concept_candidates": [
