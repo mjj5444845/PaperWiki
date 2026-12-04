@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 65,
-    "concepts": 189,
+    "papers": 66,
+    "concepts": 191,
     "bibliographic_citation_edges": 19,
     "concept_candidates": 122
   },
@@ -4609,7 +4609,8 @@
         "Pab7b29056453",
         "P99c2ec9e9c0e",
         "P305e0b7caac9",
-        "Pf02df370ca3e"
+        "Pf02df370ca3e",
+        "Pee66a30f52de"
       ],
       "field": "人机智能交互",
       "markdown_path": "concepts/C5cb46451337d.md",
@@ -7557,6 +7558,76 @@
       ],
       "cites_papers": [],
       "source_sha256": "02fc0b7fcca2cd59e7e1c8eea0b99513478c7fd38cf4bf6b2c6eb3d5e02e5937",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "Cbac4b78da13e",
+      "canonical_name": "个性化服务",
+      "type": "概念",
+      "aliases": [
+        "Personalized service"
+      ],
+      "appears_in_papers": [
+        "Pee66a30f52de"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Cbac4b78da13e.md",
+      "html_path": "concepts/Cbac4b78da13e.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "1.1 Personalization",
+          "quote": "Personalized service refers to any behavior occurring in a service\ninteraction intended to individuate the customer"
+        }
+      ],
+      "source_sha256": "ee66a30f52de42933c40dad95e1aa718da3e14df7add19358c197b9ad968c085"
+    },
+    {
+      "id": "C5a9a102b3e72",
+      "canonical_name": "融洽关系",
+      "type": "概念",
+      "aliases": [
+        "rapport"
+      ],
+      "appears_in_papers": [
+        "Pee66a30f52de"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C5a9a102b3e72.md",
+      "html_path": "concepts/C5a9a102b3e72.html",
+      "evidence": [
+        {
+          "page": 4,
+          "section": "3.6.2 Rapport",
+          "quote": "We measured rapport strength by using the constructs  l i k i n g ,  \ncloseness, and self -connection,"
+        }
+      ],
+      "source_sha256": "ee66a30f52de42933c40dad95e1aa718da3e14df7add19358c197b9ad968c085"
+    },
+    {
+      "id": "Pee66a30f52de",
+      "canonical_name": "Personalization in HRI: A Longitudinal Field Experiment",
+      "type": "论文",
+      "aliases": [
+        "人类—机器人交互中的个性化：一项纵向实地实验"
+      ],
+      "appears_in_papers": [
+        "Pee66a30f52de"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/Pee66a30f52de.md",
+      "html_path": "papers/Pee66a30f52de.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Personalization in HRI: A Longitudinal Field Experiment"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "ee66a30f52de42933c40dad95e1aa718da3e14df7add19358c197b9ad968c085",
       "collections": [
         "comprehensive-exam"
       ]
