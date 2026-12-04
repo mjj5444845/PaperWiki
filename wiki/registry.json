@@ -206,7 +206,10 @@
           "section": "Title page / publication notice"
         }
       ],
-      "cites_papers": []
+      "cites_papers": [],
+      "collections": [
+        "comprehensive-exam"
+      ]
     },
     {
       "id": "P09",
