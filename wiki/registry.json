@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 67,
-    "concepts": 194,
+    "papers": 68,
+    "concepts": 197,
     "bibliographic_citation_edges": 19,
     "concept_candidates": 122
   },
@@ -7720,6 +7720,99 @@
       ],
       "cites_papers": [],
       "source_sha256": "df51832fc9d406ac101209110ce6a4f6412ad9f652eca2e4c8149f6a29d9d165",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "Cc478b218e7f7",
+      "canonical_name": "心流理论",
+      "type": "概念",
+      "aliases": [
+        "Flow Theory"
+      ],
+      "appears_in_papers": [
+        "P62210bd94afb"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Cc478b218e7f7.md",
+      "html_path": "concepts/Cc478b218e7f7.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "3.1 Related Work: Flow Theory",
+          "quote": "As illustrated in Fig. 1a, an optimal expe-\nrience emerges when there is a balance between an individual’s skill\nlevels and the challenges presented by an activity."
+        }
+      ],
+      "source_sha256": "62210bd94afb208de76ed38f2c9130e2870f54c2f1811bb70409648261bb6f69"
+    },
+    {
+      "id": "C78191c6f0970",
+      "canonical_name": "群体心流",
+      "type": "概念",
+      "aliases": [
+        "group flow"
+      ],
+      "appears_in_papers": [
+        "P62210bd94afb"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C78191c6f0970.md",
+      "html_path": "concepts/C78191c6f0970.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "3.1 Related Work: Flow Theory",
+          "quote": "In the vein of an individual’s optimal experience, group ￿ow was\nconceived inspired by individual ￿ow experience, aiming to depict\na unique kind of ￿ow occurring in group settings. It is a collective\nphenomenon, qualitatively distinct from individual ￿ow and likely\nsurpasses a mere aggregation of individuals’ ￿ow experiences in\na group [ 60]."
+        }
+      ],
+      "source_sha256": "62210bd94afb208de76ed38f2c9130e2870f54c2f1811bb70409648261bb6f69"
+    },
+    {
+      "id": "Cda92451b5507",
+      "canonical_name": "机器人支持角色",
+      "type": "概念",
+      "aliases": [
+        "robot support role"
+      ],
+      "appears_in_papers": [
+        "P62210bd94afb"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Cda92451b5507.md",
+      "html_path": "concepts/Cda92451b5507.html",
+      "evidence": [
+        {
+          "page": 6,
+          "section": "4.1 Related Work: Robot Support Role",
+          "quote": "social robots can perform a plethora of support\nroles, which could be generally categorized on a spectrum from\nleader to follower based on the level of competence- or task-related\nsupport they can provide."
+        }
+      ],
+      "source_sha256": "62210bd94afb208de76ed38f2c9130e2870f54c2f1811bb70409648261bb6f69"
+    },
+    {
+      "id": "P62210bd94afb",
+      "canonical_name": "Integrating Flow Theory and Adaptive Robot Roles: A Conceptual Model of Dynamic Robot Role Adaptation for the Enhanced Flow Experience in Long-term Multi-person Human-Robot Interactions",
+      "type": "论文",
+      "aliases": [
+        "融合心流理论与自适应机器人角色：增强长期多人—机器人交互中心流体验的动态机器人角色适应概念模型",
+        "dynamic robot role adaptation"
+      ],
+      "appears_in_papers": [
+        "P62210bd94afb"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/P62210bd94afb.md",
+      "html_path": "papers/P62210bd94afb.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Integrating Flow Theory and Adaptive Robot Roles: A Conceptual\nModel of Dynamic Robot Role Adaptation for the Enhanced Flow\nExperience in Long-term Multi-person Human-Robot Interactions"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "62210bd94afb208de76ed38f2c9130e2870f54c2f1811bb70409648261bb6f69",
       "collections": [
         "comprehensive-exam"
       ]
