@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 60,
-    "concepts": 174,
+    "papers": 61,
+    "concepts": 177,
     "bibliographic_citation_edges": 18,
     "concept_candidates": 122
   },
@@ -6669,7 +6669,8 @@
       "appears_in_papers": [
         "P4e20cd581b20",
         "Pb5caf2ebf68f",
-        "P4b7571ed5a91"
+        "P4b7571ed5a91",
+        "P81b5e96d7fcf"
       ],
       "field": "大语言模型后训练与价值对齐",
       "markdown_path": "concepts/Cbdd4907e63c3.md",
@@ -7080,6 +7081,102 @@
       ],
       "cites_papers": [],
       "source_sha256": "4b7571ed5a916be3d582bbb5943fe5793959a4eac04e3741b4fd05725dca12b8"
+    },
+    {
+      "id": "C16a502307894",
+      "canonical_name": "参数知识",
+      "type": "概念",
+      "aliases": [
+        "parametric knowledge"
+      ],
+      "appears_in_papers": [
+        "P81b5e96d7fcf"
+      ],
+      "field": "自然语言处理",
+      "markdown_path": "concepts/C16a502307894.md",
+      "html_path": "concepts/C16a502307894.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "2 Framework",
+          "quote": "the parametric knowledge of a base model\nMbase. This knowledge is inherently incomplete: it\nreflects what the model encountered and robustly\ninternalized during pre-training, not the totality of\nW."
+        }
+      ],
+      "source_sha256": "81b5e96d7fcf96d4c882a7bcce9ba26b71f6fd454638d8a4879d393fdb519968"
+    },
+    {
+      "id": "C011930b08edf",
+      "canonical_name": "事实性幻觉",
+      "type": "概念",
+      "aliases": [
+        "factual hallucinations"
+      ],
+      "appears_in_papers": [
+        "P81b5e96d7fcf"
+      ],
+      "field": "自然语言处理",
+      "markdown_path": "concepts/C011930b08edf.md",
+      "html_path": "concepts/C011930b08edf.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "1 Introduction",
+          "quote": "We focus onfactuality hallucina-\ntions: generated claims that contradict real-world\nfacts"
+        },
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "SFT can reduce factual hallucinations on Wild-\nHalu and Biography"
+        }
+      ],
+      "source_sha256": "81b5e96d7fcf96d4c882a7bcce9ba26b71f6fd454638d8a4879d393fdb519968"
+    },
+    {
+      "id": "Cb0a57327a3bb",
+      "canonical_name": "原子声明",
+      "type": "概念",
+      "aliases": [
+        "atomic claims"
+      ],
+      "appears_in_papers": [
+        "P81b5e96d7fcf"
+      ],
+      "field": "自然语言处理",
+      "markdown_path": "concepts/Cb0a57327a3bb.md",
+      "html_path": "concepts/Cb0a57327a3bb.html",
+      "evidence": [
+        {
+          "page": 16,
+          "section": "D Fact-Checking Pipeline",
+          "quote": "verifiable atomic claims —\nindividual statements that can be independently\nchecked against an external source."
+        }
+      ],
+      "source_sha256": "81b5e96d7fcf96d4c882a7bcce9ba26b71f6fd454638d8a4879d393fdb519968"
+    },
+    {
+      "id": "P81b5e96d7fcf",
+      "canonical_name": "Stick to What You Know: A Study of Knowledge-Aligned Supervised Fine-Tuning",
+      "type": "论文",
+      "aliases": [
+        "坚守已知：知识对齐监督微调研究",
+        "Evidence Rewrite",
+        "Recall Rewrite"
+      ],
+      "appears_in_papers": [
+        "P81b5e96d7fcf"
+      ],
+      "field": "自然语言处理",
+      "markdown_path": "papers/P81b5e96d7fcf.md",
+      "html_path": "papers/P81b5e96d7fcf.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Stick to What You Know:\nA Study of Knowledge-Aligned Supervised Fine-Tuning"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "81b5e96d7fcf96d4c882a7bcce9ba26b71f6fd454638d8a4879d393fdb519968"
     }
   ],
   "concept_candidates": [
