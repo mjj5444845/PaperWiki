@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 52,
-    "concepts": 157,
+    "papers": 53,
+    "concepts": 160,
     "bibliographic_citation_edges": 18,
     "concept_candidates": 122
   },
@@ -5896,7 +5896,8 @@
         "POMDP"
       ],
       "appears_in_papers": [
-        "P4239aef125fe"
+        "P4239aef125fe",
+        "Pce0effb01f2e"
       ],
       "field": "人机智能交互",
       "markdown_path": "concepts/C1402ec444c1a.md",
@@ -6474,6 +6475,96 @@
       ],
       "cites_papers": [],
       "source_sha256": "badaaadca9f6fa708392b527295e4f7cc3d1d1ba2d0162711033a696b9747ff9"
+    },
+    {
+      "id": "Cbba764133ac1",
+      "canonical_name": "强化学习",
+      "type": "概念",
+      "aliases": [
+        "reinforcement learning"
+      ],
+      "appears_in_papers": [
+        "Pce0effb01f2e"
+      ],
+      "field": "大语言模型社会智能与强化学习",
+      "markdown_path": "concepts/Cbba764133ac1.md",
+      "html_path": "concepts/Cbba764133ac1.html",
+      "evidence": [
+        {
+          "page": 6,
+          "section": "4.2 Social Agent Training with RL — Training policy models",
+          "quote": "At each stept, the policy generates\nat ∼π θ(· |st), receives a rewardR θ(st, at), and updates its parameters to maximize expected\nrewards."
+        }
+      ],
+      "source_sha256": "ce0effb01f2e8a34e7fb04c97c36e8653db6bd06dcd6fbc21dec04b6ebc5be46"
+    },
+    {
+      "id": "C393344538a74",
+      "canonical_name": "奖励模型",
+      "type": "概念",
+      "aliases": [
+        "reward model"
+      ],
+      "appears_in_papers": [
+        "Pce0effb01f2e"
+      ],
+      "field": "大语言模型社会智能与强化学习",
+      "markdown_path": "concepts/C393344538a74.md",
+      "html_path": "concepts/C393344538a74.html",
+      "evidence": [
+        {
+          "page": 6,
+          "section": "4.2 Social Agent Training with RL — Training reward models",
+          "quote": "For each\ndialogue turn, represented by the state–action pair(st, at)consisting of the current social interaction\ncontexts t and the candidate utterancea t, the RM is trained to anticipate the potential outcomes and\nassign an appropriate score. Supervised by the designed rewardr t, it outputs a scalar reflecting\nutterance quality."
+        }
+      ],
+      "source_sha256": "ce0effb01f2e8a34e7fb04c97c36e8653db6bd06dcd6fbc21dec04b6ebc5be46"
+    },
+    {
+      "id": "C4da61ab0800d",
+      "canonical_name": "多目标强化学习",
+      "type": "概念",
+      "aliases": [
+        "Multi-objective RL"
+      ],
+      "appears_in_papers": [
+        "Pce0effb01f2e"
+      ],
+      "field": "大语言模型社会智能与强化学习",
+      "markdown_path": "concepts/C4da61ab0800d.md",
+      "html_path": "concepts/C4da61ab0800d.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "2 Related Work — Multi-objective RL",
+          "quote": "Multi-objective RL aligns LLMs with multiple preferences by optimizing over\nseveral reward functions."
+        }
+      ],
+      "source_sha256": "ce0effb01f2e8a34e7fb04c97c36e8653db6bd06dcd6fbc21dec04b6ebc5be46"
+    },
+    {
+      "id": "Pce0effb01f2e",
+      "canonical_name": "SOTOPIA-RL: Reward Design for Social Intelligence",
+      "type": "论文",
+      "aliases": [
+        "SOTOPIA-RL：面向社会智能的奖励设计",
+        "SOTOPIA-RL"
+      ],
+      "appears_in_papers": [
+        "Pce0effb01f2e"
+      ],
+      "field": "大语言模型社会智能与强化学习",
+      "markdown_path": "papers/Pce0effb01f2e.md",
+      "html_path": "papers/Pce0effb01f2e.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "SOTOPIA-RL: REWARDDESIGN FORSOCIAL\nINTELLIGENCE"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "ce0effb01f2e8a34e7fb04c97c36e8653db6bd06dcd6fbc21dec04b6ebc5be46"
     }
   ],
   "concept_candidates": [
