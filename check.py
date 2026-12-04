@@ -37,7 +37,8 @@ def run():
         found={}
         for m in re.finditer('|'.join(re.escape(a) for a in all_names),visible,re.I):
             name=m.group();other=lookup[name.casefold()]
-            if name.casefold() in {'awareness','explanations','precision','replication','acf','nfc','irr','xai','rtd','framing','alignment'}:continue
+            # Ambiguous generic terms require an explicit wiki link.
+            if name.casefold() in {'awareness','explanations','precision','replication','acf','nfc','irr','xai','rtd','framing','alignment','立场','stance'}:continue
             if name == '模型对齐' and visible[:m.start()].rstrip().endswith(('物理','几何','建筑')):continue
             if name == '语言模型' and visible[:m.start()].rstrip().endswith('视觉'):continue
             if name.isascii() and ((m.start() and visible[m.start()-1].isalnum()) or (m.end()<len(visible) and visible[m.end()].isalnum())):continue

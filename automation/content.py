@@ -162,8 +162,8 @@ def relink(body,entities,self_id):
                 seen.add(e['id']);return m.group()
             term=m.group('term')
             if not term:return m.group()
-            # Short generic English words are ambiguous; explicit model links remain allowed.
-            if term.casefold() in {'awareness','explanations','precision','replication','acf','nfc','irr','xai','rtd','framing','alignment'}:return term
+            # Ambiguous generic terms require an explicit wiki link.
+            if term.casefold() in {'awareness','explanations','precision','replication','acf','nfc','irr','xai','rtd','framing','alignment','立场','stance'}:return term
             # A physical/geometric/architectural model may be aligned with an
             # object; this local phrase does not identify language-model alignment.
             if term == '模型对齐' and segment[:m.start()].rstrip().endswith(('物理','几何','建筑')):return term

@@ -160,6 +160,16 @@ class InboxTests(unittest.TestCase):
         # The alias remains available to registry search and explicit redirects.
         self.assertEqual(entities[0]['aliases'],['alignment'])
 
+    def test_stance_terms_require_explicit_disambiguation(self):
+        entities=[dict(id='Cstance',canonical_name='立场',aliases=['stance'])]
+        generic='女性主义立场理论强调知识的社会位置；研究者立场需要说明。 A political stance differs from Stance detection.'
+        self.assertEqual(content.relink(generic,entities,'Ptest'),generic)
+        explicit=generic+' NLP用[[立场|stance]]表示文本对议题的态度。后文的立场与stance不重复链接。'
+        self.assertEqual(content.relink(explicit,entities,'Ptest'),explicit)
+        self.assertEqual(content.relink('[[立场]]用于NLP任务。'+generic,entities,'Ptest'),
+            '[[立场]]用于NLP任务。'+generic)
+        self.assertEqual(entities[0]['aliases'],['stance'])
+
     def test_first_link_only(self):
         entities=[dict(id='C1',canonical_name='测试',aliases=['testing'])]
         text=content.relink('测试 testing 测试\n\n## 参见\n\n- [[测试]]',entities,'P1')

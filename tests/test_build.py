@@ -49,6 +49,34 @@ class BuildTests(unittest.TestCase):
                     self.assertIn('data-page="P2"',regular)
                 self.assertEqual(json.loads((site/'link-report.json').read_text())['errors'],[])
 
+    def test_stance_generic_terms_do_not_require_automatic_links(self):
+        spec=importlib.util.spec_from_file_location('stance_checker',ROOT/'check.py')
+        checker=importlib.util.module_from_spec(spec);spec.loader.exec_module(checker)
+        generic='女性主义立场理论与研究者立场有各自语境。 The author explains a political stance.'
+        for prose in [generic,generic+' NLP使用[[立场|stance]]表示文本对议题的态度。']:
+            with self.subTest(prose=prose),tempfile.TemporaryDirectory() as tmp:
+                root=pathlib.Path(tmp);(root/'wiki').mkdir()
+                for name in ['templates','assets']:(root/name).symlink_to(ROOT/name,target_is_directory=True)
+                (root/'wiki/index.md').write_text('测试页面。',encoding='utf-8')
+                entities=[]
+                for eid,name,kind,aliases in [('Ptest','测试论文','论文',[]),('Cstance','立场','概念',['stance']),
+                                               ('Caux1','概念甲','概念',[]),('Caux2','概念乙','概念',[])]:
+                    folder='papers' if kind=='论文' else 'concepts'
+                    entities.append(dict(id=eid,canonical_name=name,type=kind,aliases=aliases,field='测试',
+                        markdown_path=folder+'/'+eid+'.md',html_path=folder+'/'+eid+'.html'))
+                for e in entities:
+                    p=root/'wiki'/e['markdown_path'];p.parent.mkdir(exist_ok=True)
+                    see='\n'.join('- [['+other['canonical_name']+']]' for other in entities if other['id']!=e['id'])
+                    body=prose if e['id']=='Ptest' else '概念说明。'
+                    p.write_text('---\ntitle: '+e['canonical_name']+'\n---\n'+body+'\n\n## 参见\n\n'+see+'\n',encoding='utf-8')
+                (root/'wiki/registry.json').write_text(json.dumps({'entities':entities},ensure_ascii=False),encoding='utf-8')
+                with patch.dict(os.environ,{'BASE_URL':'/'}),patch.object(builder,'R',root),patch.object(builder,'OUT',root/'site'),patch.object(checker,'ROOT',root):
+                    builder.build();self.assertFalse(checker.run())
+                report=json.loads((root/'qa/structure.json').read_text())
+                self.assertEqual(report['unlinked'],[])
+                self.assertEqual(report['repeats'],[])
+                if '[[' in prose:self.assertIn('data-page="Cstance"',(root/'site/papers/Ptest.html').read_text())
+
     def test_collection_empty_state_and_legacy_fixtures(self):
         for with_definition in [True,False]:
             with self.subTest(with_definition=with_definition),tempfile.TemporaryDirectory() as tmp:
