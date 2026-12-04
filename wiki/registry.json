@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 62,
-    "concepts": 180,
+    "papers": 63,
+    "concepts": 183,
     "bibliographic_citation_edges": 18,
     "concept_candidates": 122
   },
@@ -7271,6 +7271,93 @@
       ],
       "cites_papers": [],
       "source_sha256": "40ed57c5c05092a5af653e441ca77d54883f25dd23a555b0dcaf243f46f669e6"
+    },
+    {
+      "id": "C69f351e11c2b",
+      "canonical_name": "能动性（交互叙事与游戏）",
+      "type": "概念",
+      "aliases": [],
+      "appears_in_papers": [
+        "P1822997f75b2"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C69f351e11c2b.md",
+      "html_path": "concepts/C69f351e11c2b.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "1 INTRODUCTION",
+          "quote": "Murray defnes agency as the “satisfying power to take mean-\ningful action and see the results of [player] decisions” [69]."
+        }
+      ],
+      "source_sha256": "1822997f75b2cf1a326920a2ed059e84983e59039a2a10b04375f827c7781672"
+    },
+    {
+      "id": "C4949444833ab",
+      "canonical_name": "叙事能动性",
+      "type": "概念",
+      "aliases": [
+        "Narrative agency"
+      ],
+      "appears_in_papers": [
+        "P1822997f75b2"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C4949444833ab.md",
+      "html_path": "concepts/C4949444833ab.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "1 INTRODUCTION",
+          "quote": "Narrative agency is created when players are involved in \nthe story’s world, such as through social interactions with charac-\nters [82], open-ended dialogue with dynamic responses [66], and \nchanging one’s personality in the story [68]."
+        }
+      ],
+      "source_sha256": "1822997f75b2cf1a326920a2ed059e84983e59039a2a10b04375f827c7781672"
+    },
+    {
+      "id": "C10d22f495c54",
+      "canonical_name": "游戏能动性",
+      "type": "概念",
+      "aliases": [
+        "gameplay agency"
+      ],
+      "appears_in_papers": [
+        "P1822997f75b2"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C10d22f495c54.md",
+      "html_path": "concepts/C10d22f495c54.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "1 INTRODUCTION",
+          "quote": "gameplay \nagency involves modifying a game’s state based on established me-\nchanics and player skill"
+        }
+      ],
+      "source_sha256": "1822997f75b2cf1a326920a2ed059e84983e59039a2a10b04375f827c7781672"
+    },
+    {
+      "id": "P1822997f75b2",
+      "canonical_name": "Role-Playing with Robot Characters: Increasing User Engagement through Narrative and Gameplay Agency",
+      "type": "论文",
+      "aliases": [
+        "与机器人角色进行角色扮演：通过叙事与游戏能动性提升用户参与度"
+      ],
+      "appears_in_papers": [
+        "P1822997f75b2"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/P1822997f75b2.md",
+      "html_path": "papers/P1822997f75b2.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Role-Playing with Robot Characters: Increasing User Engagement\nthrough Narrative and Gameplay Agency"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "1822997f75b2cf1a326920a2ed059e84983e59039a2a10b04375f827c7781672"
     }
   ],
   "concept_candidates": [
