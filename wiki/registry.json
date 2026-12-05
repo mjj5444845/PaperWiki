@@ -11,9 +11,9 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 79,
-    "concepts": 222,
-    "bibliographic_citation_edges": 20,
+    "papers": 80,
+    "concepts": 224,
+    "bibliographic_citation_edges": 21,
     "concept_candidates": 122
   },
   "entities": [
@@ -3200,7 +3200,8 @@
       ],
       "appears_in_papers": [
         "P13",
-        "P91ccf274c9d8"
+        "P91ccf274c9d8",
+        "P5861ae9299b2"
       ],
       "inclusion_criterion": "essential_prerequisite",
       "inclusion_rationale": "理解P13的核心问题、方法或结果所需的稳定前置概念；不宣称由该论文首创。",
@@ -8680,6 +8681,78 @@
       ],
       "cites_papers": [],
       "source_sha256": "2279cafd0d55828061e11c86782795922707603fbc04368fc2b29147869a32ad",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "C6e1d9a9d20a0",
+      "canonical_name": "信息隐私",
+      "type": "概念",
+      "aliases": [
+        "informational privacy"
+      ],
+      "appears_in_papers": [
+        "P5861ae9299b2"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C6e1d9a9d20a0.md",
+      "html_path": "concepts/C6e1d9a9d20a0.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "2.1 Defning Privacy in the U.S.",
+          "quote": "informational privacy, \nconcerning the collection or dissemination of information"
+        }
+      ],
+      "source_sha256": "5861ae9299b2467ce35b90adf44f7c3b6dea674ff9788cb3fd520197a27c8edc"
+    },
+    {
+      "id": "C8ed760657b45",
+      "canonical_name": "情境完整性",
+      "type": "概念",
+      "aliases": [
+        "contextual integrity"
+      ],
+      "appears_in_papers": [
+        "P5861ae9299b2"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C8ed760657b45.md",
+      "html_path": "concepts/C8ed760657b45.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "2.1 Defning Privacy in the U.S.",
+          "quote": "In particular, the theory of contextual integrity recognizes \nthat privacy norms and expectations are not situationally stable \n[45]. For example, who is sending and receiving the information, the \ntype of information and content, and the way information is shared \ncan all infuence privacy management [45]."
+        }
+      ],
+      "source_sha256": "5861ae9299b2467ce35b90adf44f7c3b6dea674ff9788cb3fd520197a27c8edc"
+    },
+    {
+      "id": "P5861ae9299b2",
+      "canonical_name": "Snitches Get Unplugged: Adolescents’ Privacy Concerns about Robots in the Home are Relationally Situated",
+      "type": "论文",
+      "aliases": [
+        "告密者会被拔掉电源：青少年对家庭机器人的隐私关切植根于关系情境"
+      ],
+      "appears_in_papers": [
+        "P5861ae9299b2"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/P5861ae9299b2.md",
+      "html_path": "papers/P5861ae9299b2.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "首页标题",
+          "quote": "Snitches Get Unplugged: Adolescents’ Privacy Concerns about \nRobots in the Home are Relationally Situated"
+        }
+      ],
+      "cites_papers": [
+        "P08"
+      ],
+      "source_sha256": "5861ae9299b2467ce35b90adf44f7c3b6dea674ff9788cb3fd520197a27c8edc",
       "collections": [
         "comprehensive-exam"
       ]
