@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 83,
-    "concepts": 228,
+    "papers": 84,
+    "concepts": 232,
     "bibliographic_citation_edges": 24,
     "concept_candidates": 122
   },
@@ -5921,7 +5921,8 @@
       ],
       "appears_in_papers": [
         "P4239aef125fe",
-        "Pce0effb01f2e"
+        "Pce0effb01f2e",
+        "P93c557df8512"
       ],
       "field": "人机智能交互",
       "markdown_path": "concepts/C1402ec444c1a.md",
@@ -8930,6 +8931,126 @@
       ],
       "cites_papers": [],
       "source_sha256": "94c5687d0781f616496129cedd42a1422073d1cbc64ae70bdc17fd2a796188e8",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "C58b436bd0398",
+      "canonical_name": "心智理论",
+      "type": "概念",
+      "aliases": [
+        "Theory of Mind"
+      ],
+      "appears_in_papers": [
+        "P93c557df8512"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C58b436bd0398.md",
+      "html_path": "concepts/C58b436bd0398.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "ToM is a cognitive ability that allows\nindividuals to understand and attribute mental states to themselves and others, involving beliefs\nand desires [21, 51]."
+        }
+      ],
+      "source_sha256": "93c557df85121b6f575ecf5d6360567d115dc2f168ab0a0f4ce71e74146dabeb"
+    },
+    {
+      "id": "Ca0f2b0ca3394",
+      "canonical_name": "错误信念理解",
+      "type": "概念",
+      "aliases": [
+        "False-Belief Understanding"
+      ],
+      "appears_in_papers": [
+        "P93c557df8512"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Ca0f2b0ca3394.md",
+      "html_path": "concepts/Ca0f2b0ca3394.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "‘False-Belief Understanding’\n(FBu), which is the ability of people to infer when others hold beliefs that contradict the reality\n[10, 19, 20, 29, 61]."
+        }
+      ],
+      "source_sha256": "93c557df85121b6f575ecf5d6360567d115dc2f168ab0a0f4ce71e74146dabeb"
+    },
+    {
+      "id": "C0ef05e14f766",
+      "canonical_name": "分层强化学习",
+      "type": "概念",
+      "aliases": [
+        "Hierarchical Reinforcement Learning"
+      ],
+      "appears_in_papers": [
+        "P93c557df8512"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C0ef05e14f766.md",
+      "html_path": "concepts/C0ef05e14f766.html",
+      "evidence": [
+        {
+          "page": 6,
+          "section": "3 Technical Approach",
+          "quote": "HRL offers several advantages, such as the ability to learn solutions to sub-problems\nthat can be reused in solving other related problems. It also structures the problem hierarchically,\nenabling the robot to learn over temporally extended transitions and explore over extended periods."
+        }
+      ],
+      "source_sha256": "93c557df85121b6f575ecf5d6360567d115dc2f168ab0a0f4ce71e74146dabeb"
+    },
+    {
+      "id": "C9ca8db19cbe8",
+      "canonical_name": "机器人透明度",
+      "type": "概念",
+      "aliases": [
+        "transparency"
+      ],
+      "appears_in_papers": [
+        "P93c557df8512"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C9ca8db19cbe8.md",
+      "html_path": "concepts/C9ca8db19cbe8.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "In HRI, transparency contributes to the clarity with which the human user understands\na robot’s intentions, capabilities and actions."
+        },
+        {
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "Despite its recognised significance, a universally accepted\ndefinition of transparency in HRI is still evolving."
+        }
+      ],
+      "source_sha256": "93c557df85121b6f575ecf5d6360567d115dc2f168ab0a0f4ce71e74146dabeb"
+    },
+    {
+      "id": "P93c557df8512",
+      "canonical_name": "Robot, Did You Read My Mind? Modelling Human Mental States to Facilitate Transparency and Mitigate False Beliefs in Human–Robot Collaboration",
+      "type": "论文",
+      "aliases": [
+        "机器人，你读懂我的心思了吗？通过建模人类心智状态提高人类—机器人协作的透明度并缓解错误信念",
+        "Hierarchical Bayesian ToM (HBToM)"
+      ],
+      "appears_in_papers": [
+        "P93c557df8512"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/P93c557df8512.md",
+      "html_path": "papers/P93c557df8512.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "题名",
+          "quote": "Robot, Did You Read My Mind? Modelling Human Mental\nStates to Facilitate Transparency and Mitigate False Beliefs\nin Human–Robot Collaboration"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "93c557df85121b6f575ecf5d6360567d115dc2f168ab0a0f4ce71e74146dabeb",
       "collections": [
         "comprehensive-exam"
       ]
