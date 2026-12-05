@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 84,
-    "concepts": 232,
+    "papers": 85,
+    "concepts": 234,
     "bibliographic_citation_edges": 24,
     "concept_candidates": 122
   },
@@ -3266,7 +3266,8 @@
         "direct manipulation"
       ],
       "appears_in_papers": [
-        "P12"
+        "P12",
+        "P9f2596af326e"
       ],
       "inclusion_criterion": "essential_prerequisite",
       "inclusion_rationale": "理解P12的核心问题、方法或结果所需的稳定前置概念；不宣称由该论文首创。",
@@ -9051,6 +9052,76 @@
       ],
       "cites_papers": [],
       "source_sha256": "93c557df85121b6f575ecf5d6360567d115dc2f168ab0a0f4ce71e74146dabeb",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "Cb18d9ee5599f",
+      "canonical_name": "混合主动式用户界面",
+      "type": "概念",
+      "aliases": [
+        "mixed-initiative user interfaces"
+      ],
+      "appears_in_papers": [
+        "P9f2596af326e"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/Cb18d9ee5599f.md",
+      "html_path": "concepts/Cb18d9ee5599f.html",
+      "evidence": [
+        {
+          "page": 7,
+          "section": "SUMMARY AND CONCLUSIONS",
+          "quote": "mixed-initiative user interfaces —interfaces that enable\nusers and intelligent agents to collaborate efficiently."
+        }
+      ],
+      "source_sha256": "9f2596af326e186cc1eb27da5d0f0beda8d2ff15794b82958788c636693938d2"
+    },
+    {
+      "id": "C1c6a80e041b0",
+      "canonical_name": "期望效用",
+      "type": "概念",
+      "aliases": [
+        "expected utility"
+      ],
+      "appears_in_papers": [
+        "P9f2596af326e"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/C1c6a80e041b0.md",
+      "html_path": "concepts/C1c6a80e041b0.html",
+      "evidence": [
+        {
+          "page": 5,
+          "section": "Actions, Intentions, and Outcomes",
+          "quote": "The expected utility of taking autonomous action to assist\nthe user with an action given observed evidence, eu(A|E), is\ncomputed by combining the utilities of the outcomes for the\ncase where the user desires service and does not desire a\nservice, weighted by the probability of each outcome, as\nfollows:"
+        }
+      ],
+      "source_sha256": "9f2596af326e186cc1eb27da5d0f0beda8d2ff15794b82958788c636693938d2"
+    },
+    {
+      "id": "P9f2596af326e",
+      "canonical_name": "Principles of Mixed-Initiative User Interfaces",
+      "type": "论文",
+      "aliases": [
+        "混合主动式用户界面原则"
+      ],
+      "appears_in_papers": [
+        "P9f2596af326e"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "papers/P9f2596af326e.md",
+      "html_path": "papers/P9f2596af326e.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Principles of Mixed-Initiative User Interfaces"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "9f2596af326e186cc1eb27da5d0f0beda8d2ff15794b82958788c636693938d2",
       "collections": [
         "comprehensive-exam"
       ]

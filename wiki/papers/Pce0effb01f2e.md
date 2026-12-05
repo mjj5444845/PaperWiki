@@ -376,7 +376,7 @@ SOTOPIA-RL没有在这些长度指标上表现为更短或更早结束；相对G
 
 ## 后续研究关系
 
-2026年4月的Savoir预印本明确使用SOTOPIA-RL公开对话，并保留SFT—RM—GRPO流程。Feng等批评直接LLM归因偏重既成结果，改用未来rollout估计期望效用，再以[[夏普利值]]和KernelSHAP分配信用；其表2在自身GPT-4o伙伴、hard重现设置报告SOTOPIA-RL为6.68、Savoir为7.18。该比较属于后续作者的重现实验，不能替换2025年v3主表的7.17。[^savoir]
+2026年4月的Savoir预印本明确使用SOTOPIA-RL公开对话，并保留SFT—RM—GRPO流程。Feng等批评直接LLM归因偏重既成结果，改用未来rollout估计[[期望效用|期望效用]]，再以[[夏普利值]]和KernelSHAP分配信用；其表2在自身GPT-4o伙伴、hard重现设置报告SOTOPIA-RL为6.68、Savoir为7.18。该比较属于后续作者的重现实验，不能替换2025年v3主表的7.17。[^savoir]
 
 ## 参见
 
