@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 69,
-    "concepts": 199,
+    "papers": 70,
+    "concepts": 202,
     "bibliographic_citation_edges": 19,
     "concept_candidates": 122
   },
@@ -7886,6 +7886,98 @@
       ],
       "cites_papers": [],
       "source_sha256": "3e55d53f2004bb07ed20ec35d6dfc1859d6abb8fb046acbddfca63556aece06b",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "Cf43cca89d892",
+      "canonical_name": "社交聊天机器人",
+      "type": "概念",
+      "aliases": [
+        "Social chatbots"
+      ],
+      "appears_in_papers": [
+        "P371e08db6187"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/Cf43cca89d892.md",
+      "html_path": "concepts/Cf43cca89d892.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "1. Introduction",
+          "quote": "Social chatbots are a subgroup of chatbots designed to take the role of \nsocial actors (de Greeff and Belpaeme, 2015; Ho et al., 2018) where \nusers may form social–emotional relationships (Bickmore and Pickard, \n2005; Bickmore et al., 2010)."
+        }
+      ],
+      "source_sha256": "371e08db6187bc943605f972afff2a31e86bdae63d715ce2923b405ce0fa9b98"
+    },
+    {
+      "id": "Cd35044f6a31d",
+      "canonical_name": "社会渗透理论",
+      "type": "概念",
+      "aliases": [
+        "Social Penetration Theory"
+      ],
+      "appears_in_papers": [
+        "P371e08db6187"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/Cd35044f6a31d.md",
+      "html_path": "concepts/Cd35044f6a31d.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "3. Theoretical framework: Relationship development",
+          "quote": "Social Penetration Theory, where relationships are \nthought to evolve in terms of increased depth and breadth of \nself-disclosure (Altman and Taylor, 1973; Carpenter and Greene, 2016)."
+        }
+      ],
+      "source_sha256": "371e08db6187bc943605f972afff2a31e86bdae63d715ce2923b405ce0fa9b98"
+    },
+    {
+      "id": "C54ec2b1fbd05",
+      "canonical_name": "自我披露",
+      "type": "概念",
+      "aliases": [
+        "self-disclosure"
+      ],
+      "appears_in_papers": [
+        "P371e08db6187"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/C54ec2b1fbd05.md",
+      "html_path": "concepts/C54ec2b1fbd05.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "3. Theoretical framework: Relationship development",
+          "quote": "Self-disclosure, defined as ‘the act of revealing personal information \nabout oneself to another’ (Collins and Miller, 1994, p. 457)"
+        }
+      ],
+      "source_sha256": "371e08db6187bc943605f972afff2a31e86bdae63d715ce2923b405ce0fa9b98"
+    },
+    {
+      "id": "P371e08db6187",
+      "canonical_name": "My Chatbot Companion - a Study of Human-Chatbot Relationships",
+      "type": "论文",
+      "aliases": [
+        "我的聊天机器人伙伴：人类与聊天机器人关系研究"
+      ],
+      "appears_in_papers": [
+        "P371e08db6187"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "papers/P371e08db6187.md",
+      "html_path": "papers/P371e08db6187.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "My Chatbot Companion - a Study of Human-Chatbot Relationships"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "371e08db6187bc943605f972afff2a31e86bdae63d715ce2923b405ce0fa9b98",
       "collections": [
         "comprehensive-exam"
       ]
