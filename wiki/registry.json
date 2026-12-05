@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 80,
-    "concepts": 224,
+    "papers": 81,
+    "concepts": 225,
     "bibliographic_citation_edges": 21,
     "concept_candidates": 122
   },
@@ -4618,7 +4618,8 @@
         "P305e0b7caac9",
         "Pf02df370ca3e",
         "Pee66a30f52de",
-        "P2b398f4fe55e"
+        "P2b398f4fe55e",
+        "Pf4a3bd044629"
       ],
       "field": "人机智能交互",
       "markdown_path": "concepts/C5cb46451337d.md",
@@ -8000,7 +8001,8 @@
       ],
       "appears_in_papers": [
         "Pa634e440a3dd",
-        "P2279cafd0d55"
+        "P2279cafd0d55",
+        "Pf4a3bd044629"
       ],
       "field": "人类与机器人交互",
       "markdown_path": "concepts/Cf4e00ae34e0b.md",
@@ -8623,7 +8625,8 @@
         "social robots"
       ],
       "appears_in_papers": [
-        "P2279cafd0d55"
+        "P2279cafd0d55",
+        "Pf4a3bd044629"
       ],
       "field": "人类与机器人交互",
       "markdown_path": "concepts/Cad6db9c39638.md",
@@ -8753,6 +8756,54 @@
         "P08"
       ],
       "source_sha256": "5861ae9299b2467ce35b90adf44f7c3b6dea674ff9788cb3fd520197a27c8edc",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "Caa2468c32313",
+      "canonical_name": "长期参与度",
+      "type": "概念",
+      "aliases": [
+        "LTE"
+      ],
+      "appears_in_papers": [
+        "Pf4a3bd044629"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Caa2468c32313.md",
+      "html_path": "concepts/Caa2468c32313.html",
+      "evidence": [
+        {
+          "page": 10,
+          "section": "3 Review Method — Results and Measures",
+          "quote": "LTE (Y/N): Whether the study reported a user’s engagement over time during the study."
+        }
+      ],
+      "source_sha256": "f4a3bd044629bf22cfde6d2c492806e5a5073329f1c598f35b87555c16e607f0"
+    },
+    {
+      "id": "Pf4a3bd044629",
+      "canonical_name": "Long-Term Interactions with Social Robots: Trends, Insights, and Recommendations",
+      "type": "论文",
+      "aliases": [
+        "与社交机器人的长期交互：趋势、洞见与建议"
+      ],
+      "appears_in_papers": [
+        "Pf4a3bd044629"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/Pf4a3bd044629.md",
+      "html_path": "papers/Pf4a3bd044629.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Long-Term Interactions with Social Robots: Trends, Insights,\nand Recommendations"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "f4a3bd044629bf22cfde6d2c492806e5a5073329f1c598f35b87555c16e607f0",
       "collections": [
         "comprehensive-exam"
       ]

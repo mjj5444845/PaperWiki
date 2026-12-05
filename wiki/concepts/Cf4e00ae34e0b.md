@@ -87,7 +87,7 @@ Abendschein、Autumn Edwards与Chad Edwards在2022年的六周居家机器猫研
 
 ### 从消除初期偏差转向分析意义建构
 
-[[Reframing the Role of Novelty within Social HRI: from Noise to Information]]将新奇效应用作概念分析工具。其2019年出版信息可由作者所属大学的记录核实；全文提出的是暂定解释框架，没有以原创实验检验这些应用。[^publication2019][^scope2019]它与上述儿童机器人系统的区别在于，关注的不只是如何继续提供吸引人的内容，还包括互动者如何在知识不足时形成对机器人的理解。[^inbox2279cafd1]
+[[Reframing the Role of Novelty within Social HRI: from Noise to Information]]将新奇效应用作概念分析工具。该论文发表于2019年HRI会议，提出暂定解释框架，没有以原创实验检验这些应用。[^publication2019][^scope2019]它与上述儿童机器人系统的区别在于，关注的不只是如何继续提供吸引人的内容，还包括互动者如何在知识不足时形成对机器人的理解。[^inbox2279cafd1]
 
 在对研究对象的界定中，作者关注机器人被体验为能够进行互惠社会互动的情形。机器的无生命属性与社会伙伴般的行为即使分别熟悉，组合后的互动整体仍可能无法由原有分类知识充分解释。这是联结新奇在该论证中的具体作用。实际相信机器人兼具生命与非生命性质，可能要求修订基本分类；仅“仿佛如此”地互动，则可能只需更新互动知识，仍可能新奇但强度较低。社会性较弱的机器人或其他特征也可能触发新奇，作者没有把这一机制限定为唯一原因。[^robots2019]
 
@@ -101,14 +101,48 @@ Abendschein、Autumn Edwards与Chad Edwards在2022年的六周居家机器猫研
 
 这些分析没有提供统一的新奇量表、学习完成标准或强度阈值。作者还指出，体验开放性等人格测量未必区分不熟悉、惊讶、显著性与稀有性；既有研究中的非显著相关不能解决这种概念对应问题。她提出继续考察实验叙述提供的线索、探索与回避策略的作用、互动挑战达到何种程度才触发这些策略、意义建构的长期可取性，以及这种理解需要对谁成立。[^scope2019]
 
+### 在长期交互综述中的筛选与测量
+
+在[[Long-Term Interactions with Social Robots: Trends, Insights, and Recommendations]]中，新奇效应进入三个具体环节：讨论怎样界定长期互动，解释纵向参与度指标，以及提出研究与内容设计建议。该文综述2003年至2023年4月的118篇论文、120项研究，没有开展一项统一的新奇效应实验，也没有估计所有机器人共同的新奇消退曲线。[^review-scope]
+
+筛选环节采用可由论文核查的接触条件：同一用户与机器人至少互动三次，分布在至少三个不同日期，并被跨次追踪；机器人须实体在场，而且自主或在用户看来自主。这一门槛旨在扩大重复互动研究的覆盖范围。摘要写成“超过三次、连续三天”，第2.1节又写“超过三次、三个不同日期”，与第3节正式标准不同。无论采用哪种措辞，都不能由会话数量直接断言用户已经熟悉机器人；研究者还需要结合具体任务检验新奇性。[^review-scope]
+
+时间分析环节将研究跨度、会话数、单次时长和累计接触量分开。五次会话可能集中在一天，也可能每周一次；同为五次，每次三分钟与三十分钟又有不同的接触量。累计互动时长虽补充了次数信息，却不表示会话间隔，也不说明同样时间在辅导、游戏和康复中的心理意义相同。因此，文中所引Bajones等选择21天的理由只适用于该研究的安排，不能成为通用的新奇消退期限。[^review-time]
+
+测量环节把[[长期参与度]]（Long-Term Engagement，LTE）编码为研究是否报告用户投入随时间的表现，再记录采用什么测量方法。作者报告45项研究测量LTE，占120项的37.5%；六项尝试刻画新奇效应对结果的可能影响。前一个数量反映纵向参与测量的覆盖，后一个反映作者识别出的新奇性分析，二者不能互换。论文将LTE方法归纳为七类：[^inboxf4a3bd041][^review-measures]
+
+| 方法 | 报告数量 | 数据怎样形成纵向指标 |
+|---|---:|---|
+| 自报 | 13 | 重复问卷或访谈，询问使用、感受或继续互动意愿 |
+| 互动时长 | 8 | 比较每次持续时间，或用户自愿额外互动的时间 |
+| 录像标注 | 6 | 在录像中人工标记注意、回应和求助等行为，再比较跨次变化 |
+| 计数 | 5 | 记录活动次数、使用频率、活跃用户或退出情况 |
+| 传感建模 | 5 | 从音视频中的情感、姿态、语调或注视预测投入，再比较时间变化 |
+| 现场行为观察 | 1 | 研究者现场记录并解释用户行为，如主动帮助机器人 |
+| 混合 | 7 | 结合上述多种材料 |
+
+例如，综述介绍Scassellati等比较23次互动中最初五次与最后五次的平均游戏时间，也介绍Kanda等用无线标签识别儿童并追踪接触频率，以及Luka阅读机器人在180天内日活跃用户由20降至六。这些结果分别描述接触时长、频率和使用人数。它们可以显示互动模式变化，但不能独自识别变化是否由新奇性、任务收益或其他原因造成；传感建模所得投入预测也不等于新奇性的直接测量。该综述没有提供统一的参与度预测准确率。七类数量合计45，部分引用却跨类别出现，因此不能只由合计推断所有原始指标严格互斥。[^review-measures]
+
+### 评分稳定与新奇效应的解释
+
+综述对正念机器人研究的讨论显示，“未观察到下降”也需要保留解释空间。Bodala、Churamani和Gunes的原研究将两组各九名参与者安排给人类教练或遥操作Pepper教练，计划每周一次、共五次正念训练。机器人通过三个通道承接教练行为：复制上身与头部姿态，将机器人摄像头画面传给教练头戴显示器，并以双向音频传递对话。每次训练后，参与者填写由Godspeed及HRI问卷改编的体验评价。[^mindfulness]
+
+Bodala等没有发现机器人总体评价随时间下降，并发现动作和对话评价提高，据此报告未见新奇效应；Matheus等则进一步指出，这仍不能区分最初没有明显新奇反应与观察期尚不足以辨别其消退。前者主要依据跨周体验评分，后者讨论该证据能够支持多强的时间判断；两篇论文都没有据此给出适用于其他平台的消退阈值。[^mindfulness][^review-time]
+
+### 从新奇性问题到设计建议
+
+在设计建议中，Matheus等把新奇性与持续使用联系起来，提出连续故事、机器人逐步掌握新技能、多活动切换，以及记忆姓名、偏好和用户技能等方法。其作用各不相同：故事和活动更新改变可经历的内容，记忆使新内容与此前交流相连，技能模型则把任务难度或支持方式调整到特定用户。它们属于综述从既有研究提炼的设计选择，没有被该文作为一套统一系统实验，也不能证明增加新内容必然形成长期关系。[^review-design]
+
+解释使用轨迹还需要知道参与者完成互动的条件。作者要求报告会话次数、单次与累计时长；自由使用研究还应说明实际使用者、每日频率、使用时段和情境，以及补偿和激励。奖励或不愿让研究者失望可能促使参与者继续完成会话，所以依从性不能直接当作新奇感或内在兴趣。作者同时建议发展长期测量工具，或验证既有问卷能否适用于重复测量；这仍是研究议程，本文没有完成新量表或新奇消退判据的验证。[^review-design]
+
 ## 参见
 
 - [[Memory-Based Personalization for Fostering a Long-Term Child-Robot Relationship]]
 - [[连续性]]
-- [[亲近感]]
 - [[人类—机器人交互]]
 - [[Reframing the Role of Novelty within Social HRI: from Noise to Information]]
 - [[熟悉化]]
+- [[Long-Term Interactions with Social Robots: Trends, Insights, and Recommendations]]
 
 ## 参考文献
 
@@ -126,7 +160,7 @@ Abendschein、Autumn Edwards与Chad Edwards在2022年的六周居家机器猫研
 
 [^domestic]: Chiara de Jong、Jochen Peter、Rinaldo Kühne、Alex Barco（2024）。[Children’s Acceptance of a Domestic Social Robot: How It Evolves over Time](https://pure.uva.nl/ws/files/228106841/hildren_s_Acceptance_of_a_Domestic_Social_Robot.pdf)。ACM Transactions on Human-Robot Interaction，13（2），文章17，1—20页。§2.4.1—2.4.2及§4.1、§4.3—4.4，印刷17:9、17:13—17:15；PDF物理第10、14—16页。DOI：10.1145/3638066。
 
-[^results]: [Ligthart等（2022），原论文](https://repository.tudelft.nl/file/File_b5a68672-4d06-4580-960e-2a3e1f20208f)，§V-C1、§VI-A、图1及§VII-A，印刷84—86页；机构版PDF物理第7—9页。
+[^results]: [Ligthart等（2022），原论文](https://repository.tudelft.nl/file/File_b5a68672-4d06-4580-960e-2a3e1f20208f)，§V-C1、§VI-A、图1及§VII-A，印刷84—86页；机构版PDF物理第7—9页。图1位于物理第8页、印刷85页；意愿与亲近感检验的结果文字位于物理第8—9页。
 
 [^limits]: [Ligthart等（2022），原论文](https://repository.tudelft.nl/file/File_b5a68672-4d06-4580-960e-2a3e1f20208f)，§IV—V、§VI-B及§VII-B—VII-D，印刷83—87页；机构版PDF物理第6—10页。
 
@@ -153,3 +187,15 @@ Abendschein、Autumn Edwards与Chad Edwards在2022年的六周居家机器猫研
 [^collective2019]: Smedegaard（2019），所附PDF物理第6—8页，印刷416—418页，§III.B的集体层次讨论及§III.F—G。
 
 [^scope2019]: Smedegaard（2019），所附PDF物理第5、8页，印刷415、418页，§III引言及§IV—V。
+
+[^inboxf4a3bd041]: Kayla Matheus、Rebecca Ramnauth、Brian Scassellati、Nicole Salomons（2025）。[Long-Term Interactions with Social Robots: Trends, Insights, and Recommendations](https://doi.org/10.1145/3729539)。ACM Transactions on Human-Robot Interaction，14（3），文章55，42页。用户提供PDF物理第23页，§4.4.4，Measuring LTE。
+
+[^review-scope]: Matheus等（2025），[同文](https://doi.org/10.1145/3729539)，用户提供PDF物理第1、3、5、8—9、30页，摘要、§1、§2.1、§3及§6。正式纳入标准见第8页；118篇论文、120项研究及截止时间见第9页。
+
+[^review-time]: Matheus等（2025），[同文](https://doi.org/10.1145/3729539)，用户提供PDF物理第3—5页，§2.1，关于会话、累计接触、三周依据及新奇性判断的讨论。
+
+[^review-measures]: Matheus等（2025），[同文](https://doi.org/10.1145/3729539)，用户提供PDF物理第10、23—24页，§3的LTE编码与§4.4.4的七类测量及实例。表中数量为作者报告值。
+
+[^mindfulness]: Indu P. Bodala、Nikhil Churamani、Hatice Gunes（2021）。[Teleoperated Robot Coaching for Mindfulness Training: A Longitudinal Study](https://api.repository.cam.ac.uk/server/api/core/bitstreams/51240298-f6a8-4729-9079-cf388bb18f0f/content)。RO-MAN 2021，939—944页。所阅作者接受稿PDF物理第2—3页，§IV-A—B及图2；第4、6页，§V-A及§VI。DOI：10.1109/RO-MAN50785.2021.9515371。
+
+[^review-design]: Matheus等（2025），[同文](https://doi.org/10.1145/3729539)，用户提供PDF物理第26—29页，§5.1.3、§5.2.2—5.2.3，关于重复测量工具、行为与个性化、接触量及激励报告的建议。
