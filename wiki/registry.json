@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 76,
-    "concepts": 217,
+    "papers": 77,
+    "concepts": 218,
     "bibliographic_citation_edges": 20,
     "concept_candidates": 122
   },
@@ -2508,7 +2508,8 @@
       "appears_in_papers": [
         "P08",
         "P305e0b7caac9",
-        "P30f03f8d7536"
+        "P30f03f8d7536",
+        "P39689e8b71c5"
       ],
       "inclusion_criterion": "essential_prerequisite",
       "inclusion_rationale": "理解P08的核心问题、方法或结果所需的稳定前置概念；不宣称由该论文首创。",
@@ -3327,7 +3328,8 @@
       "appears_in_papers": [
         "P08",
         "P15",
-        "P3e55d53f2004"
+        "P3e55d53f2004",
+        "P39689e8b71c5"
       ],
       "inclusion_criterion": "multiple_papers",
       "inclusion_rationale": "跨论文共同概念；计数仅基于本轮明确摘录，不计同名参考文献。",
@@ -8485,6 +8487,55 @@
         "P15"
       ],
       "source_sha256": "1257fe062dfed034ed59d86d1efbb6299d37bcc55ed56d074b1d5f1491628623",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "C176ce6b2a03c",
+      "canonical_name": "社会导航",
+      "type": "概念",
+      "aliases": [
+        "social navigation"
+      ],
+      "appears_in_papers": [
+        "P39689e8b71c5"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C176ce6b2a03c.md",
+      "html_path": "concepts/C176ce6b2a03c.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "2.2 Socially Aware Navigation",
+          "quote": "In contrast, in social (human-aware) navigation research, hu-\nmans are not simply treated as obstacles, but as social agents having \na purpose and preferences [25, 29, 38]."
+        }
+      ],
+      "source_sha256": "39689e8b71c5fdd09775a09e3eed5effdf4166ca9939acd6e933b03fb08e5d71"
+    },
+    {
+      "id": "P39689e8b71c5",
+      "canonical_name": "Can’t You See I Am Bothered? Human-Inspired Suggestive Avoidance for Robots",
+      "type": "论文",
+      "aliases": [
+        "你看不出我被打扰了吗？受人类启发的机器人暗示性避让",
+        "suggestive avoidance"
+      ],
+      "appears_in_papers": [
+        "P39689e8b71c5"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/P39689e8b71c5.md",
+      "html_path": "papers/P39689e8b71c5.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Can’t You See I Am Bothered? \nHuman-Inspired Suggestive Avoidance for Robots"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "39689e8b71c5fdd09775a09e3eed5effdf4166ca9939acd6e933b03fb08e5d71",
       "collections": [
         "comprehensive-exam"
       ]
