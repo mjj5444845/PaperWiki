@@ -170,6 +170,7 @@ def relink(body,entities,self_id):
                 '群体', 'groups', '自我披露', 'self-disclosure', '自主性', 'autonomy',
                 '连续性', 'continuity', '预判', 'anticipation', 'transparency',
                 'calibration', '同质性',
+                '信任', 'trust',
             }:
                 return term
             # A physical/geometric/architectural model may be aligned with an

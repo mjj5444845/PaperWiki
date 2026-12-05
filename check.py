@@ -45,6 +45,7 @@ def run():
                 '群体', 'groups', '自我披露', 'self-disclosure', '自主性', 'autonomy',
                 '连续性', 'continuity', '预判', 'anticipation', 'transparency',
                 'calibration', '同质性',
+                '信任', 'trust',
             }:
                 continue
             if name == '模型对齐' and visible[:m.start()].rstrip().endswith(('物理','几何','建筑')):continue
