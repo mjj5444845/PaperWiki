@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 74,
-    "concepts": 214,
+    "papers": 75,
+    "concepts": 215,
     "bibliographic_citation_edges": 19,
     "concept_candidates": 122
   },
@@ -1361,7 +1361,8 @@
         "P20",
         "Pab8f6542f0a6",
         "Pab7b29056453",
-        "P99c2ec9e9c0e"
+        "P99c2ec9e9c0e",
+        "P2b398f4fe55e"
       ],
       "inclusion_criterion": "essential_prerequisite",
       "inclusion_rationale": "理解P20的核心问题、方法或结果所需的稳定前置概念；不宣称由该论文首创。",
@@ -4611,7 +4612,8 @@
         "P99c2ec9e9c0e",
         "P305e0b7caac9",
         "Pf02df370ca3e",
-        "Pee66a30f52de"
+        "Pee66a30f52de",
+        "P2b398f4fe55e"
       ],
       "field": "人机智能交互",
       "markdown_path": "concepts/C5cb46451337d.md",
@@ -8361,6 +8363,54 @@
       ],
       "cites_papers": [],
       "source_sha256": "4fa1f0c9929a0ff9bbdc45c2ae5cb2756851ce78f53468a8a52cde36554c702e",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "Cdb901e9ac548",
+      "canonical_name": "技术非使用",
+      "type": "概念",
+      "aliases": [
+        "non-use"
+      ],
+      "appears_in_papers": [
+        "P2b398f4fe55e"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Cdb901e9ac548.md",
+      "html_path": "concepts/Cdb901e9ac548.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "1. INTRODUCTION",
+          "quote": "Refusal or abandonment, in \nthe literature often referred to as non -use, can be divided into \nseveral subgroups [ 45], [49], [59]."
+        }
+      ],
+      "source_sha256": "2b398f4fe55ee394b96a2f73fe0c147a1ad537c366fc800c253a2dee88267bd5"
+    },
+    {
+      "id": "P2b398f4fe55e",
+      "canonical_name": "Why Do They Refuse to Use My Robot?: Reasons for Non-Use Derived from a Long-Term Home Study",
+      "type": "论文",
+      "aliases": [
+        "他们为何拒绝使用我的机器人？长期家庭研究揭示的非使用原因"
+      ],
+      "appears_in_papers": [
+        "P2b398f4fe55e"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/P2b398f4fe55e.md",
+      "html_path": "papers/P2b398f4fe55e.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Why Do They Refuse to Use My Robot?: Reasons for Non-\nUse Derived from a Long-Term Home Study"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "2b398f4fe55ee394b96a2f73fe0c147a1ad537c366fc800c253a2dee88267bd5",
       "collections": [
         "comprehensive-exam"
       ]
