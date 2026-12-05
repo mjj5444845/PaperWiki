@@ -120,7 +120,9 @@ class DepthGateTests(unittest.TestCase):
         with self.assertRaises(NeedsReview):evaluate(a,g,c,['papers/Px.md','concepts/C1.md'])
     def test_publish_requires_packet_and_exact_reviewed_bytes(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);config=json.loads(Path('automation/config.json').read_text());r=Runner(root,config)
+            root=Path(tmp);config=json.loads(Path('automation/config.json').read_text())
+            config['paced_collections']=[]  # This isolated depth fixture has no collections.
+            r=Runner(root,config)
             with self.assertRaises(NeedsReview):r.verify_depth(root,{})
             path=root/'wiki/papers/Px.md';path.parent.mkdir(parents=True);path.write_text('reviewed article')
             a,g,c=self.evidence();packet={'score':8,'answers':a,'grades':g,'audit':c,'page_hashes':{'papers/Px.md':hashlib.sha256(path.read_bytes()).hexdigest()}}
