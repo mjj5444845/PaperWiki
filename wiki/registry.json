@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 70,
-    "concepts": 202,
+    "papers": 71,
+    "concepts": 205,
     "bibliographic_citation_edges": 19,
     "concept_candidates": 122
   },
@@ -7978,6 +7978,105 @@
       ],
       "cites_papers": [],
       "source_sha256": "371e08db6187bc943605f972afff2a31e86bdae63d715ce2923b405ce0fa9b98",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "Cf4e00ae34e0b",
+      "canonical_name": "新奇效应",
+      "type": "概念",
+      "aliases": [
+        "novelty effect"
+      ],
+      "appears_in_papers": [
+        "Pa634e440a3dd"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Cf4e00ae34e0b.md",
+      "html_path": "concepts/Cf4e00ae34e0b.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "II-A1. Novelty and narrative development",
+          "quote": "When children get a\nsense of what the robot can and cannot do (i.e. when the\nnovelty wears off) their interest wavers [1], [13], [14]."
+        }
+      ],
+      "source_sha256": "a634e440a3ddbb438d1a5effc27ab182ca7271d74ce385535f6ff6444e6412a5"
+    },
+    {
+      "id": "C413057c085aa",
+      "canonical_name": "连续性",
+      "type": "概念",
+      "aliases": [
+        "continuity"
+      ],
+      "appears_in_papers": [
+        "Pa634e440a3dd"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C413057c085aa.md",
+      "html_path": "concepts/C413057c085aa.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "II-A2. Continuity",
+          "quote": "Serving conversational content in line with the narrative\ndevelopment or previously discussed topics leads to a more\ngrounded and relevant conversation [19]."
+        },
+        {
+          "page": 2,
+          "section": "II-A2. Continuity",
+          "quote": "Secondly, continuity is an\nimportant social aspect. Children want to be remembered by\nthe robot [21]."
+        }
+      ],
+      "source_sha256": "a634e440a3ddbb438d1a5effc27ab182ca7271d74ce385535f6ff6444e6412a5"
+    },
+    {
+      "id": "C46042f4fb3a8",
+      "canonical_name": "亲近感",
+      "type": "概念",
+      "aliases": [
+        "closeness"
+      ],
+      "appears_in_papers": [
+        "Pa634e440a3dd"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C46042f4fb3a8.md",
+      "html_path": "concepts/C46042f4fb3a8.html",
+      "evidence": [
+        {
+          "page": 5,
+          "section": "V-C. Measures and Instruments",
+          "quote": "Closeness is a concept that characterizes a\ncompanionship and is described as the sense of connectedness\nto others [12], [45]."
+        }
+      ],
+      "source_sha256": "a634e440a3ddbb438d1a5effc27ab182ca7271d74ce385535f6ff6444e6412a5"
+    },
+    {
+      "id": "Pa634e440a3dd",
+      "canonical_name": "Memory-Based Personalization for Fostering a Long-Term Child-Robot Relationship",
+      "type": "论文",
+      "aliases": [
+        "基于记忆的个性化：促进儿童与机器人的长期关系",
+        "memory-based personalization strategy",
+        "serial narrative dialog structure"
+      ],
+      "appears_in_papers": [
+        "Pa634e440a3dd"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/Pa634e440a3dd.md",
+      "html_path": "papers/Pa634e440a3dd.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Memory-Based Personalization for Fostering\na Long-Term Child-Robot Relationship"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "a634e440a3ddbb438d1a5effc27ab182ca7271d74ce385535f6ff6444e6412a5",
       "collections": [
         "comprehensive-exam"
       ]
