@@ -46,7 +46,7 @@ def run():
                 '连续性', 'continuity', '预判', 'anticipation', 'transparency',
                 'calibration', '同质性',
                 '信任', 'trust',
-                '亲近感',
+                '主动性', '亲近感',
             }:
                 continue
             if name == '模型对齐' and visible[:m.start()].rstrip().endswith(('物理','几何','建筑')):continue
