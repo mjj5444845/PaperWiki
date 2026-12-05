@@ -57,6 +57,10 @@ class Runner:
         self.state=self.root/'state';self.inbox=self.root/'inbox';self.reports=self.root/'reports'
         collections_path=self.root/'wiki/collections.json'
         self.collections=json.loads(content.read(collections_path)) if collections_path.exists() else {}
+        paced=self.config.get('paced_collections',[])
+        if not isinstance(paced,list) or any(not isinstance(key,str) or key not in self.collections for key in paced) or len(paced)!=len(set(paced)):
+            raise ValueError('自动排期栏目配置无效')
+        self.paced_collections=set(paced)
         for key,collection in self.collections.items():
             directory=Path(collection['inbox_directory'])
             if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',key) or directory.is_absolute() or not directory.parts or any(p in ['..','.trash'] for p in directory.parts):
@@ -83,6 +87,11 @@ class Runner:
         return sorted(key for key,collection in self.collections.items() if any(
             not Path(rel).is_absolute() and '..' not in Path(rel).parts and
             Path(collection['inbox_directory']) in Path(rel).parents for rel in files))
+    def paced_collections_for(self,digest,files):
+        record=self.data['papers'].get(digest,{})
+        known_files=record.get('files',[])+[record.get('filename','')]
+        memberships=set(record.get('collections',[]))|set(self.collections_for(list(files)+known_files))
+        return sorted(self.paced_collections & memberships)
     def retains_source(self,rel):
         return any(self.collections[key].get('retain_source',False) for key in self.collections_for([rel]))
     def scan(self,paths=None):
@@ -482,6 +491,10 @@ review 记录所有不确定点，不在正文猜测。checklist 对完整 skill
                 try:
                     found={} if cleanup_only else self.scan()
                     for digest,files in found.items():
+                        paced=self.paced_collections_for(digest,files)
+                        if paced:
+                            self.note('专用排期材料，常规收件箱不发布或补标签：'+','.join(paced)+'：'+'、'.join(files))
+                            continue
                         if time.monotonic()-self.started>self.config['max_run_seconds']:self.note('达到单次运行时间上限，其余论文留待下次');break
                         self.process(digest,files)
                     self.cleanup(cleanup_hours)

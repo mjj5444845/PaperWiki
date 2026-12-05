@@ -182,7 +182,8 @@ def main():
         found = scan_requested(runner, requested)
         selected = {h:f for h,f in found.items()
                     if (not requested or h in requested)
-                    and runner.data['papers'][h]['status'] not in ('published','cleaned')}
+                    and runner.data['papers'][h]['status'] not in ('published','cleaned')
+                    and (bool(requested) or not runner.paced_collections_for(h,f))}
         for digest in selected:
             r = runner.data['papers'][digest]
             r.setdefault('recovery_history', []).append({

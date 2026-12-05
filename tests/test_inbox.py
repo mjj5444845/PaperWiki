@@ -8,7 +8,7 @@ from automation import content
 class InboxTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.root=Path(self.tmp.name)
-        self.config=json.loads(Path('automation/config.json').read_text());self.r=Runner(self.root,self.config)
+        self.config=json.loads(Path('automation/config.json').read_text());self.config['paced_collections']=[];self.r=Runner(self.root,self.config)
     def pdf(self,name,payload=b'fake PDF for hash tests'):
         p=self.r.inbox/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(payload);os.utime(p,(time.time()-1200,)*2);return p
     def published(self,path):

@@ -18,6 +18,7 @@ class ReprocessTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             config=json.loads(Path('automation/config.json').read_text())
+            config['paced_collections']=[]
             runner=RecoveryRunner(root,config)
             hashes={}
             for name in ('original.pdf','later.pdf'):
@@ -38,6 +39,7 @@ class ReprocessTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
             config=json.loads(Path('automation/config.json').read_text())
+            config['paced_collections']=[]
             runner=RecoveryRunner(root,config)
             source=runner.inbox/'original.pdf';source.write_bytes(b'original')
             exam=runner.inbox/'comprehensive-exam/new.pdf';exam.parent.mkdir();exam.write_bytes(b'exam')

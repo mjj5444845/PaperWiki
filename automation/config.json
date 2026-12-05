@@ -13,5 +13,8 @@
   "deployment_wait_seconds": 600,
   "max_pdf_megabytes": 100,
   "skill_path": "~/.codex/skills/wiki-style-writer",
-  "codex_command": "codex"
+  "codex_command": "codex",
+  "paced_collections": [
+    "comprehensive-exam"
+  ]
 }
