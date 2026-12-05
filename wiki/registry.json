@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 73,
-    "concepts": 210,
+    "papers": 74,
+    "concepts": 214,
     "bibliographic_citation_edges": 19,
     "concept_candidates": 122
   },
@@ -8246,6 +8246,121 @@
       ],
       "cites_papers": [],
       "source_sha256": "3672c1468b7aa55f73ce1008a7bd6a3232dbe203c00c8c54948df6b85756a1f4",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "Cf2b39c943231",
+      "canonical_name": "道德能力",
+      "type": "概念",
+      "aliases": [
+        "moral competence"
+      ],
+      "appears_in_papers": [
+        "P4fa1f0c9929a"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Cf2b39c943231.md",
+      "html_path": "concepts/Cf2b39c943231.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "I Introduction",
+          "quote": "moral competence [1] (i.e., capabilities of rea- \nsoning, acting and communicating in accordance with a moral \nsystem)"
+        }
+      ],
+      "source_sha256": "4fa1f0c9929a0ff9bbdc45c2ae5cb2756851ce78f53468a8a52cde36554c702e"
+    },
+    {
+      "id": "Cceb4371189cf",
+      "canonical_name": "儒家角色伦理",
+      "type": "概念",
+      "aliases": [
+        "Confucian Role Ethics"
+      ],
+      "appears_in_papers": [
+        "P4fa1f0c9929a"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Cceb4371189cf.md",
+      "html_path": "concepts/Cceb4371189cf.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "I Introduction",
+          "quote": "Confucian Role Ethics [14], [15], [2], [10], [16], [17], \nwhich argues that moral norms are derived from the social \nroles humans assume and the relationships humans have with \nothers [18]."
+        }
+      ],
+      "source_sha256": "4fa1f0c9929a0ff9bbdc45c2ae5cb2756851ce78f53468a8a52cde36554c702e"
+    },
+    {
+      "id": "C18fd41c787b1",
+      "canonical_name": "义务论",
+      "type": "概念",
+      "aliases": [
+        "deontology"
+      ],
+      "appears_in_papers": [
+        "P4fa1f0c9929a"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C18fd41c787b1.md",
+      "html_path": "concepts/C18fd41c787b1.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "I Introduction",
+          "quote": "norm-driven Western ethical theories such as deontology, \nwhich center adherence to universalizable moral rules."
+        }
+      ],
+      "source_sha256": "4fa1f0c9929a0ff9bbdc45c2ae5cb2756851ce78f53468a8a52cde36554c702e"
+    },
+    {
+      "id": "Cdab1b0c85047",
+      "canonical_name": "伦理多元主义",
+      "type": "概念",
+      "aliases": [
+        "ethical pluralism"
+      ],
+      "appears_in_papers": [
+        "P4fa1f0c9929a"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Cdab1b0c85047.md",
+      "html_path": "concepts/Cdab1b0c85047.html",
+      "evidence": [
+        {
+          "page": 8,
+          "section": "VI Conclusion",
+          "quote": "We have argued for an ethical pluralist approach to moral \ncompetence that leverages and combines disparate ethical \nframeworks"
+        }
+      ],
+      "source_sha256": "4fa1f0c9929a0ff9bbdc45c2ae5cb2756851ce78f53468a8a52cde36554c702e"
+    },
+    {
+      "id": "P4fa1f0c9929a",
+      "canonical_name": "Teacher, Teammate, Subordinate, Friend: Generating Norm Violation Responses Grounded in Role-based Relational Norms",
+      "type": "论文",
+      "aliases": [
+        "教师、队友、下属、朋友：基于角色关系规范生成对违规行为的回应",
+        "checkIfForbidden"
+      ],
+      "appears_in_papers": [
+        "P4fa1f0c9929a"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/P4fa1f0c9929a.md",
+      "html_path": "papers/P4fa1f0c9929a.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "首页题名",
+          "quote": "Teacher, Teammate, Subordinate, Friend:\nGenerating Norm Violation Responses Grounded in \nRole-based Relational Norms"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "4fa1f0c9929a0ff9bbdc45c2ae5cb2756851ce78f53468a8a52cde36554c702e",
       "collections": [
         "comprehensive-exam"
       ]
