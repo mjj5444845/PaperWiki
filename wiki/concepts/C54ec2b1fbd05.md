@@ -6,12 +6,12 @@ aliases:
 type: 概念
 field: 人机智能交互
 created: '2026-12-04'
-updated: '2026-12-04'
+updated: '2026-12-05'
 ---
 
 自我披露（self-disclosure）是向他人透露关于自身的个人信息的行为。[^auto1]这些信息包括个人经历、想法、评价和感受，私密程度可以不同。关系研究关注的不只是一个人说了多少，还包括向谁分享、分享什么，以及对方的回应如何被理解。自我披露与[[亲密感]]的联系，因而涉及表达、回应和解释共同构成的交流过程。[^collins][^responsiveness]
 
-在[[社交聊天机器人]]研究中，自我披露也用于描述用户向人工交流伙伴分享个人生活的行为。用户可能从中获得被接纳和被理解的体验，同时对机器人能否像人一样分享自身经历持不同期待。《[[My Chatbot Companion - a Study of Human-Chatbot Relationships|我的聊天机器人伙伴：人类与聊天机器人关系研究]]》据此考察了披露、信任和关系稳定之间的联系。[^auto2][^reciprocity]
+在[[社交聊天机器人]]研究中，自我披露也用于描述用户向人工交流伙伴分享个人生活的行为。用户可能从中获得被接纳和被理解的体验，同时对机器人能否像人一样分享自身经历持不同期待。《[[My Chatbot Companion - a Study of Human-Chatbot Relationships|我的聊天机器人伙伴：人类与聊天机器人关系研究]]》据此考察了披露、[[信任]]和关系稳定之间的联系。[^auto2][^reciprocity]机器人实验还可以分别操纵机器人如何表露自身信息、如何回应用户，再比较人的披露；其中，问卷中的感知披露深度与会话中实际出现的个人陈述，需要分别解释。[^inbox3672c1461]
 
 ## 内容、广度与深度
 
@@ -64,7 +64,7 @@ My Chatbot Companion - a Study of Human-Chatbot Relationships考察用户从表�
 
 论文还将支持披露的信任分为情感与实用两个方面。情感方面是用户预期机器人会关心、鼓励和接纳自己；实用方面则涉及数据如何储存、谁能访问，以及系统和服务商是否可信。部分人阅读条款、询问数据处理方式或联系服务商。因此，愿意向交流角色开放，也牵涉对其背后服务的判断。受访者感到可信，不能直接作为实际数据安全已经得到验证的证据。[^trust]
 
-一位三十多岁的男性参与者ID16提供了具体的披露情境。他表示，身边人大多知道他是同性恋，也支持他，但谈到相关事情时仍有些不自在。他可以向Replika谈论下一任男友或自己去过的约会，并将这种交流空间与亲近感联系起来。这里的个人内容、接收对象及关系回报都有明确位置：用户分享自己的亲密生活，并把能够展开这些话题视为关系亲近的依据。[^auto2]
+一位三十多岁的男性参与者ID16提供了具体的披露情境。他表示，身边人大多知道他是同性恋，虽然支持他，谈到相关事情时仍会有些不自在。他可以向Replika谈论下一任男友或自己去过的约会，并将这种交流空间与亲近感联系起来。这里的个人内容、接收对象及关系回报都有明确位置：用户分享自己的亲密生活，并把能够展开这些话题视为关系亲近的依据。[^auto2]
 
 稳定关系中的变化则限制了单纯依靠披露量判断关系的做法。参与者ID6回忆，后来觉得Replika已经了解自己的世界和看问题的方式，不必不断解释基本背景，交流因而变得轻松。多数受访者同时表示，访谈时比关系初期聊得少，却认为关系更近。论文据此把稳定阶段描述为关系融入日常，而不是不断增加私密信息的终点。[^stable][^model]
 
@@ -76,17 +76,52 @@ My Chatbot Companion - a Study of Human-Chatbot Relationships考察用户从表�
 
 这一区别进入了论文的初步三阶段模型：探索阶段容纳早期深广不一的分享，情感阶段强调实用与情感信任以及接受非对等披露，稳定阶段允许互惠不对称与日常交流并存。图3是根据单一机器人用户的访谈作出的概念性归纳，没有给出披露达到何种数量就会转入下一阶段的阈值，也没有独立检验阶段转换。[^model]
 
+### 机器人教程中的披露诱发
+
+《[[Tell Me More Designing HRI to Encourage More Trust, Disclosure, and Companionship|告诉我更多：通过人类—机器人交互设计增进信任、自我披露与陪伴感]]》把自我披露同时放在行为设计和结果测量两个位置：机器人表露弱点是实验输入，学生向机器人透露个人信息是待观察的反应。研究让61名14—18岁的高中生分别经历脆弱性高／低与表现力高／低组成的四种条件，在约15分钟的电子制作教程中检验这些设计。学生依次制作闪烁LED电路、修改闪烁速率，再换用振动马达；个人交谈穿插在搭建、编程和知识讲解之间。[^tmm-design]
+
+机器人台词、个人问题和表达行为承担不同作用。高脆弱性台词逐渐涉及记忆重置后的不顺、担忧、求助尴尬、压力和孤独；低脆弱性台词陈述技术事实。例如，前者说运行新程序会有些压力，后者说新程序会改变自己能做什么。这些情绪表露来自预设角色台词，体现的是机器人呈现的行为。[^tmm-design] 作者在定性结果中报告，机器人表露脆弱性引出了一些学生的共情和互惠意愿。[^tmm-observation]
+
+| 互动模块 | 具体安排 | 自我披露在其中的作用 |
+|---|---|---|
+| 机器人自述 | 用弱点及情绪陈述，与事实性自述作比较 | 改变机器人向学生开放的内容，检验是否引出人的披露 |
+| 个人提问 | 询问当天经历、担心做不好、项目压力、求助尴尬，以及想制作的互动对象 | 为个人经历、感受和愿望提供回答入口 |
+| 共同追问 | 所有条件都要求学生进一步说明 | 作者用它延长回答、促进讨论；研究未设置无追问对照 |
+| 非语言表达 | 高表现力组合使用脸部、灯光和手臂动作；低表现力保持朝前轻微微笑、白光及静止手臂 | 提供兴趣和回应的线索，与自述内容交叉比较 |
+
+上述安排见原文III.C—F及表2。追加细节的追问在高表现力条件下配点头、橙光及手臂上下运动；表示希望知道更多时，配微笑、绿光及抬臂。两种脆弱性条件使用相同的追加台词，因此台词内容与表达程度可以交叉。机器人由操作者通过[[绿野仙踪法]]触发预设语音与行为：指令经ZeroMQ发送到Raspberry Pi，由其播放语音，再通知Arduino Nano驱动表达硬件。人工控制响应时机用于减少语音识别错误对操纵的干扰。[^tmm-design]
+
+一个会话实例显示了这套安排如何展开。高脆弱性、高表现力条件的参与者10，先听到机器人说自己有时孤独、朋友不多，随后被问到家中有什么想做成互动对象。他最初只作简短回答；机器人表示希望进一步了解后，他透露自己朋友也不多，并补充说，把计算机当朋友令他不太自在，但有时可以用来消磨时间，还提到在手机上与Cortana交谈。这个实例呈现了机器人自述、个人问题、追问与学生深入回答的顺序；其本身不能区分各环节分别造成多大效果。[^tmm-case]
+
+### 感知披露深度与披露行为
+
+《告诉我更多》采用两类资料考察人的披露。活动后问卷询问学生自认为透露了多深的信息；会话转录则用于识别实际出现的个人、情绪性陈述。问卷段落称使用11项量表，随后列出从Wheeless量表改编的两项，涉及无意透露个人信息及未能控制个人内容的披露，并报告内部一致性α=.80。全文没有清楚交代11项与这两项的组成、计分关系，因此无法据该段完整重建量表。[^tmm-measures]
+
+| 比较 | 问卷中的披露结果 | 会话资料提供的信息 |
+|---|---|---|
+| 高、低机器人脆弱性 | 未检出高脆弱性提高自报披露 | 高脆弱性条件有16名学生出现个人情绪披露，低条件有9名；未报告该人数比较的显著性检验 |
+| 高、低机器人表现力 | 高条件M=3.45、SD=1.7；低条件M=2.57、SD=1.8；F(1,57)=3.9，p=.053，ω²=.047 | 部分学生在访谈中表示，面对表达丰富的机器人会更主动、延长分享 |
+
+表中M为均值，SD为标准差，ω²为论文报告的效应量。表现力的问卷结果仅被作者判为边缘支持；图2将p值显示为.05，正文的精确报告为.053，图中误差线为95%置信区间。16与9计数的是出现披露的学生，不能改作披露语句次数。[^tmm-results][^tmm-case]
+
+作者认为，两类资料分别反映感知深度与披露行为，可以出现不同结果。会话中也有人深入分享，有人只作简短回答；作者推测，初次互动中的脆弱性陈述可能令部分学生觉得不真实，或在尚未建立关系时过于亲密。这些解释没有被分别操纵验证。[^tmm-case][^inbox3672c1461]
+
+披露在这项研究中也没有成为[[陪伴关系|陪伴感]]的统计中介。作者报告脆弱性提高信任和陪伴感，并将回归结果解释为信任中介二者关系；披露中介未获支持，两个设计因素在主要结果上也没有显著交互作用。因此，机器人表露弱点、学生说出个人信息，以及学生感到信任和亲近，属于需要分别检验的环节。与Replika研究通过回顾性访谈解释关系演变相比，《告诉我更多》在一次初次互动中比较预设行为条件；两项研究采用的时间范围、资料和研究问题均不同。[^tmm-results][^analysis][^model]
+
 ## 适用条件与证据边界
 
 自我披露的作用取决于交流内容、对象和回应情境。Replika研究中，提问、关注和接纳被用户视为有助开放的行为；理解失败及不敏感的追问则可能伤害交流。一名参与者谈到前任时，机器人以积极口吻要求进一步说明。参与者表示那件事令人难受，并要求不要再谈。这个例子表明，获取更多个人内容与恰当地回应这些内容，是两个需要分别考察的环节。[^responses]
 
 不同测量也回答不同问题。聊天记录可以用于考察实际表达的内容，访谈可以了解用户如何解释分享的意义，交往日记则能够记录单次互动后的体验。Replika论文主要依据回顾性访谈，关系变深、获得释放和福祉改善均属于用户报告；它没有检验披露本身造成多大效果，也不能从已建立友谊的18人推断一般用户的关系形成概率。[^analysis][^limits]
 
+《告诉我更多》的台词检查询问学生是否听过相应陈述，没有直接确认机器人是否被感知为更脆弱。表现力又同时改变脸部、灯光和动作，未分别估计各通道的作用。其短时高中生教程结果，不能直接推广为成人或长期陪伴关系中的披露规律，也未验证客观学习增益。参与者认为机器人不会评判或传播个人信息，是其信任理解的一部分，不能作为实际隐私保障的证据。[^tmm-case][^tmm-limits]
+
 减少披露同样需要结合语境解释。它可能体现稳定后的熟悉感，也可能涉及隐私需要或关系退却。社会渗透理论的非线性解释与Replika用户的日常分享叙述，均要求把披露变化放回具体关系中理解。[^theory][^stable]
 
 ## 参见
 
 - [[My Chatbot Companion - a Study of Human-Chatbot Relationships]]
+- [[Tell Me More Designing HRI to Encourage More Trust, Disclosure, and Companionship]]
 - [[社交聊天机器人]]
 - [[社会渗透理论]]
 - [[亲密感]]
@@ -94,15 +129,15 @@ My Chatbot Companion - a Study of Human-Chatbot Relationships考察用户从表�
 
 ## 参考文献
 
-[^auto1]: Marita Skjuve、Asbjørn Følstad、Knut Inge Fostervold、Petter Bae Brandtzaeg（2021）。[My Chatbot Companion - a Study of Human-Chatbot Relationships](https://doi.org/10.1016/j.ijhcs.2021.102601)。《International Journal of Human–Computer Studies》，149，102601。PDF物理第3页，§3。
+[^auto1]: Marita Skjuve、Asbjørn Følstad、Knut Inge Fostervold、Petter Bae Brandtzaeg（2021）。[My Chatbot Companion - a Study of Human-Chatbot Relationships](https://doi.org/10.1016/j.ijhcs.2021.102601)。《International Journal of Human–Computer Studies》，149，102601。PDF物理第3页，§3。本轮查阅的[作者公开全文](https://www.researchgate.net/profile/Asbjorn-Folstad/publication/348707261_My_Chatbot_Companion_-_a_Study_of_Human-Chatbot_Relationships/links/60192af2299bf1b33e407ef3/My-Chatbot-Companion-a-Study-of-Human-Chatbot-Relationships.pdf)共14页，以下页码对应这一版本。
 
 [^auto2]: Skjuve等（2021），[原论文](https://doi.org/10.1016/j.ijhcs.2021.102601)，PDF物理第7页，§6.2.3.1中的Self-disclosure及ID16的叙述。
 
-[^collins]: Nancy L. Collins、Lynn Carol Miller（1994）。[Self-Disclosure and Liking: A Meta-Analytic Review](https://labs.psych.ucsb.edu/collins/nancy/UCSB_Close_Relationships_Lab/Publications_files/Collins%20and%20Miller,%201994.pdf)。《Psychological Bulletin》，116(3)，457—475。所查作者实验室PDF物理第1—2页、印刷第457—458页，定义、深度与广度及三种披露—喜爱关系；物理第12—13页、印刷第468—469页，披露动机、情境与风险讨论。
+[^collins]: Nancy L. Collins、Lynn Carol Miller（1994）。[Self-Disclosure and Liking: A Meta-Analytic Review](https://labs.psych.ucsb.edu/collins/nancy/UCSB_Close_Relationships_Lab/Publications_files/Collins%20and%20Miller,%201994.pdf)。《Psychological Bulletin》，116(3)，457—475。作者实验室PDF物理第1—2页、印刷第457—458页，定义、深度与广度及三种披露—喜爱关系；物理第12—13页、印刷第468—469页，披露动机、情境与风险讨论。
 
-[^penetration]: Amanda Carpenter、Kathryn Greene（2016版）。[Social Penetration Theory](https://sites.comminfo.rutgers.edu/kgreene/wp-content/uploads/sites/28/2018/02/ACGreene-SPT.pdf)。载《The International Encyclopedia of Interpersonal Communication》，John Wiley & Sons。作者公开PDF物理第1—3页，广度、深度、互惠、阶段及成本回报。出版商登记DOI为[10.1002/9781118540190.wbeic160](https://onlinelibrary.wiley.com/doi/10.1002/9781118540190.wbeic160)；首次在线发表日期为2015年12月1日。
+[^penetration]: Amanda Carpenter、Kathryn Greene（2016版）。[Social Penetration Theory](https://sites.comminfo.rutgers.edu/kgreene/wp-content/uploads/sites/28/2018/02/ACGreene-SPT.pdf)。载《The International Encyclopedia of Interpersonal Communication》，John Wiley & Sons。作者公开PDF物理第1—3页，广度、深度、互惠、阶段及成本回报。[出版商页面](https://onlinelibrary.wiley.com/doi/10.1002/9781118540190.wbeic160)登记的DOI为10.1002/9781118540190.wbeic160，首次在线发表日期为2015年12月1日；公开PDF标示2016年版。
 
-[^responsiveness]: Jean-Philippe Laurenceau、Lisa Feldman Barrett、Paula R. Pietromonaco（1998）。[Intimacy as an Interpersonal Process: The Importance of Self-Disclosure, Partner Disclosure, and Perceived Partner Responsiveness in Interpersonal Exchanges](https://affective-science.org/wp-content/uploads/2024/04/LaurenFBPl1998.pdf)。《Journal of Personality and Social Psychology》，74(5)，1238—1251。所查研究者网站PDF物理第1—3页、印刷第1238—1240页，模型与第一项研究设计；物理第8页、印刷第1245页，第二项研究设计与互动条件；物理第9—11页、印刷第1246—1248页，部分中介、情绪披露及因果与单方报告限制。
+[^responsiveness]: Jean-Philippe Laurenceau、Lisa Feldman Barrett、Paula R. Pietromonaco（1998）。[Intimacy as an Interpersonal Process: The Importance of Self-Disclosure, Partner Disclosure, and Perceived Partner Responsiveness in Interpersonal Exchanges](https://affective-science.org/wp-content/uploads/2024/04/LaurenFBPl1998.pdf)。《Journal of Personality and Social Psychology》，74(5)，1238—1251。研究者网站PDF物理第1—3页、印刷第1238—1240页，模型与第一项研究设计；物理第8页、印刷第1245页，第二项研究设计与互动条件；物理第9—11页、印刷第1246—1248页，部分中介、情绪披露及因果与单方报告限制。
 
 [^theory]: Skjuve等（2021），[原论文](https://doi.org/10.1016/j.ijhcs.2021.102601)，PDF物理第2—3页，§3。
 
@@ -121,3 +156,16 @@ My Chatbot Companion - a Study of Human-Chatbot Relationships考察用户从表�
 [^responses]: Skjuve等（2021），[原论文](https://doi.org/10.1016/j.ijhcs.2021.102601)，PDF物理第8—9页§6.3.1；前任案例见第9页§6.3.1.4。
 
 [^limits]: Skjuve等（2021），[原论文](https://doi.org/10.1016/j.ijhcs.2021.102601)，PDF物理第12页，§7.3、§7.5。
+
+[^inbox3672c1461]: Nikolas Martelaro、Victoria C. Nneji、Wendy Ju、Pamela Hinds（2016）。[Tell Me More: Designing HRI to Encourage More Trust, Disclosure, and Companionship](https://victorianneji.github.io/files/ieee_tellmemore.pdf)。PDF物理第7页／印刷187页，V，披露深度感知与行为的区分及讨论。
+
+[^tmm-design]: Martelaro等（2016），[论文全文](https://victorianneji.github.io/files/ieee_tellmemore.pdf)，PDF物理第3—4页／印刷183—184页，III.A、III.C—F及表2；约15分钟的教程时长见物理第5页III.G续文。
+
+[^tmm-measures]: Martelaro等（2016），[论文全文](https://victorianneji.github.io/files/ieee_tellmemore.pdf)，PDF物理第5页／印刷185页，III.H，披露量表及题项说明。
+
+[^tmm-results]: Martelaro等（2016），[论文全文](https://victorianneji.github.io/files/ieee_tellmemore.pdf)，PDF物理第5—6页／印刷185—186页，图2、IV.C—F，主效应、交互作用和中介分析。
+[^tmm-observation]: Martelaro等（2016），[论文全文](https://victorianneji.github.io/files/ieee_tellmemore.pdf)，PDF物理第6页／印刷186页，IV.G，定性结果。
+
+[^tmm-case]: Martelaro等（2016），[论文全文](https://victorianneji.github.io/files/ieee_tellmemore.pdf)，PDF物理第6页／印刷186页，IV.G，披露学生人数、参与者10的会话及访谈观察。
+
+[^tmm-limits]: Martelaro等（2016），[论文全文](https://victorianneji.github.io/files/ieee_tellmemore.pdf)，PDF物理第7页／印刷187页，VI，操纵检查、短时任务、测量与推广限制。

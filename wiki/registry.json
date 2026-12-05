@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 72,
-    "concepts": 208,
+    "papers": 73,
+    "concepts": 210,
     "bibliographic_citation_edges": 19,
     "concept_candidates": 122
   },
@@ -7942,7 +7942,8 @@
         "self-disclosure"
       ],
       "appears_in_papers": [
-        "P371e08db6187"
+        "P371e08db6187",
+        "P3672c1468b7a"
       ],
       "field": "人机智能交互",
       "markdown_path": "concepts/C54ec2b1fbd05.md",
@@ -8170,6 +8171,81 @@
       ],
       "cites_papers": [],
       "source_sha256": "0c4250c712240bf745045c47e5d3a4817eaada30be2da87042794525b29fd737",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "Cd1cd931be84c",
+      "canonical_name": "信任",
+      "type": "概念",
+      "aliases": [
+        "trust"
+      ],
+      "appears_in_papers": [
+        "P3672c1468b7a"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Cd1cd931be84c.md",
+      "html_path": "concepts/Cd1cd931be84c.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "II.B. Designing HRI for trust",
+          "quote": "They  define \ntrust as “T he willingness to be vulnerable to the actions of"
+        },
+        {
+          "page": 2,
+          "section": "II.B. Designing HRI for trust（续）",
+          "quote": "another party based on the expectation that the other will \nperform a particular action important to the trustor irrespective \nof the ability to monitor or control the other party”"
+        }
+      ],
+      "source_sha256": "3672c1468b7aa55f73ce1008a7bd6a3232dbe203c00c8c54948df6b85756a1f4"
+    },
+    {
+      "id": "Cc17bf3bc4c52",
+      "canonical_name": "陪伴关系",
+      "type": "概念",
+      "aliases": [
+        "companionship"
+      ],
+      "appears_in_papers": [
+        "P3672c1468b7a"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Cc17bf3bc4c52.md",
+      "html_path": "concepts/Cc17bf3bc4c52.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "II.A. Trust, disclosure, and companionship in HRI",
+          "quote": "However, social scientists argue that \ncompanionship is built on a deeper interest between parties for \nintrinsic purposes."
+        }
+      ],
+      "source_sha256": "3672c1468b7aa55f73ce1008a7bd6a3232dbe203c00c8c54948df6b85756a1f4"
+    },
+    {
+      "id": "P3672c1468b7a",
+      "canonical_name": "Tell Me More Designing HRI to Encourage More Trust, Disclosure, and Companionship",
+      "type": "论文",
+      "aliases": [
+        "告诉我更多：通过人类—机器人交互设计增进信任、自我披露与陪伴感"
+      ],
+      "appears_in_papers": [
+        "P3672c1468b7a"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/P3672c1468b7a.md",
+      "html_path": "papers/P3672c1468b7a.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Tell Me More \nDesigning HRI to Encourage More Trust, Disclosure, and Companionship"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "3672c1468b7aa55f73ce1008a7bd6a3232dbe203c00c8c54948df6b85756a1f4",
       "collections": [
         "comprehensive-exam"
       ]
