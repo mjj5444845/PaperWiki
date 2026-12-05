@@ -171,6 +171,7 @@ def relink(body,entities,self_id):
                 '连续性', 'continuity', '预判', 'anticipation', 'transparency',
                 'calibration', '同质性',
                 '信任', 'trust',
+                '亲近感',
             }:
                 return term
             # A physical/geometric/architectural model may be aligned with an
