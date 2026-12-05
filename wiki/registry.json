@@ -11,9 +11,9 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 81,
-    "concepts": 225,
-    "bibliographic_citation_edges": 21,
+    "papers": 82,
+    "concepts": 226,
+    "bibliographic_citation_edges": 24,
     "concept_candidates": 122
   },
   "entities": [
@@ -1928,7 +1928,8 @@
       ],
       "appears_in_papers": [
         "P12",
-        "Pe1a21fcf0771"
+        "Pe1a21fcf0771",
+        "Pebf3d0cca5aa"
       ],
       "inclusion_criterion": "essential_prerequisite",
       "inclusion_rationale": "理解P12的核心问题、方法或结果所需的稳定前置概念；不宣称由该论文首创。",
@@ -4516,7 +4517,8 @@
       ],
       "appears_in_papers": [
         "P305e0b7caac9",
-        "Pf02df370ca3e"
+        "Pf02df370ca3e",
+        "Pebf3d0cca5aa"
       ],
       "field": "交互技术与评估",
       "markdown_path": "concepts/C156874a88ab6.md",
@@ -8804,6 +8806,58 @@
       ],
       "cites_papers": [],
       "source_sha256": "f4a3bd044629bf22cfde6d2c492806e5a5073329f1c598f35b87555c16e607f0",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "Cb23743a2de3f",
+      "canonical_name": "社会线索",
+      "type": "概念",
+      "aliases": [
+        "social cues"
+      ],
+      "appears_in_papers": [
+        "Pebf3d0cca5aa"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Cb23743a2de3f.md",
+      "html_path": "concepts/Cb23743a2de3f.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "In human-human interactions (HHI), people often use different \nsocial cues to signal their intentions and emotions to minimize \ndistractions and interruptions to the main tasks. These social cues \ncome in different modalities, such as gaze, gesture, facial expression, \nbody language, and vocal signals [2, 37]."
+        }
+      ],
+      "source_sha256": "ebf3d0cca5aafc28f9ed9b7267b22e5a6a6d69f47d4bc630d64ccf8db7c3ead2"
+    },
+    {
+      "id": "Pebf3d0cca5aa",
+      "canonical_name": "Signaling Human Intentions to Service Robots: Understanding the Use of Social Cues during In-Person Conversations",
+      "type": "论文",
+      "aliases": [
+        "向服务机器人传达人类意图：理解面对面对话中社会线索的使用"
+      ],
+      "appears_in_papers": [
+        "Pebf3d0cca5aa"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/Pebf3d0cca5aa.md",
+      "html_path": "papers/Pebf3d0cca5aa.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Title",
+          "quote": "Signaling Human Intentions to Service Robots: Understanding \nthe Use of Social Cues during In-Person Conversations"
+        }
+      ],
+      "cites_papers": [
+        "P08",
+        "P18",
+        "P305e0b7caac9"
+      ],
+      "source_sha256": "ebf3d0cca5aafc28f9ed9b7267b22e5a6a6d69f47d4bc630d64ccf8db7c3ead2",
       "collections": [
         "comprehensive-exam"
       ]

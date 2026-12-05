@@ -1,9 +1,9 @@
 ---
 title: 论文百科
 updated: '2026-12-05'
-latest_batch: 20261205T154022-817821
+latest_batch: 20261205T164553-4acfea
 latest_papers:
-- Pf4a3bd044629
+- Pebf3d0cca5aa
 ---
 
 论文百科是一个收录人机交互及相关领域论文介绍的个人阅读库，通过论文条目与基础概念条目整理研究方法、主要发现及相关知识。

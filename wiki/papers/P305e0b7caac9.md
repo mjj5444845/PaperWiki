@@ -6,7 +6,7 @@ aliases:
 type: 论文
 field: 人类与机器人交互
 created: '2026-11-01'
-updated: '2026-11-05'
+updated: '2026-12-05'
 infobox:
   作者: Linda Onnasch、Eileen Roesler
   年份: '2021'
@@ -176,6 +176,21 @@ Kuz场景使用虚拟单臂装配机器人，在黑白网格中放置物体，�
 
 其直接限制包括既有论文信息不全、类别不全互斥、形态测量工具不足，以及自主性三级未给数值切点。画布可以暴露这些缺口，不能自行消除缺口。论文没有报告数据库、检索式和筛选数量，因此其框架回顾也不宜改称具有完整检索流程的系统综述。[^p45][^p6][^p89]
 
+2025年的《[[Signaling Human Intentions to Service Robots: Understanding the Use of Social Cues during In-Person Conversations]]》将机器人分类簇中的形态分类用于实验条件设计。Lyu等人以人与潜在雇主的咖啡交谈为主任务、机器人服务为侧任务，采用类人、类动物和机器三类作为起点，再考虑高度可能影响交互，以及餐饮服务中的无人机和送餐车，将机器类细分为空中与地面两类。四种条件使用[[增强现实|增强现实]]模型呈现，机器人的动作和声音由幕后操作者实时控制。[^coffee-design]
+
+| 本文的形态类别 | 咖啡交谈研究中的条件 | 具体代表 |
+|---|---|---|
+| 拟人／类人 | anthropomorphic | Pepper |
+| 拟动物／类动物 | zoomorphic | Spot四足机器人 |
+| 技术式／机器 | grounded technical | 自建地面送餐车模型 |
+| 技术式／机器 | aerial technical | Unity资产商店中带安全措施的无人机模型 |
+
+该研究的24名参与者各完成两场，分别担任说话者和倾听者，每人接触四种形态中的两种，并在每场向机器人表达13个参照意图。分类标签由此成为组织模型选择和条件比较的依据，所得624条首选线索则用于分析表达方式。其报告的应用集中于形态模块，没有把原分类的外观、交流、运动和情境信息四个维度分别操纵，也没有报告逐项填写完整画布；说话者与倾听者是人际交谈中的角色，不能直接替换本分类中按控制和任务依赖关系定义的监督者、操作者或协作伙伴。[^coffee-design][^p8][^p9]
+
+形态与表达方式的关系具体体现在动作位置及用户对感知能力的预期上。研究把手高编码为桌面以下、桌面至头部以下、头部高度和头部以上四级；混合模型中，空中形态相对于其余形态的手高系数为1.644，类动物形态相对于其余形态为−1.449，均为p<0.001。作者将其解释为面对空中模型时手势较高、面对低矮类动物模型时较低。访谈提供了相应例子：参与者推测摄像头位于机器人正面或脸部，于是向空中或类人模型抬高手势，向类动物模型俯身并降低手势。这里分析的是人如何根据模型调整信号，手高属于人的行为编码，不是原分类中新增加的一种机器人形态。[^coffee-results]
+
+这一应用也保留了分类与机制验证之间的区别。每类只使用一个代表模型，研究没有独立操纵高度、传感器位置和类人程度，因此不能从条件差异中隔离这些属性各自的因果作用。摄像头位置和能力预期主要来自访谈解释，人工控制的AR响应也不证明自主机器人已经能够理解这些线索。该研究为特定服务情境中的形态比较提供了实例，未验证整套九变量分类的可靠性或完备性；作者仍要求实体机器人或产品测试，并指出小样本、大学生群体及坐姿咖啡交谈的外推限制。[^coffee-design][^coffee-results][^coffee-limits]
+
 后续研究对其使用可具体见于2026年的《Advancing a taxonomy of proxemics for socially aware robot navigation》。该研究在第4.1节及图5a分析本文三簇结构，并与其他HRI分类一起抽取、对齐变量，转用于[[社会导航|社会导航]]中的空间关系分析。它同时指出，一般HRI分类不足以覆盖该领域所需的人体特征、环境限制和动态空间因素。这是针对特定任务的继承与扩展，不是证明原分类已覆盖所有HRI变量。[^later]
 
 2026年的《[[Designing for Robot Wranglers: A Synthesis of Literature and Practice]]》在服务生态背景中引用本文，讨论偶然在场并受到机器人影响的旁观者。该研究没有直接复用三簇画布作为分类码本，而是通过36篇文章的[[范围综述|范围综述]]形成人员、互动形式、目的、地点和时间五组照管分类。其分析进一步把旁观者帮助受困机器人时的干预，与维护、排障和清理等支持劳动放入同一讨论范围。[^wrangling]
@@ -189,10 +204,11 @@ Kuz场景使用虚拟单臂装配机器人，在黑白网格中放置物体，�
 - [[机器人自主程度|机器人自主性]]
 - [[A Taxonomy for Characterizing Modes of Interactions in Goal-driven, Human-robot Teams]]
 - [[Designing for Robot Wranglers: A Synthesis of Literature and Practice]]
+- [[Signaling Human Intentions to Service Robots: Understanding the Use of Social Cues during In-Person Conversations]]
 
 ## 参考文献
 
-[^p1]: Linda Onnasch、Eileen Roesler（2021）。[A Taxonomy to Structure and Analyze Human–Robot Interaction](https://doi.org/10.1007/s12369-020-00666-5)。International Journal of Social Robotics，13：833—849。PDF物理第1页，题录与摘要；在线发表于2020年6月29日。
+[^p1]: Linda Onnasch、Eileen Roesler（2021）。[A Taxonomy to Structure and Analyze Human–Robot Interaction](https://doi.org/10.1007/s12369-020-00666-5)。International Journal of Social Robotics，13：833—849。PDF物理第1页，题录与摘要；在线发表于2020年6月29日。另见[出版商全文](https://link.springer.com/article/10.1007/s12369-020-00666-5)。
 [^p2]: 同上，PDF物理第2页，§1。
 [^p3]: 同上，PDF物理第3页，表1。
 [^p4]: 同上，PDF物理第4页，§2。
@@ -210,8 +226,11 @@ Kuz场景使用虚拟单臂装配机器人，在黑白网格中放置物体，�
 [^p13]: 同上，PDF物理第13页，§4.1—4.2。
 [^p14]: 同上，PDF物理第14页，图4。
 [^p15]: 同上，PDF物理第15页，§4.2及§5。
-[^goetz]: Jennifer Goetz、Sara Kiesler、Aaron Powers（2003）。[Matching Robot Appearance and Behavior to Tasks to Improve Human-Robot Cooperation](https://www.cs.uml.edu/~holly/teaching/91550/fall2013/GoetzKieslerPowers2003.pdf)。ROMAN，55—60；§2、Study 1及讨论。
-[^parasuraman]: Raja Parasuraman、Thomas B. Sheridan、Christopher D. Wickens（2000）。[A Model for Types and Levels of Human Interaction with Automation](https://www.cs.uml.edu/~holly/91.550/papers/sheridan-autonomy.pdf)。IEEE Transactions on Systems, Man, and Cybernetics—Part A，30(3)：286—297；摘要、§III及图3。
+[^goetz]: Jennifer Goetz、Sara Kiesler、Aaron Powers（2003）。[Matching Robot Appearance and Behavior to Tasks to Improve Human-Robot Cooperation](https://www.cs.uml.edu/~holly/teaching/91550/fall2013/GoetzKieslerPowers2003.pdf)。ROMAN，55—60；§2、Study 1及讨论。另见[作者所在大学公开稿](https://www.cs.cmu.edu/afs/cs.cmu.edu/Web/People/kiesler/publications/2003pdfs/2003_matching-robot-appear-coop.pdf)。
+[^parasuraman]: Raja Parasuraman、Thomas B. Sheridan、Christopher D. Wickens（2000）。[A Model for Types and Levels of Human Interaction with Automation](https://www.cs.uml.edu/~holly/91.550/papers/sheridan-autonomy.pdf)。IEEE Transactions on Systems, Man, and Cybernetics—Part A，30(3)：286—297；摘要、§III及图3。另见[论文副本](https://scispace.com/pdf/a-model-for-types-and-levels-of-human-interaction-with-1wqlqxv26i.pdf)。
 [^later]: [Advancing a taxonomy of proxemics for socially aware robot navigation](https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2026.1800762/full)（2026）。Frontiers in Robotics and AI；§4.1、图5a、§4.3及§7。
 [^history]: Linda Onnasch、Eileen Roesler（2021）。[A Taxonomy to Structure and Analyze Human–Robot Interaction](https://doi.org/10.1007/s12369-020-00666-5)，PDF物理第15页致谢、物理第17页参考文献[66]。该参考文献列出2016年前身短文，DOI：10.21934/baua:fokus20160630。
-[^wrangling]: David Porfirio、Ian McDermott、Hsin-Mei Chen、Satoru Satake、Takayuki Kanda、Thomas D. LaToza（2026）。[Designing for Robot Wranglers: A Synthesis of Literature and Practice](https://doi.org/10.1145/3800645.3813070)。PDF物理第2页§2.1、第4—6页§3.3—3.4与表1、第8—9页§4.1—4.3、第14页参考文献[50]。
+[^wrangling]: David Porfirio、Ian McDermott、Hsin-Mei Chen、Satoru Satake、Takayuki Kanda、Thomas D. LaToza（2026）。[Designing for Robot Wranglers: A Synthesis of Literature and Practice](https://doi.org/10.1145/3800645.3813070)。PDF物理第2页§2.1、第4—6页§3.3—3.4与表1、第8—9页§4.1—4.3、第14页参考文献[50]。另见[arXiv全文](https://arxiv.org/pdf/2605.15892)。
+[^coffee-design]: Hanfang Lyu、Xiaoyu Wang、Nandi Zhang、Shuai Ma、Qian Zhu、Yuhan Luo、Fugee Tsung、Xiaojuan Ma（2025）。[Signaling Human Intentions to Service Robots: Understanding the Use of Social Cues during In-Person Conversations](https://arxiv.org/html/2504.06167v1)。CHI ’25，DOI：10.1145/3706598.3714235。所附正式版物理PDF第3页§2.3、第4—7页§3.1—3.2、图1—2及表1—3；线索总数见物理第9页§4.1。外部全文明确在§2.3.1及§3.1.2引用Onnasch与Roesler，并说明三类形态如何扩为四个条件。
+[^coffee-results]: Lyu等（2025），[外部全文](https://arxiv.org/html/2504.06167v1)。所附正式版物理PDF第8页§3.3.1的手高定义、第13—15页§4.2及表5—7、第15—16页§4.3.3的传感器预期访谈。手高1.644按表6读取为回归系数；第13页正文将其误标为LR。关于借用范围及与原分类变量的区别，同时参见Onnasch与Roesler，物理第8—10页§3.2—3.4。
+[^coffee-limits]: Lyu等（2025），[外部全文](https://arxiv.org/html/2504.06167v1)。所附正式版物理PDF第18页§5.3，另参物理第4—6页的模型、WoZ控制及实验设计说明。作者明确提出仍需实体机器人或产品测试，并列出样本、群体、单一场景和坐姿限制。
