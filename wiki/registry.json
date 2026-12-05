@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 85,
-    "concepts": 234,
+    "papers": 86,
+    "concepts": 237,
     "bibliographic_citation_edges": 24,
     "concept_candidates": 122
   },
@@ -9122,6 +9122,98 @@
       ],
       "cites_papers": [],
       "source_sha256": "9f2596af326e186cc1eb27da5d0f0beda8d2ff15794b82958788c636693938d2",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "C57442927fa90",
+      "canonical_name": "联合注意（joint attention）",
+      "type": "概念",
+      "aliases": [
+        "joint attention"
+      ],
+      "appears_in_papers": [
+        "Pe3327185cbdc"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C57442927fa90.md",
+      "html_path": "concepts/C57442927fa90.html",
+      "evidence": [
+        {
+          "page": 4,
+          "section": "II-D. Dataset",
+          "quote": "joint\nattention between the child, caregiver, and robot in which\ntwo interacting partners first engage in eye contact, then one\npartner shifts their gaze to an object, causing their partner\nto orient their gaze to the same object."
+        }
+      ],
+      "source_sha256": "e3327185cbdc2fb8e3cb037f7090fc4145f2c8958ac034dce91a28d6e8777612"
+    },
+    {
+      "id": "C2d9d0e5f08da",
+      "canonical_name": "相互凝视（mutual gaze）",
+      "type": "概念",
+      "aliases": [
+        "mutual gaze"
+      ],
+      "appears_in_papers": [
+        "Pe3327185cbdc"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C2d9d0e5f08da.md",
+      "html_path": "concepts/C2d9d0e5f08da.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "II-C. Performance by Gaze Component",
+          "quote": "mutual gaze, where two people made eye contact."
+        }
+      ],
+      "source_sha256": "e3327185cbdc2fb8e3cb037f7090fc4145f2c8958ac034dce91a28d6e8777612"
+    },
+    {
+      "id": "Cdae3ca4297d4",
+      "canonical_name": "共同注视（shared gaze）",
+      "type": "概念",
+      "aliases": [
+        "shared gaze"
+      ],
+      "appears_in_papers": [
+        "Pe3327185cbdc"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Cdae3ca4297d4.md",
+      "html_path": "concepts/Cdae3ca4297d4.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "II-C. Performance by Gaze Component",
+          "quote": "shared gaze,\nwhere two or more people looked at the same target"
+        }
+      ],
+      "source_sha256": "e3327185cbdc2fb8e3cb037f7090fc4145f2c8958ac034dce91a28d6e8777612"
+    },
+    {
+      "id": "Pe3327185cbdc",
+      "canonical_name": "Gaze Behavior During a Long-Term, In-Home, Social Robot Intervention for Children with ASD",
+      "type": "论文",
+      "aliases": [
+        "面向自闭症谱系障碍儿童的长期居家社交机器人干预中的凝视行为"
+      ],
+      "appears_in_papers": [
+        "Pe3327185cbdc"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/Pe3327185cbdc.md",
+      "html_path": "papers/Pe3327185cbdc.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Title",
+          "quote": "Gaze Behavior During a Long-Term, In-Home, \nSocial Robot Intervention for Children with ASD"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "e3327185cbdc2fb8e3cb037f7090fc4145f2c8958ac034dce91a28d6e8777612",
       "collections": [
         "comprehensive-exam"
       ]
