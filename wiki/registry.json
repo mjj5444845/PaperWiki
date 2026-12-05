@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 68,
-    "concepts": 197,
+    "papers": 69,
+    "concepts": 199,
     "bibliographic_citation_edges": 19,
     "concept_candidates": 122
   },
@@ -3325,7 +3325,8 @@
       ],
       "appears_in_papers": [
         "P08",
-        "P15"
+        "P15",
+        "P3e55d53f2004"
       ],
       "inclusion_criterion": "multiple_papers",
       "inclusion_rationale": "跨论文共同概念；计数仅基于本轮明确摘录，不计同名参考文献。",
@@ -5832,7 +5833,8 @@
       ],
       "appears_in_papers": [
         "Pf02df370ca3e",
-        "Pb50529cf1296"
+        "Pb50529cf1296",
+        "P3e55d53f2004"
       ],
       "field": "人类与机器人交互",
       "markdown_path": "concepts/C94b8d2ab625d.md",
@@ -7813,6 +7815,77 @@
       ],
       "cites_papers": [],
       "source_sha256": "62210bd94afb208de76ed38f2c9130e2870f54c2f1811bb70409648261bb6f69",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "Cf80a78174e8f",
+      "canonical_name": "上下文学习",
+      "type": "概念",
+      "aliases": [
+        "in-context learning"
+      ],
+      "appears_in_papers": [
+        "P3e55d53f2004"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Cf80a78174e8f.md",
+      "html_path": "concepts/Cf80a78174e8f.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "1 INTRODUCTION",
+          "quote": "through in-context\nlearning [10, 29, 30] by providing a sequence of desirable inputs, and\noutputs in the prompt."
+        }
+      ],
+      "source_sha256": "3e55d53f2004bb07ed20ec35d6dfc1859d6abb8fb046acbddfca63556aece06b"
+    },
+    {
+      "id": "C6e8754f6303d",
+      "canonical_name": "思维链提示",
+      "type": "概念",
+      "aliases": [
+        "chain-of-thought prompting"
+      ],
+      "appears_in_papers": [
+        "P3e55d53f2004"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C6e8754f6303d.md",
+      "html_path": "concepts/C6e8754f6303d.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "3 GENERATIVE EXPRESSIVE MOTION — Expressive Instruction Following",
+          "quote": "The output of the LLM call is a string of the formℎ =[ℎ𝑐𝑜𝑡,ℎ 𝑒𝑥𝑝]\nconsisting of Chain-of-Thought reasoningℎ𝑐𝑜𝑡 [45] and the human\nexpressive motionℎ𝑒𝑥𝑝 in response to the instruction."
+        }
+      ],
+      "source_sha256": "3e55d53f2004bb07ed20ec35d6dfc1859d6abb8fb046acbddfca63556aece06b"
+    },
+    {
+      "id": "P3e55d53f2004",
+      "canonical_name": "Generative Expressive Robot Behaviors using Large Language Models",
+      "type": "论文",
+      "aliases": [
+        "利用大语言模型生成机器人表达行为",
+        "Generative Expressive Motion (GenEM)"
+      ],
+      "appears_in_papers": [
+        "P3e55d53f2004"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/P3e55d53f2004.md",
+      "html_path": "papers/P3e55d53f2004.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Generative Expressive Robot Behaviors\nusing Large Language Models"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "3e55d53f2004bb07ed20ec35d6dfc1859d6abb8fb046acbddfca63556aece06b",
       "collections": [
         "comprehensive-exam"
       ]
