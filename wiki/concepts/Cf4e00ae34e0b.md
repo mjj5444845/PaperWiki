@@ -9,15 +9,39 @@ created: '2026-12-05'
 updated: '2026-12-05'
 ---
 
-新奇效应（novelty effect）是在接触陌生对象或互动方式时，由新鲜感引起的注意、兴趣和评价反应，以及这些反应随接触经验增加而发生的变化。在[[人类—机器人交互]]研究中，这一概念常用于解释初次接触机器人时的热情为何未必代表长期反应，但相关研究对新奇的定义、表现和消退时间并不完全一致。[^leite][^smedegaard]在儿童机器人研究中，Ligthart等将其具体表述为：儿童逐渐了解机器人能够和不能够做什么后，新鲜感消退，互动兴趣可能减弱。[^auto1]
+新奇效应（novelty effect）是在接触陌生对象或互动方式时，由其新奇性引起的注意、兴趣和评价等认知与行为反应，以及这些反应随接触经验增加而发生的变化。在[[人类—机器人交互]]研究中，这一概念常用于解释初次接触机器人时的热情为何未必代表长期反应，但相关研究对新奇的定义、表现和消退时间并不完全一致。[^leite][^smedegaard]在儿童机器人研究中，Ligthart等将其具体表述为：儿童逐渐了解机器人能够和不能够做什么后，新鲜感消退，互动兴趣可能减弱。[^auto1]另一种理论取向则把新奇效应理解为寻找意义、形成知识的过程；在这种解释中，最初的反应可能成为后来的稳定策略。[^experience2019][^strategies2019]
 
 ## 原理与概念边界
 
-新奇与接触者已有的经验和理解有关。Smedegaard在2022年的理论讨论中强调，一个对象即使在技术或历史意义上是新的，也需要被人感知为陌生，才会产生心理上的新奇效应。她进一步提出，社交机器人同时呈现机器属性和社会伙伴属性，可能使人重新理解其身份与能力；因此，新奇的影响还涉及人如何理解机器人，不能只用短暂的兴奋程度概括。这是该作者对新奇现象的理论解释。[^smedegaard]
+新奇与接触者已有的经验和理解有关。Smedegaard在2022年的理论讨论中强调，一个对象即使在技术或历史意义上是新的，也需要被人感知为新奇，才会产生心理上的新奇效应。她进一步提出，[[社交机器人]]同时呈现机器属性和社会伙伴属性，可能使人重新理解其身份与能力；因此，新奇的影响还涉及人如何理解机器人，不能只用短暂的兴奋程度概括。这是该作者对新奇现象的理论解释。[^smedegaard]
 
 重复接触则可能使原先陌生的行为变得可预测。Leite、Martinho与Paiva在2013年的长期互动综述中，借用习惯化（habituation），即对重复刺激的行为反应逐渐减弱，解释用户熟悉机器人后互动模式发生的变化。这是理解长期交互的类比，并不意味着每项机器人研究都直接验证了相同的心理机制。该综述还指出，机器人的行为种类越有限，新鲜感可能越快消退。[^leite]
 
 新奇感、熟悉性和[[连续性]]在设计中承担不同作用。新颖内容提供尚未经历的发展；熟悉的互动模式帮助儿童识别和理解机器人；连续性则让新内容承接双方已有的交流。Ligthart等据此主张平衡新内容与熟悉内容，而非把所有重复都视为需要消除的问题。例如，反复出现的专属问候可以保持熟悉感，同时在问候之后推进新的故事情节。[^needs][^modules]
+
+## 体验新奇性与反应形成
+
+Smedegaard在2019年提出“体验新奇性”（experiential novelty），将它与“本体论新颖性”（ontological newness）区分。后者说明对象X本身是新的，前者说明X对某个人而言被体验为新奇；两者互不蕴含。存在已久的对象也可能使初次接触者不知如何理解，而新出现的对象也可能被已有知识顺利解释。本文所讨论的新奇相关心理效应，只要求对象被体验为新奇，不要求先证明它属于全新的存在类别。[^experience2019]
+
+这一框架以知识不足解释新奇：体验者无法仅凭已有知识理解当前遭遇，因而需要寻找新的理解方式。作者把新奇与熟悉安排在同一线性连续体上，并称新奇性为体验的“原初特征”，因为熟悉性需要经过重复和学习取得。这里的原初性是概念论点；完全没有熟悉成分的新奇，也只是一个假想端点，实际体验通常仍须与部分熟悉知识发生联系。[^experience2019]
+
+新奇强度取决于知识不足的程度。作者提出三个分析维度，但没有把它们转化为强度公式或量表：[^strength2019]
+
+| 维度 | 含义及作用 |
+|---|---|
+| 构成（constitution） | 各组成特征分别有多新奇或熟悉。某些特征从未被体验，与所有特征熟悉但组合后难以理解，是不同的知识缺口。 |
+| 复杂度（complexity） | 构成对象之体验的特征数量，用于分析简单刺激与较大刺激组合提出的理解要求。 |
+| 实际参与条件 | 情境、意图、目标和被感知的行动可能性，影响体验者能否调用已有知识理解当前遭遇。 |
+
+构成维度中的“绝对新奇”，沿用Berlyne关于某些特征未曾被体验的用法，不等于完全不含熟悉成分的假想端点；“相对新奇”则指熟悉特征组成新的整体。刺激新奇涉及简单刺激缺少相应的一对一表征；真正的联结新奇则要求组合后的整体无法仅凭熟悉成分得到充分理解。如果既有知识已经足够解释组合，组合不同本身并不必然构成体验新奇性。同理，惊讶可以只是预期遭到违背：若调用额外但已经拥有的知识便能恢复理解，就未必出现这里所说的新奇。[^strength2019]
+
+实际参与会改变同一对象提出的知识要求。作者以MRI扫描仪作假想例子：一个从未近距离接触设备的人，突然被要求使用它，可能比仅作为病人的亲属站在旁边感到更强的新奇。设备相同，行动目标和理解责任却不同；这个例子没有相应实验数据。[^strength2019]
+
+知识不足还使预测保持暂定。探索策略旨在增加关于X的知识，例如提问、拆解或模仿他人的互动；回避策略旨在降低自己对这些知识的需要，例如离开、忽略或请别人处理。二者描述寻找意义的策略意向，不能直接作为穷尽所有外显行为的分类。[^strategies2019]
+
+在这一解释中，[[熟悉化]]是形成新记忆内容、从而降低新奇体验的学习过程。只有当学习由新奇体验激活时，它才在此被归入新奇效应。作者的四项中心主张由此相连：新奇以不同程度和强度影响参与；知识不足引发认知与行为反应；至少达到某一最低强度时，这些反应既是新增知识的生成手段，也是其表现；研究者可以通过它们了解对象如何被理解。最低强度在原文中没有量化。[^inbox2279cafd1][^strategies2019]
+
+成功的策略可能被记住并再次采用，所以新奇性下降与原先反应消失并非同一件事。最初为应付陌生互动而形成的假设、叙述或行为，可能在熟悉化之后保留为稳定回应。这是该框架解释长期变化的关键，也是作者提出的待检验机制。[^strategies2019]
 
 ## 测量与时间尺度
 
@@ -26,6 +50,12 @@ updated: '2026-12-05'
 后续家庭研究也显示，使用减少需要结合具体情境解释。de Jong等在2024年分析321名8—9岁儿童在家使用Cozmo机器人八周的问卷与应用日志，将日志中的使用天数除以相应观察区间的天数，衡量使用频率。两类数据均显示使用下降，第2—4周尤为明显；儿童报告的不使用原因中，想玩其他东西和缺少使用动力较为突出。作者因此要求在新奇消退和期待落差之外，同时考虑其他玩具的竞争。[^domestic]
 
 该研究还发现，自报使用频率高于日志记录，说明“愿意继续互动”、回忆中的使用情况和实际使用行为需要分别解释。其结果涉及特定机器人与家庭环境，也不能把第2—4周直接当作所有机器人新奇效应的消退期限。[^domestic]
+
+## 后续讨论
+
+Smedegaard在2022年把讨论扩展到学科之间的概念差异。她认为，“新奇”可以作为不同研究领域交流的共同用语，但相同名称可能掩盖对刺激、知识、学习和行为反应的不同假设。因此，研究不能只比较各论文是否提到新奇效应，还须比较它们把什么当作新奇，以及如何识别相应效应。这是原作者对2019年框架的延伸。[^smedegaard]
+
+Abendschein、Autumn Edwards与Chad Edwards在2022年的六周居家机器猫研究中，分析了较大研究17名参与者中9名大学生的访谈。机器猫受触摸后会发声和运动；参与者逐渐熟悉这些功能后，与亲友介绍、展示和谈论机器猫的经历仍可能重新激发兴趣，也可能因他人的冷淡反应而减弱新奇体验。研究者据此将新奇与熟悉、可预测性理解为可在社会互动中重新协调的关系，而非永久消退的单向过程。该解释不同于简单的线性消退模型，但来自特定设备和疫情期间的大学生生活情境，也未检验2019年框架的全部命题。[^renewal]
 
 ## 在本站论文中的应用
 
@@ -55,29 +85,71 @@ updated: '2026-12-05'
 
 论文没有单独测量新奇感何时消退，也没有直接检验“关系发展替代新奇感”的动机转换过程。两组共享连续叙事，个性化又是八项操纵的组合，因此无法分离故事发展或各项记忆构件的独立作用。两组[[亲近感]]在后期均下降，个性化组只是下降较缓、末次相对较高；这也说明持续关系的形成不能只依据初期热情判断。作者建议增加参与者和会话次数，以确认策略能够维持多久。[^limits]
 
+### 从消除初期偏差转向分析意义建构
+
+[[Reframing the Role of Novelty within Social HRI: from Noise to Information]]将新奇效应用作概念分析工具。其2019年出版信息可由作者所属大学的记录核实；全文提出的是暂定解释框架，没有以原创实验检验这些应用。[^publication2019][^scope2019]它与上述儿童机器人系统的区别在于，关注的不只是如何继续提供吸引人的内容，还包括互动者如何在知识不足时形成对机器人的理解。[^inbox2279cafd1]
+
+在对研究对象的界定中，作者关注机器人被体验为能够进行互惠社会互动的情形。机器的无生命属性与社会伙伴般的行为即使分别熟悉，组合后的互动整体仍可能无法由原有分类知识充分解释。这是联结新奇在该论证中的具体作用。实际相信机器人兼具生命与非生命性质，可能要求修订基本分类；仅“仿佛如此”地互动，则可能只需更新互动知识，仍可能新奇但强度较低。社会性较弱的机器人或其他特征也可能触发新奇，作者没有把这一机制限定为唯一原因。[^robots2019]
+
+在[[拟人化]]分析中，人的动机和特征可以成为解释机器人行动的工具：使用者借此降低不确定性、形成预测。如果这种策略有效，它可能被记住并继续使用。因此，拟人化持续乃至增加，既可能伴随社会联系的需要，也可能反映使用者越来越习惯最初为应对新奇而采用的策略。单凭持续性不能区分这些动机，更不能证明机器人具有被赋予的内在属性；作者提出的是替代解释，而不是把全部拟人化归因于新奇。[^anthro2019]
+
+在期望落差分析中，外观承担提供能力线索的作用。准确线索可能帮助使用者估计所需学习，并选择机器人能够支持的互动策略；外观诱发的期望若超过实际能力，策略失败便可能带来失望和负面评价。作者用这一链条重释既有研究中的互动减少，但没有在本文中测量并验证整条因果链。[^expectations2019]
+
+在研究设计分析中，没有直接互动的态度测量，可能主要捕捉尚未受到实践挑战的初始观念；其结果不能直接代表动态互动中的理解过程。屏幕代理与实体机器人还可能提供不同的行动和意义建构机会：实体机器人若被体验为更自主、互动可能性更多，就可能要求更复杂的理解。这里的自主性、知识要求与新奇强度之间仍是条件性假设，不是本文实施实体与屏幕对照后得到的结论。[^engagement2019]
+
+在策略固化与集体新奇分析中，研究框架、媒体和宣传也参与塑造机器人表征，并影响个人经验。作者因此区分“能够如此理解”与“应当鼓励如此理解”：观察到人们把机器人当作道德关怀对象，或偏好某种性别化外观，不能直接推出应强化这些回应。知识不足时回用已有刻板印象，是她提出的可能解释；选择哪些表征进入长期知识，则需要另外的规范判断。她据此把社会行为模型的改善对象从机器人扩展到人，同时要求研究者反思自身的生成作用。[^collective2019]
+
+这些分析没有提供统一的新奇量表、学习完成标准或强度阈值。作者还指出，体验开放性等人格测量未必区分不熟悉、惊讶、显著性与稀有性；既有研究中的非显著相关不能解决这种概念对应问题。她提出继续考察实验叙述提供的线索、探索与回避策略的作用、互动挑战达到何种程度才触发这些策略、意义建构的长期可取性，以及这种理解需要对谁成立。[^scope2019]
+
 ## 参见
 
 - [[Memory-Based Personalization for Fostering a Long-Term Child-Robot Relationship]]
 - [[连续性]]
 - [[亲近感]]
 - [[人类—机器人交互]]
+- [[Reframing the Role of Novelty within Social HRI: from Noise to Information]]
+- [[熟悉化]]
 
 ## 参考文献
 
-[^auto1]: Mike E.U. Ligthart、Mark A. Neerincx、Koen V. Hindriks（2022）。Memory-Based Personalization for Fostering a Long-Term Child-Robot Relationship。所给PDF物理第2页，印刷81页，§II-A1，Novelty and narrative development。
+[^auto1]: Mike E.U. Ligthart、Mark A. Neerincx、Koen V. Hindriks（2022）。[Memory-Based Personalization for Fostering a Long-Term Child-Robot Relationship](https://repository.tudelft.nl/file/File_b5a68672-4d06-4580-960e-2a3e1f20208f)。§II-A1，Novelty and narrative development，印刷81页；机构版PDF物理第4页，含两页封面。
 
-[^auto2]: Mike E.U. Ligthart、Mark A. Neerincx、Koen V. Hindriks（2022）。Memory-Based Personalization for Fostering a Long-Term Child-Robot Relationship。所给PDF物理第4页，印刷83页，§IV，Research Questions and Hypotheses。
+[^auto2]: Ligthart等（2022），[原论文](https://repository.tudelft.nl/file/File_b5a68672-4d06-4580-960e-2a3e1f20208f)，§IV，Research Questions and Hypotheses，印刷83页；机构版PDF物理第6页。
 
 [^leite]: Iolanda Leite、Carlos Martinho、Ana Paiva（2013）。[Social Robots for Long-Term Interaction: A Survey](https://viterbik12.usc.edu/wp-content/uploads/2018/06/Social-Robots-for-Long-Term-Interaction-A-Survey.pdf)。International Journal of Social Robotics，5：291—308。§4.2、§5.1—5.2，印刷303—305页，PDF物理第13—15页。DOI：10.1007/s12369-013-0178-y。
 
-[^smedegaard]: Catharina V. Smedegaard（2022）。[Novelty Knows No Boundaries: Why a Proper Investigation of Novelty Effects Within SHRI Should Begin by Addressing the Scientific Plurality of the Field](https://pmc.ncbi.nlm.nih.gov/articles/PMC9198635/)。Frontiers in Robotics and AI，9：741478。§2开头的三项假设、§3.2及§4.1。DOI：10.3389/frobt.2022.741478。
+[^smedegaard]: Catharina V. Smedegaard（2022）。[Novelty Knows No Boundaries: Why a Proper Investigation of Novelty Effects Within SHRI Should Begin by Addressing the Scientific Plurality of the Field](https://pmc.ncbi.nlm.nih.gov/articles/PMC9198635/)。Frontiers in Robotics and AI，9：741478。[同文期刊全文](https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2022.741478/full)，§2开头的三项假设、§3.2及§4.1—4.3。DOI：10.3389/frobt.2022.741478。
 
-[^needs]: [Ligthart等，2022，原论文](https://repository.tudelft.nl/file/File_b5a68672-4d06-4580-960e-2a3e1f20208f)，§II及§II-A。所给PDF物理第1—2页，印刷80—81页；机构版另有两页封面。
+[^needs]: [Ligthart等（2022），原论文](https://repository.tudelft.nl/file/File_b5a68672-4d06-4580-960e-2a3e1f20208f)，§II及§II-A，印刷80—81页；机构版PDF物理第3—4页。
 
-[^modules]: [Ligthart等，2022，原论文](https://repository.tudelft.nl/file/File_b5a68672-4d06-4580-960e-2a3e1f20208f)，§III-A—III-B及表I。所给PDF物理第2—4页，印刷81—83页。
+[^modules]: [Ligthart等（2022），原论文](https://repository.tudelft.nl/file/File_b5a68672-4d06-4580-960e-2a3e1f20208f)，§III-A—III-B及表I，印刷81—83页；机构版PDF物理第4—6页。
 
 [^domestic]: Chiara de Jong、Jochen Peter、Rinaldo Kühne、Alex Barco（2024）。[Children’s Acceptance of a Domestic Social Robot: How It Evolves over Time](https://pure.uva.nl/ws/files/228106841/hildren_s_Acceptance_of_a_Domestic_Social_Robot.pdf)。ACM Transactions on Human-Robot Interaction，13（2），文章17，1—20页。§2.4.1—2.4.2及§4.1、§4.3—4.4，印刷17:9、17:13—17:15；PDF物理第10、14—16页。DOI：10.1145/3638066。
 
-[^results]: [Ligthart等，2022，原论文](https://repository.tudelft.nl/file/File_b5a68672-4d06-4580-960e-2a3e1f20208f)，§V-C1、§VI-A、图1及§VII-A。所给PDF物理第5—7页，印刷84—86页。
+[^results]: [Ligthart等（2022），原论文](https://repository.tudelft.nl/file/File_b5a68672-4d06-4580-960e-2a3e1f20208f)，§V-C1、§VI-A、图1及§VII-A，印刷84—86页；机构版PDF物理第7—9页。
 
-[^limits]: [Ligthart等，2022，原论文](https://repository.tudelft.nl/file/File_b5a68672-4d06-4580-960e-2a3e1f20208f)，§IV—V、§VI-B及§VII-B—VII-D。所给PDF物理第4—8页，印刷83—87页。
+[^limits]: [Ligthart等（2022），原论文](https://repository.tudelft.nl/file/File_b5a68672-4d06-4580-960e-2a3e1f20208f)，§IV—V、§VI-B及§VII-B—VII-D，印刷83—87页；机构版PDF物理第6—10页。
+
+[^inbox2279cafd1]: Catharina Vesterager Smedegaard（2019）。Reframing the Role of Novelty within Social HRI: from Noise to Information。所附PDF物理第5页，印刷415页，§II.C，Summary。HRI 2019，IEEE，411—420页；DOI：10.1109/HRI.2019.8673219。
+
+[^experience2019]: Smedegaard（2019），所附PDF物理第3—4页，印刷413—414页，§II.B，Experiential novelty。
+
+[^strength2019]: Smedegaard（2019），所附PDF物理第4页，印刷414页，§II.B关于强度、构成、复杂度、刺激新奇、联结新奇及实际参与的讨论。
+
+[^strategies2019]: Smedegaard（2019），所附PDF物理第4—5页，印刷414—415页，§II.B及§II.B.1，Exploration and avoidance。
+
+[^renewal]: Bryan Abendschein、Autumn Edwards、Chad Edwards（2022）。[Novelty Experience in Prolonged Interaction: A Qualitative Study of Socially-Isolated College Students’ In-Home Use of a Robot Companion Animal](https://www.frontiersin.org/journals/robotics-and-ai/articles/10.3389/frobt.2022.733078/full)。Frontiers in Robotics and AI，9：733078。§3.1—3.3、§4.3及§5—5.2。DOI：10.3389/frobt.2022.733078。
+
+[^publication2019]: 奥胡斯大学研究门户：[Reframing the Role of Novelty within Social HRI: from Noise to Information](https://pure.au.dk/portal/en/publications/reframing-the-role-of-novelty-within-social-hri-from-noise-to-inf/)，出版信息栏：HRI 2019，IEEE，2019年3月，411—420页及DOI。
+
+[^robots2019]: Smedegaard（2019），所附PDF物理第5—6页，印刷415—416页，§III.A—B。
+
+[^anthro2019]: Smedegaard（2019），所附PDF物理第6—7页，印刷416—417页，§III.C，Anthropomorphization as a novelty effect。
+
+[^expectations2019]: Smedegaard（2019），所附PDF物理第7页，印刷417页，§III.D，Novelty effects as failed expectations。
+
+[^engagement2019]: Smedegaard（2019），所附PDF物理第7页，印刷417页，§III.E，Novelty effects as determined by engagement。
+
+[^collective2019]: Smedegaard（2019），所附PDF物理第6—8页，印刷416—418页，§III.B的集体层次讨论及§III.F—G。
+
+[^scope2019]: Smedegaard（2019），所附PDF物理第5、8页，印刷415、418页，§III引言及§IV—V。

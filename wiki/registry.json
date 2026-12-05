@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 78,
-    "concepts": 220,
+    "papers": 79,
+    "concepts": 222,
     "bibliographic_citation_edges": 20,
     "concept_candidates": 122
   },
@@ -2509,7 +2509,8 @@
         "P08",
         "P305e0b7caac9",
         "P30f03f8d7536",
-        "P39689e8b71c5"
+        "P39689e8b71c5",
+        "P2279cafd0d55"
       ],
       "inclusion_criterion": "essential_prerequisite",
       "inclusion_rationale": "理解P08的核心问题、方法或结果所需的稳定前置概念；不宣称由该论文首创。",
@@ -7997,7 +7998,8 @@
         "novelty effect"
       ],
       "appears_in_papers": [
-        "Pa634e440a3dd"
+        "Pa634e440a3dd",
+        "P2279cafd0d55"
       ],
       "field": "人类与机器人交互",
       "markdown_path": "concepts/Cf4e00ae34e0b.md",
@@ -8608,6 +8610,76 @@
       ],
       "cites_papers": [],
       "source_sha256": "a4e356e2a5aed1eb72501178658db4600ffb770f6a0d020636c2ac920e132241",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "Cad6db9c39638",
+      "canonical_name": "社交机器人",
+      "type": "概念",
+      "aliases": [
+        "social robots"
+      ],
+      "appears_in_papers": [
+        "P2279cafd0d55"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Cad6db9c39638.md",
+      "html_path": "concepts/Cad6db9c39638.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "Social robots, understood as the category of \nembodied robots extending into social domains through reciprocal \nsocial interaction"
+        }
+      ],
+      "source_sha256": "2279cafd0d55828061e11c86782795922707603fbc04368fc2b29147869a32ad"
+    },
+    {
+      "id": "Cc074af7888bb",
+      "canonical_name": "熟悉化",
+      "type": "概念",
+      "aliases": [
+        "familiarization"
+      ],
+      "appears_in_papers": [
+        "P2279cafd0d55"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Cc074af7888bb.md",
+      "html_path": "concepts/Cc074af7888bb.html",
+      "evidence": [
+        {
+          "page": 4,
+          "section": "II.B. Experiential novelty",
+          "quote": "basically, familiarization is a process \nof learning qua the formation of new memory-contents, which \nin turn reduces the experience of novelty [39, 33, 42]."
+        }
+      ],
+      "source_sha256": "2279cafd0d55828061e11c86782795922707603fbc04368fc2b29147869a32ad"
+    },
+    {
+      "id": "P2279cafd0d55",
+      "canonical_name": "Reframing the Role of Novelty within Social HRI: from Noise to Information",
+      "type": "论文",
+      "aliases": [
+        "重构社会性人类—机器人交互中新奇性的作用：从噪声到信息"
+      ],
+      "appears_in_papers": [
+        "P2279cafd0d55"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/P2279cafd0d55.md",
+      "html_path": "papers/P2279cafd0d55.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Reframing the Role of Novelty within Social HRI: \nfrom Noise to Information"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "2279cafd0d55828061e11c86782795922707603fbc04368fc2b29147869a32ad",
       "collections": [
         "comprehensive-exam"
       ]
