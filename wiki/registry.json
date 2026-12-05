@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 71,
-    "concepts": 205,
+    "papers": 72,
+    "concepts": 208,
     "bibliographic_citation_edges": 19,
     "concept_candidates": 122
   },
@@ -8077,6 +8077,99 @@
       ],
       "cites_papers": [],
       "source_sha256": "a634e440a3ddbb438d1a5effc27ab182ca7271d74ce385535f6ff6444e6412a5",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "Cf03f97e623f3",
+      "canonical_name": "主动性",
+      "type": "概念",
+      "aliases": [
+        "proactivity"
+      ],
+      "appears_in_papers": [
+        "P0c4250c71224"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Cf03f97e623f3.md",
+      "html_path": "concepts/Cf03f97e623f3.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "1 INTRODUCTION",
+          "quote": "Proactivity in occupational\npsychology is the anticipatory action that people initiate to\nimpact themselves and/or others [20]."
+        }
+      ],
+      "source_sha256": "0c4250c712240bf745045c47e5d3a4817eaada30be2da87042794525b29fd737"
+    },
+    {
+      "id": "C67e7f7ed759f",
+      "canonical_name": "预判",
+      "type": "概念",
+      "aliases": [
+        "anticipation"
+      ],
+      "appears_in_papers": [
+        "P0c4250c71224"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C67e7f7ed759f.md",
+      "html_path": "concepts/C67e7f7ed759f.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "2 RELATED WORK / Defining Robot’s Proactivity",
+          "quote": "The first element, anticipa-\ntion, is the robot’s assumption of what a human is going\nto do."
+        }
+      ],
+      "source_sha256": "0c4250c712240bf745045c47e5d3a4817eaada30be2da87042794525b29fd737"
+    },
+    {
+      "id": "C8633b9874619",
+      "canonical_name": "自主性",
+      "type": "概念",
+      "aliases": [
+        "autonomy"
+      ],
+      "appears_in_papers": [
+        "P0c4250c71224"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C8633b9874619.md",
+      "html_path": "concepts/C8633b9874619.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "1 INTRODUCTION",
+          "quote": "The closest concept to\nit in Human-Robot Interaction (HRI) research is autonomy –\nthe ability to perform intended tasks based on current state\nand sensing without human intervention [15]."
+        }
+      ],
+      "source_sha256": "0c4250c712240bf745045c47e5d3a4817eaada30be2da87042794525b29fd737"
+    },
+    {
+      "id": "P0c4250c71224",
+      "canonical_name": "Design and Evaluation of Service Robot’s Proactivity in Decision-Making Support Process",
+      "type": "论文",
+      "aliases": [
+        "决策支持过程中服务机器人主动性的设计与评估",
+        "anticipation-autonomy policy framework"
+      ],
+      "appears_in_papers": [
+        "P0c4250c71224"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/P0c4250c71224.md",
+      "html_path": "papers/P0c4250c71224.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Design and Evaluation of Service Robot’s Proactivity\nin Decision-Making Support Process"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "0c4250c712240bf745045c47e5d3a4817eaada30be2da87042794525b29fd737",
       "collections": [
         "comprehensive-exam"
       ]
