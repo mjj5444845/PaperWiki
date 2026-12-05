@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 82,
-    "concepts": 226,
+    "papers": 83,
+    "concepts": 228,
     "bibliographic_citation_edges": 24,
     "concept_candidates": 122
   },
@@ -8196,7 +8196,8 @@
         "trust"
       ],
       "appears_in_papers": [
-        "P3672c1468b7a"
+        "P3672c1468b7a",
+        "P94c5687d0781"
       ],
       "field": "人类与机器人交互",
       "markdown_path": "concepts/Cd1cd931be84c.md",
@@ -8858,6 +8859,77 @@
         "P305e0b7caac9"
       ],
       "source_sha256": "ebf3d0cca5aafc28f9ed9b7267b22e5a6a6d69f47d4bc630d64ccf8db7c3ead2",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "Cd4c61db4dfcf",
+      "canonical_name": "认知信任",
+      "type": "概念",
+      "aliases": [
+        "cognitive trust"
+      ],
+      "appears_in_papers": [
+        "P94c5687d0781"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Cd4c61db4dfcf.md",
+      "html_path": "concepts/Cd4c61db4dfcf.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "The other dimension, cognitive trust,\nreflects the belief of the trustee’s competence and reliability, corre-\nsponding to ability-based aspects."
+        }
+      ],
+      "source_sha256": "94c5687d0781f616496129cedd42a1422073d1cbc64ae70bdc17fd2a796188e8"
+    },
+    {
+      "id": "Caedd0c1becea",
+      "canonical_name": "情感信任",
+      "type": "概念",
+      "aliases": [
+        "affective trust"
+      ],
+      "appears_in_papers": [
+        "P94c5687d0781"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Caedd0c1becea.md",
+      "html_path": "concepts/Caedd0c1becea.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "1 Introduction",
+          "quote": "captures the relational aspect through the dimension of affective\ntrust: the belief that the trustee genuinely cares about and is emo-\ntionally close to the trustor."
+        }
+      ],
+      "source_sha256": "94c5687d0781f616496129cedd42a1422073d1cbc64ae70bdc17fd2a796188e8"
+    },
+    {
+      "id": "P94c5687d0781",
+      "canonical_name": "“What’s on your mind?”: Understanding the Development of Multidimensional Trust in Social Robots",
+      "type": "论文",
+      "aliases": [
+        "“你在想什么？”：理解对社交机器人的多维信任发展",
+        "Card Divination Task"
+      ],
+      "appears_in_papers": [
+        "P94c5687d0781"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/P94c5687d0781.md",
+      "html_path": "papers/P94c5687d0781.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "“What’s on your mind?”: Understanding the Development of\nMultidimensional Trust in Social Robots"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "94c5687d0781f616496129cedd42a1422073d1cbc64ae70bdc17fd2a796188e8",
       "collections": [
         "comprehensive-exam"
       ]

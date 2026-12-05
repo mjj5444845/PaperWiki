@@ -9,7 +9,7 @@ created: '2026-12-05'
 updated: '2026-12-05'
 ---
 
-信任（trust）是互动一方基于对另一方重要行为的预期，即使无法充分监督或控制对方，也愿意承受其行为可能使自身利益受损的处境。这一界定来自Mayer、Davis与Schoorman的组织信任模型，并被[[Tell Me More Designing HRI to Encourage More Trust, Disclosure, and Companionship|《告诉我更多》]]用于研究机器人互动中的关系体验。信任的形成依据、承担风险的意愿和实际行动需要分别考察；机器人获得较高信任评分，也不意味着其实际能力或信息保护措施已经得到验证。[^auto1][^mayer][^qualitative]
+信任（trust）是互动一方基于对另一方重要行为的预期，即使无法充分监督或控制对方，也愿意承受其行为可能使自身利益受损的处境。这一界定来自Mayer、Davis与Schoorman的组织信任模型，并被[[Tell Me More Designing HRI to Encourage More Trust, Disclosure, and Companionship|《告诉我更多》]]用于研究机器人互动中的关系体验。信任的形成依据、承担风险的意愿和实际行动需要分别考察；机器人获得较高信任评分，也不意味着其实际能力或信息保护措施已经得到验证。[^auto1][^mayer][^qualitative] [[社交机器人|社交机器人]]研究还分别考察对能力与可靠性的[[认知信任|认知信任]]、对关怀与情感联系的[[情感信任|情感信任]]，以及这些评价如何随交谈经验变化。[^mcallister][^new-model]
 
 ## 定义与形成机制
 
@@ -40,6 +40,14 @@ Lee与See在2004年的综述中，将自动化信任界定为：在存在不确�
 该综述提出信任校准（calibration），即信任程度与系统实际能力之间的匹配。信任高于系统能力时，可能出现[[自动化过度依赖|自动化过度依赖]]；信任低于能力时，则可能拒绝有用的系统。因此，评价设计不能只看信任评分是否上升，还应检查使用者是否理解系统的适用范围，并在能力变化时调整依赖。Lee与See据此主张，设计目标应是适当的信任。[^automation]
 
 2007年的组织信任回顾则从测量角度提出另一项要求：如果采用“愿意承受脆弱处境”的定义，题目就应测量信任者自愿承担对方所带来风险的意愿。仅询问对方是否能干、诚实或友好，与直接询问愿意承担何种风险，测量对象并不相同。[^extension]
+
+## 多维评价与经验更新
+
+McAllister在1995年提出的框架，区分认知信任（cognition-based trust）与情感信任（affect-based trust）。前者以对方可靠、胜任和履行责任的判断为基础；后者以感知到的相互关怀及情感联系为基础。其机制区别在于，人们既会判断对方能否把事情做好，也会解释对方为何帮助自己、是否关心自己的利益。这种划分与能力、善意、正直模型关注的前因层次不同，不能把两个框架的名称直接一一替换。[^mcallister][^mayer]
+
+McAllister认为，一定程度的可靠性判断可能为进一步投入关系提供基础，但特别说明，情感信任是一种不同形式，并非更高等级的信任。其发展讨论也允许两种评价后来相互影响，因此不能预设所有关系都必然按固定顺序从认知信任转为情感信任。[^mcallister]
+
+经验更新还需要区分一般倾向与对具体系统的评价。Miller等人2021年的机器人研究采用三类区分：对自动化的一般信任倾向；接触具体系统前，依据已有知识形成的初始学习信任；实际互动中依据观察继续调整的动态学习信任。新信息与原有预期的差异参与后续调整，重复接触并不意味着信任必然增加。该研究让参与者两次接受家用人形机器人的接近，分别测量信任与舒适距离；信任均值随实验进程增加，但舒适距离与信任没有显著相关，再次显示行为与态度需要分别检验。[^learning]
 
 ## 在本站论文中的应用
 
@@ -74,7 +82,7 @@ Lee与See在2004年的综述中，将自动化信任界定为：在存在不确�
 
 这一报告不足以完整重建中介模型。原文另列β=.58、p<.001，并将其描述为脆弱性与信任的关系，但缺少完整路径表，无法据此把它确定为信任对陪伴感的作用。论文也没有报告间接效应置信区间。这些回归结果构成作者中介解释的依据，尚不足以确证因果机制。[^auto2]
 
-## 测量与解释边界
+## 《告诉我更多》的测量与解释边界
 
 披露、信任与陪伴感在这项研究中没有形成可以互相替代的指标。高脆弱性条件没有提高自报披露；高表现力条件的自报披露较高，但p=.053，仅获作者所称的边缘支持。会话编码中，高、低脆弱性条件分别有16名和9名学生出现个人情绪披露，论文未为这项人数比较报告显著性检验。作者据此区分了问卷中的感知披露深度与会话中的披露行为。[^results][^qualitative]
 
@@ -82,12 +90,59 @@ Lee与See在2004年的综述中，将自动化信任界定为：在存在不确�
 
 作者把自报测量、缩短信任量表、单次短时任务及高中生样本列为局限。研究没有直接检验成人、长期陪伴、客观学习增益或实际遵从机器人指令的结果。它提供的是特定教学情境下的信任评分与关系体验证据，不能仅凭评分上升认定机器人更值得依赖。[^limitations]
 
+## 在卡牌占卜任务中的应用
+
+### 通过任务分别引出两种信任
+
+[[“What’s on your mind?”: Understanding the Development of Multidimensional Trust in Social Robots|《“你在想什么？”：理解对社交机器人的多维信任发展》]]研究社会态度如何影响重复交谈中的信任。它将认知信任理解为对机器人能力与可靠性的信念，将情感信任理解为相信机器人关心自己、与自己情感亲近。40名参与者分别进入社会或基线条件，与社交机器人Navel连续进行三轮卡牌占卜任务，每轮之后测量两个维度。这里承受脆弱处境的是披露个人关切的用户；《告诉我更多》的自变量则是机器人表达自身弱点的方式。[^new-model][^new-design][^design]
+
+卡牌任务用四项要求安排信任形成的条件，各自承担不同作用。[^new-task]
+
+| 要求 | 对应的任务模块 | 信任在其中的具体作用 |
+|---|---|---|
+| TR1：社会情境 | 一对一、面对面的口语交谈 | 用户可以直接体验机器人如何回应自己 |
+| TR2：多轮互动 | 以不同卡牌和话题重复任务 | 在积累交谈经验后再次评价同一机器人 |
+| TR3：情感脆弱性 | 引出个人关切并鼓励进一步披露 | 用户需要判断机器人会怎样对待自己的困难与情绪 |
+| TR4：认知能力 | 分享象征知识，并将解释联系到用户处境 | 用户可以评价信息是否有用、解释是否合理可信 |
+
+Navel以研究助手身份问候用户，引出个人话题，再通过追问取得细节。用户抽卡后，每轮内部进行四次讨论循环：机器人先观察卡面符号，再解释含义、提出反思问题；用户回答后得到结合语境的简短反馈。图3标出的追问、反思问题和反馈由[[大语言模型|大语言模型]]定制。系统由调用GPT-4的本地会话服务器、呈现卡面及按钮的网页界面和负责语音表情的Navel组成，口语交互使用Azure语音识别及Navel SDK语音合成。[^new-task]
+
+图1中的“The Untainted Mirror”提供了一个具体例子：镜子被联系到自我反思，太阳和蓝色分别被联系到内在真相与平静心境。机器人据卡面解释邀请用户反思自己的关切，用户既可以评价这套解释是否有帮助，也可以体验披露之后是否得到支持。前一种评价为认知信任提供材料，后一种体验为情感信任提供材料；这套设计没有检验占卜的有效性。[^new-task]
+
+抽卡看似随机，实际卡牌顺序及相应脚本对所有人固定一致，卡牌与用户处境的联系才被个性化。固定顺序便于保持连贯故事，但也使卡牌内容与轮次绑定。作者另测卡牌信任，尝试区分用户对仪式和对机器人的评价；分开提问不能保证两种评价已在心理上完全分离。[^new-task][^new-measures][^new-limits]
+
+### 社会态度与信任测量
+
+社会条件同时改变表情、支持性语言和跨会话记忆，基线条件使用中性表情、客观疏远的语气且不调用记忆。表1的五项话语原则分别通过“我们一起”的参与措辞、对反思的认可、第一人称意见、研究伙伴式称呼，以及连接先前话题来表达社会态度。它们共同改变用户可以观察到的关系线索，实验没有逐项分离各线索的效果，也没有改变机器人的能力水平。[^new-task][^new-limits]
+
+测量模块将信任水平与判断确定度分开。信任问卷沿用既有认知—情感信任量表的改编方法，把人物称谓改为Navel、把工作情境改为互动情境，两个维度分别取平均分；每完成一类问卷，再以0—100%询问对刚才评分有多确定。这个百分比表达对自身判断的把握程度，没有与客观正确标准比较，不能直接代表信任校准准确性。用户也可以很确定地给出较低信任评价。[^new-measures][^automation]
+
+研究采用社会态度两水平×轮次三水平的混合设计。t₁、t₂、t₃分别在三轮主交谈之后，t₁已经包含首次主任务的经验。以下结果中的组间均值合并三个轮次；M为均值，SD为标准差。[^new-design][^new-results]
+
+| 指标 | 随轮次变化的结果 | 社会条件与基线条件的比较 |
+|---|---|---|
+| 认知信任 | 时间主效应p=.093，未达p<.05 | 社会组M=4.63、SD=.710；基线组M=4.30、SD=.652；条件效应p=.087 |
+| 情感信任 | t₃为4.86（SD=.972），高于t₁的4.51（SD=.889）；Bonferroni校正p=.010，相邻轮次比较均不显著 | 社会组M=5.07、SD=.848；基线组M=4.36、SD=.996；条件效应p=.009 |
+| 认知判断确定度 | t₁至t₂、t₁至t₃分别增加，校正p=.002、p<.001；t₂至t₃无显著差异 | 条件效应p=.100，未达p<.05 |
+| 情感判断确定度 | t₁至t₂、t₁至t₃分别增加，校正p=.002、p=.035；t₂至t₃无显著差异 | 社会组较高，条件效应p=.015 |
+
+作者把这些模式解释为认知信任较早稳定、情感信任随支持性经历逐渐发展。认知维度的条件效应只是作者所称的边缘趋势，证据弱于情感维度。两类信任也并非相互独立：图5中，认知与情感信任在社会组、基线组的相关系数分别为.60和.54。[^new-results][^inbox94c5687d1]
+
+四项主要指标的社会态度×轮次交互均不显著，不能确定社会态度对某个维度的作用何时开始。论文也没有报告信任维度×轮次的直接联合检验，因此，两项分开分析所得的不同显著性结果，不能单独确证两种信任的变化速率不同。由于首次测量已经在第一轮之后，这项研究同样没有直接观察交互前信任到首次形成的完整过程。[^new-design][^new-results]
+
+### 适用范围与适当信任
+
+卡牌研究依赖自报，未报告已经完成的披露量或行为信任验证；从转录中提取自我披露、话题深度、亲密度及情感倾向属于未来工作。半固定脚本缺少对话回退机制，固定卡序又保留内容与轮次的混淆。不到一小时内的三轮交谈，也不能直接代表持续数日或数年的关系发展。[^new-limits]
+
+该研究的伦理目标是维持适当信任。认知方面的风险包括用户高估机器人能力并采纳它无法负责任提供的建议；情感方面则包括个人信息未经同意被传递后产生的背叛感。研究报告了知情同意、转录化名处理，以及事后解释卡牌刺激大多预先确定且与超自然力量无关，但没有另设实验检验这些措施的效果。[^new-limits]
+
 ## 参见
 
 - [[Tell Me More Designing HRI to Encourage More Trust, Disclosure, and Companionship|告诉我更多：通过人类—机器人交互设计增进信任、自我披露与陪伴感]]
+- [[认知信任]]
+- [[情感信任]]
 - [[自我披露|自我披露]]
 - [[陪伴关系|陪伴关系]]
-- [[人类—机器人交互|人类—机器人交互]]
 - [[自动化过度依赖|自动化过度依赖]]
 
 ## 参考文献
@@ -96,11 +151,11 @@ Lee与See在2004年的综述中，将自动化信任界定为：在存在不确�
 
 [^auto2]: Martelaro等（2016），[论文全文](https://victorianneji.github.io/files/ieee_tellmemore.pdf)。PDF物理第6页／印刷186页，IV.F，信任与披露中介分析。
 
-[^mayer]: Roger C. Mayer、James H. Davis、F. David Schoorman（1995），[An Integrative Model of Organizational Trust](https://www.makinggood.ac.nz/media/1270/mayeretal_1995_organizationaltrust.pdf)，Academy of Management Review，20(3)：709—734。定义见PDF物理第5页／印刷712页；模型与信任倾向见物理第8—9页／印刷715—716页；可信赖性因素见物理第10—14页／印刷717—721页；风险承担见物理第17—19页／印刷724—726页；经验反馈见物理第21页／印刷728页。
+[^mayer]: Roger C. Mayer、James H. Davis、F. David Schoorman（1995），[An Integrative Model of Organizational Trust](https://www.makinggood.ac.nz/media/1270/mayeretal_1995_organizationaltrust.pdf)，Academy of Management Review，20(3)：709—734。定义见PDF物理第5页／印刷712页；模型与信任倾向见物理第8—9页／印刷715—716页；可信赖性因素见物理第10—14页／印刷717—721页；风险承担见物理第17—19页／印刷724—726页；情境与可用替代方案见物理第19—20页／印刷726—727页，The Role of Context；经验反馈见物理第21页／印刷728页。
 
 [^extension]: F. David Schoorman、Roger C. Mayer、James H. Davis（2007），[An Integrative Model of Organizational Trust: Past, Present, and Future](https://www.communicationcache.com/uploads/1/0/8/8/10887248/an_integrative_model_of_organizational_trust-_past_present_and_future.pdf)，Academy of Management Review，32(2)：344—354。关系属性见PDF物理第1—2页；供应商例子见第2—3页；信任方向性与测量见第4—5页／印刷347—348页；领域特定性见第7页／印刷350页。
 
-[^automation]: John D. Lee、Katrina A. See（2004），[Trust in Automation: Designing for Appropriate Reliance](https://user.engineering.uiowa.edu/~csl/publications/pdf/leesee04.pdf#page=1)，Human Factors，46(1)：50—80。信任、意图与行为的区分见印刷54页；信任校准见55—56页；设计建议见74页。
+[^automation]: John D. Lee、Katrina A. See（2004），[Trust in Automation: Designing for Appropriate Reliance](https://user.engineering.uiowa.edu/~csl/publications/pdf/leesee04.pdf#page=1)，Human Factors，46(1)：50—80。信任、意图与行为的区分见印刷53—54页；信任校准见55—56页；设计建议见74页。
 
 [^design]: Martelaro等（2016），[论文全文](https://victorianneji.github.io/files/ieee_tellmemore.pdf)。PDF物理第3—4页／印刷183—184页，III.A—F、表2，参与者、教学任务、远程控制及行为操纵；物理第5页／印刷185页，III.G，教程时长。
 
@@ -111,3 +166,21 @@ Lee与See在2004年的综述中，将自动化信任界定为：在存在不确�
 [^qualitative]: Martelaro等（2016），[论文全文](https://victorianneji.github.io/files/ieee_tellmemore.pdf)。PDF物理第6—7页／印刷186—187页，IV.G、V，参与者对信任的理解、披露行为及个体反应差异。
 
 [^limitations]: Martelaro等（2016），[论文全文](https://victorianneji.github.io/files/ieee_tellmemore.pdf)。PDF物理第7页／印刷187页，VI，操纵效度、测量、时长、样本与结果推广范围。
+
+[^inbox94c5687d1]: Chih-Wei (Charlotte) Ning、Carolina Centeio Jorge、Myrthe L. Tielman、Mark A. Neerincx（2026）。[“What’s on your mind?”: Understanding the Development of Multidimensional Trust in Social Robots](https://doi.org/10.1145/3757279.3785556)。用户所供PDF物理第8页／印刷931页，§7 Conclusion。
+
+[^mcallister]: Daniel J. McAllister（1995），[Affect- and Cognition-Based Trust as Foundations for Interpersonal Cooperation in Organizations](https://web2-bschool.nus.edu.sg/wp-content/uploads/media_rp/publications/55f7k1423033645.pdf#page=1)，Academy of Management Journal，38(1)：24—59。印刷25—26页解释两种信任的基础，29—30页讨论关怀归因、互动频率及两维度的发展关系；其中发展顺序属于理论讨论，不能当作适用于所有关系的定律。
+
+[^learning]: Linda Miller、Johannes Kraus、Franziska Babel、Martin Baumann（2021），[More Than a Feeling—Interrelation of Trust Layers in Human-Robot Interaction and the Role of User Dispositions and State Anxiety](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2021.592711/full)，Frontiers in Psychology，12：592711。Theoretical Background中的Trust in Automation and Robots；Results中的Interrelation of Trust Layers及Effects of Learned Trust on Distancing Behavior。
+
+[^new-model]: Ning等（2026），[原论文](https://doi.org/10.1145/3757279.3785556)，用户所供PDF物理第2—3页／印刷925—926页，§§1—2.3，信任定义、多维框架与社会态度。
+
+[^new-task]: Ning等（2026），[原论文](https://doi.org/10.1145/3757279.3785556)，用户所供PDF物理第1页图1；物理第3—4页／印刷926—927页，§§3—3.3、图3及表1，四项要求、四次讨论循环、固定刺激、条件操纵及实现组件。
+
+[^new-design]: Ning等（2026），[原论文](https://doi.org/10.1145/3757279.3785556)，用户所供PDF物理第4—5页／印刷927—928页，§§4—4.4，40人混合设计及各轮后的测量安排。
+
+[^new-measures]: Ning等（2026），[原论文](https://doi.org/10.1145/3757279.3785556)，用户所供PDF物理第5页／印刷928页，§4.3.2，两个信任维度的问卷改编、独立均分、0—100%判断确定度及卡牌信任。
+
+[^new-results]: Ning等（2026），[原论文](https://doi.org/10.1145/3757279.3785556)，用户所供PDF物理第6—7页／印刷929—930页，图4—5、§§5.3—5.6及6.1.1—6.1.5。均值、标准差和p值按原文报告；两维度分别检验，未报告维度×轮次的直接联合检验。
+
+[^new-limits]: Ning等（2026），[原论文](https://doi.org/10.1145/3757279.3785556)，用户所供PDF物理第8页／印刷931页，§§6.2—6.3，适当信任、伦理风险、自报和短时设计限制及未来工作；事后说明程序另见物理第5页§4.4。
