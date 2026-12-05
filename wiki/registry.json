@@ -11,9 +11,9 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 75,
-    "concepts": 215,
-    "bibliographic_citation_edges": 19,
+    "papers": 76,
+    "concepts": 217,
+    "bibliographic_citation_edges": 20,
     "concept_candidates": 122
   },
   "entities": [
@@ -6150,7 +6150,8 @@
         "language models"
       ],
       "appears_in_papers": [
-        "P4e427077216e"
+        "P4e427077216e",
+        "P1257fe062dfe"
       ],
       "field": "人机智能交互",
       "markdown_path": "concepts/Cdfb62ce6a43b.md",
@@ -8411,6 +8412,79 @@
       ],
       "cites_papers": [],
       "source_sha256": "2b398f4fe55ee394b96a2f73fe0c147a1ad537c366fc800c253a2dee88267bd5",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "C4c6c9798769a",
+      "canonical_name": "记忆检索",
+      "type": "概念",
+      "aliases": [
+        "memory retrieval"
+      ],
+      "appears_in_papers": [
+        "P1257fe062dfe"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/C4c6c9798769a.md",
+      "html_path": "concepts/C4c6c9798769a.html",
+      "evidence": [
+        {
+          "page": 8,
+          "section": "4.1 Memory and Retrieval",
+          "quote": "Our architecture implements a retrieval function that takes the \nagent’s current situation as input and returns a subset of the mem-\nory stream to pass on to the language model."
+        }
+      ],
+      "source_sha256": "1257fe062dfed034ed59d86d1efbb6299d37bcc55ed56d074b1d5f1491628623"
+    },
+    {
+      "id": "C6e7a557489fd",
+      "canonical_name": "可信智能体",
+      "type": "概念",
+      "aliases": [
+        "believable agents"
+      ],
+      "appears_in_papers": [
+        "P1257fe062dfe"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/C6e7a557489fd.md",
+      "html_path": "concepts/C6e7a557489fd.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "2.2 Believable Proxies of Human Behavior",
+          "quote": "Believable agents are designed \nto provide an illusion of life and present a facade of realism in the \nway they appear to make decisions and act on their own volition, \nsimilar to the characters in Disney movies [10, 96]."
+        }
+      ],
+      "source_sha256": "1257fe062dfed034ed59d86d1efbb6299d37bcc55ed56d074b1d5f1491628623"
+    },
+    {
+      "id": "P1257fe062dfe",
+      "canonical_name": "Generative Agents: Interactive Simulacra of Human Behavior",
+      "type": "论文",
+      "aliases": [
+        "生成式智能体：人类行为的交互式拟像",
+        "generative agents"
+      ],
+      "appears_in_papers": [
+        "P1257fe062dfe"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "papers/P1257fe062dfe.md",
+      "html_path": "papers/P1257fe062dfe.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "论文标题",
+          "quote": "Generative Agents: Interactive Simulacra of Human Behavior"
+        }
+      ],
+      "cites_papers": [
+        "P15"
+      ],
+      "source_sha256": "1257fe062dfed034ed59d86d1efbb6299d37bcc55ed56d074b1d5f1491628623",
       "collections": [
         "comprehensive-exam"
       ]
