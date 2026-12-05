@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 77,
-    "concepts": 218,
+    "papers": 78,
+    "concepts": 220,
     "bibliographic_citation_edges": 20,
     "concept_candidates": 122
   },
@@ -3904,7 +3904,8 @@
         "P19",
         "P20",
         "P2997cee1de11",
-        "Pf02df370ca3e"
+        "Pf02df370ca3e",
+        "Pa4e356e2a5ae"
       ],
       "inclusion_criterion": "multiple_papers",
       "inclusion_rationale": "跨论文共同概念；计数仅基于本轮明确摘录，不计同名参考文献。",
@@ -8536,6 +8537,77 @@
       ],
       "cites_papers": [],
       "source_sha256": "39689e8b71c5fdd09775a09e3eed5effdf4166ca9939acd6e933b03fb08e5d71",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "Ce47fe6e03ea1",
+      "canonical_name": "人工智能伴侣",
+      "type": "概念",
+      "aliases": [
+        "AI companions"
+      ],
+      "appears_in_papers": [
+        "Pa4e356e2a5ae"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/Ce47fe6e03ea1.md",
+      "html_path": "concepts/Ce47fe6e03ea1.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "1 Introduction",
+          "quote": "AI compan-\nions—conversational AI systems designed to provide emotional sup-\nport, companionship, and simulated human relationships [7, 11, 88]."
+        }
+      ],
+      "source_sha256": "a4e356e2a5aed1eb72501178658db4600ffb770f6a0d020636c2ac920e132241"
+    },
+    {
+      "id": "C29dc3652d4b2",
+      "canonical_name": "算法伤害",
+      "type": "概念",
+      "aliases": [
+        "algorithmic harms"
+      ],
+      "appears_in_papers": [
+        "Pa4e356e2a5ae"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/C29dc3652d4b2.md",
+      "html_path": "concepts/C29dc3652d4b2.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "2.1 AI Harms and Risks: Concepts and Taxonomies",
+          "quote": "AI harms or algorith-\nmic harms are often defined as adverse consequences resulting from \nthe design, development, and operation of AI systems [85, 95, 96]."
+        }
+      ],
+      "source_sha256": "a4e356e2a5aed1eb72501178658db4600ffb770f6a0d020636c2ac920e132241"
+    },
+    {
+      "id": "Pa4e356e2a5ae",
+      "canonical_name": "The Dark Side of AI Companionship: A Taxonomy of Harmful Algorithmic Behaviors in Human-AI Relationships",
+      "type": "论文",
+      "aliases": [
+        "人工智能陪伴的阴暗面：人机关系中有害算法行为的分类体系",
+        "role-based approach"
+      ],
+      "appears_in_papers": [
+        "Pa4e356e2a5ae"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "papers/Pa4e356e2a5ae.md",
+      "html_path": "papers/Pa4e356e2a5ae.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "The Dark Side of AI Companionship: A Taxonomy of Harmful \nAlgorithmic Behaviors in Human-AI Relationships"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "a4e356e2a5aed1eb72501178658db4600ffb770f6a0d020636c2ac920e132241",
       "collections": [
         "comprehensive-exam"
       ]
