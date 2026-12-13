@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 90,
-    "concepts": 245,
+    "papers": 91,
+    "concepts": 247,
     "bibliographic_citation_edges": 24,
     "concept_candidates": 122
   },
@@ -2367,7 +2367,8 @@
       ],
       "appears_in_papers": [
         "P10",
-        "P18"
+        "P18",
+        "Peabe5ce320e7"
       ],
       "inclusion_criterion": "multiple_papers",
       "inclusion_rationale": "跨论文共同概念；计数仅基于本轮明确摘录，不计同名参考文献。",
@@ -9511,6 +9512,76 @@
       ],
       "cites_papers": [],
       "source_sha256": "5faef57e8e4c54b0e7236f2eceeb2b7e6f3162d6c14e45661bb8fc2dd857a56d",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "C0fd8ad63f96b",
+      "canonical_name": "情感依赖",
+      "type": "概念",
+      "aliases": [
+        "emotional dependence"
+      ],
+      "appears_in_papers": [
+        "Peabe5ce320e7"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/C0fd8ad63f96b.md",
+      "html_path": "concepts/C0fd8ad63f96b.html",
+      "evidence": [
+        {
+          "page": 5,
+          "section": "Potential harms from Replika use",
+          "quote": "Within the literature on human–human relationships, emotional dependence is char -\nacterized by excessive and dysfunctional attachment upon a human partner that contin-\nues despite perceiving the relationship as negative (Arbinaga et al., 2021; Camarillo et \nal., 2020)."
+        }
+      ],
+      "source_sha256": "eabe5ce320e72503f422ea03e838c099708698d3985133779ae9034635b7ff1e"
+    },
+    {
+      "id": "C2a8366dcd075",
+      "canonical_name": "角色采择",
+      "type": "概念",
+      "aliases": [
+        "role-taking"
+      ],
+      "appears_in_papers": [
+        "Peabe5ce320e7"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "concepts/C2a8366dcd075.md",
+      "html_path": "concepts/C2a8366dcd075.html",
+      "evidence": [
+        {
+          "page": 5,
+          "section": "Potential harms from Replika use",
+          "quote": "the dependent party role-takes, \nmeaning they take on the perspective of their partner when considering their own desires \nand needs (Camarillo et al., 2020; González-Jiménez and del Mar Hernández-Romera, \n2014; van den Eijnden et al., 2016)."
+        }
+      ],
+      "source_sha256": "eabe5ce320e72503f422ea03e838c099708698d3985133779ae9034635b7ff1e"
+    },
+    {
+      "id": "Peabe5ce320e7",
+      "canonical_name": "Too human and not human enough: A grounded theory analysis of mental health harms from emotional dependence on the social chatbot Replika",
+      "type": "论文",
+      "aliases": [
+        "过于像人又不够像人：对社交聊天机器人Replika情感依赖所致心理健康危害的扎根理论分析"
+      ],
+      "appears_in_papers": [
+        "Peabe5ce320e7"
+      ],
+      "field": "人机智能交互",
+      "markdown_path": "papers/Peabe5ce320e7.md",
+      "html_path": "papers/Peabe5ce320e7.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "首页标题",
+          "quote": "Too human and not human \nenough: A grounded theory \nanalysis of mental health harms \nfrom emotional dependence  \non the social chatbot Replika"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "eabe5ce320e72503f422ea03e838c099708698d3985133779ae9034635b7ff1e",
       "collections": [
         "comprehensive-exam"
       ]
