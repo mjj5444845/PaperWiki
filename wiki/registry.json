@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 86,
-    "concepts": 237,
+    "papers": 87,
+    "concepts": 239,
     "bibliographic_citation_edges": 24,
     "concept_candidates": 122
   },
@@ -7956,7 +7956,8 @@
       ],
       "appears_in_papers": [
         "P371e08db6187",
-        "P3672c1468b7a"
+        "P3672c1468b7a",
+        "P6d7a51dd74c1"
       ],
       "field": "人机智能交互",
       "markdown_path": "concepts/C54ec2b1fbd05.md",
@@ -9214,6 +9215,77 @@
       ],
       "cites_papers": [],
       "source_sha256": "e3327185cbdc2fb8e3cb037f7090fc4145f2c8958ac034dce91a28d6e8777612",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "C31a71d378178",
+      "canonical_name": "积极心理学干预",
+      "type": "概念",
+      "aliases": [
+        "positive psychology interventions"
+      ],
+      "appears_in_papers": [
+        "P6d7a51dd74c1"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C31a71d378178.md",
+      "html_path": "concepts/C31a71d378178.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "2.1 Positive Psychology Interventions",
+          "quote": "According to Parks and Biswas-Diener [51], positive \npsychology interventions (PPIs) focus on positive themes that result in positive outcomes by \nenhancing individual strengths, happiness, and flourishing"
+        }
+      ],
+      "source_sha256": "6d7a51dd74c1d697908d6a021cb88622616be8a51a3e6e82554248c2563b6ac5"
+    },
+    {
+      "id": "Cf9947e564eeb",
+      "canonical_name": "工作联盟",
+      "type": "概念",
+      "aliases": [
+        "working alliance"
+      ],
+      "appears_in_papers": [
+        "P6d7a51dd74c1"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Cf9947e564eeb.md",
+      "html_path": "concepts/Cf9947e564eeb.html",
+      "evidence": [
+        {
+          "page": 8,
+          "section": "4.1 Self-report Measures",
+          "quote": "The W AI-SR \nassesses the extent of collaboration between a clinician/therapist and a client on three \nsub-scales (bond, goals and tasks)."
+        }
+      ],
+      "source_sha256": "6d7a51dd74c1d697908d6a021cb88622616be8a51a3e6e82554248c2563b6ac5"
+    },
+    {
+      "id": "P6d7a51dd74c1",
+      "canonical_name": "A Robotic Companion for Psychological Well-being: A Long-term Investigation of Companionship and Therapeutic Alliance",
+      "type": "论文",
+      "aliases": [
+        "支持心理幸福感的机器人伙伴：陪伴与治疗联盟的长期研究",
+        "companion-like"
+      ],
+      "appears_in_papers": [
+        "P6d7a51dd74c1"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/P6d7a51dd74c1.md",
+      "html_path": "papers/P6d7a51dd74c1.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "A Robotic Companion for Psychological Well-being: A Long-\nterm Investigation of Companionship and Therapeutic Alliance"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "6d7a51dd74c1d697908d6a021cb88622616be8a51a3e6e82554248c2563b6ac5",
       "collections": [
         "comprehensive-exam"
       ]

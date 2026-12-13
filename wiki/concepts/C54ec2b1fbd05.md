@@ -6,7 +6,7 @@ aliases:
 type: 概念
 field: 人机智能交互
 created: '2026-12-04'
-updated: '2026-12-05'
+updated: '2026-12-12'
 ---
 
 自我披露（self-disclosure）是向他人透露关于自身的个人信息的行为。[^auto1]这些信息包括个人经历、想法、评价和感受，私密程度可以不同。关系研究关注的不只是一个人说了多少，还包括向谁分享、分享什么，以及对方的回应如何被理解。自我披露与[[亲密感]]的联系，因而涉及表达、回应和解释共同构成的交流过程。[^collins][^responsiveness]
@@ -108,15 +108,29 @@ My Chatbot Companion - a Study of Human-Chatbot Relationships考察用户从表�
 
 披露在这项研究中也没有成为[[陪伴关系|陪伴感]]的统计中介。作者报告脆弱性提高信任和陪伴感，并将回归结果解释为信任中介二者关系；披露中介未获支持，两个设计因素在主要结果上也没有显著交互作用。因此，机器人表露弱点、学生说出个人信息，以及学生感到信任和亲近，属于需要分别检验的环节。与Replika研究通过回顾性访谈解释关系演变相比，《告诉我更多》在一次初次互动中比较预设行为条件；两项研究采用的时间范围、资料和研究问题均不同。[^tmm-results][^analysis][^model]
 
+### 居家心理练习中的同伴示范
+
+Jeong 等人在《[[A Robotic Companion for Psychological Well-being: A Long-term Investigation of Companionship and Therapeutic Alliance|支持心理幸福感的机器人伙伴]]》中援引了上述教程研究和 Johanson 等人的模拟医疗接待实验。后者使用相同的参与者情境脚本，机器人 Nao 在自我介绍后表达紧张，在参与者表示忘记医生姓名时也承认自己有时会忘事。研究人员编码了174段录像，自我披露条件下参与者注视机器人的平均时间占比为76.30%，高于中性条件的69.14%。这项比较测量了注意行为，参与者的脚本限制了对自发私人披露的推断。[^attention][^companion]
+
+Jeong 等人的研究有70名成年人完成八周观察，其中四周在家使用 Jibo。助手型机器人提供日常服务，教练型和伙伴型机器人则开展相同的12次[[积极心理学干预]]。教练用指令和一般例子说明活动，伙伴以共同学习者的身份先作示范，再邀请用户加入，并根据练习提示分享自己的想法和经历。作者希望借此增加情绪性支持与陪伴支持。[^companion][^companionDesign]
+
+第二次会话请用户写下当天三件顺利的事及其原因。书面反思只有在参与者向交流对象传达内容时，才构成这里所说的人际披露。第十次会话则明确邀请参与者从24项品格优势中选出五项，再分享日常用法。第十一次会话继续规划新的用法，参与者与机器人一起想象实施情景，并受到鼓励在下次会话前实践。[^companionExercises]
+
+研究结束时，助手、教练和伙伴三组的总体[[工作联盟|工作联盟]]中位数分别为1.958、3.333和3.750。两个干预组均显著高于助手组，伙伴与教练之间的直接差异未达到显著。目标和任务认同与总体心理幸福感变化的 Spearman 相关分别为0.302（*p*＝0.038）和0.337（*p*＝0.020），情感联结的相关为0.169（*p*＝0.256）。[^companionResults]
+
+研究人员录制了心理练习并转录音频，受访者 P20 也表示喜欢机器人讲述的例子和轶事。但是，论文没有报告用户披露次数、深度或互惠程度的编码结果。角色、示范、邀请和自述又同时发生变化，因此不能把联盟评价或幸福感改善直接解释为机器人自述使用户披露得更多。作者提出，部分负面反馈可能源于机器人表现出的亲近程度与用户感知的关系阶段不相称，并将持续观察及调节交互方式列为后续研究方向。[^companionLimits]
+
 ## 适用条件与证据边界
 
 自我披露的作用取决于交流内容、对象和回应情境。Replika研究中，提问、关注和接纳被用户视为有助开放的行为；理解失败及不敏感的追问则可能伤害交流。一名参与者谈到前任时，机器人以积极口吻要求进一步说明。参与者表示那件事令人难受，并要求不要再谈。这个例子表明，获取更多个人内容与恰当地回应这些内容，是两个需要分别考察的环节。[^responses]
 
-不同测量也回答不同问题。聊天记录可以用于考察实际表达的内容，访谈可以了解用户如何解释分享的意义，交往日记则能够记录单次互动后的体验。Replika论文主要依据回顾性访谈，关系变深、获得释放和福祉改善均属于用户报告；它没有检验披露本身造成多大效果，也不能从已建立友谊的18人推断一般用户的关系形成概率。[^analysis][^limits]
+不同测量也回答不同问题。聊天记录可以用于考察实际表达的内容，访谈可以了解用户如何解释分享的意义，交往日记则能够记录单次互动后的体验。[^analysis][^limits][^responsiveness]Replika论文主要依据回顾性访谈，关系变深、获得释放和福祉改善均属于用户报告；它没有检验披露本身造成多大效果，也不能从已建立友谊的18人推断一般用户的关系形成概率。[^analysis][^limits]
 
 《告诉我更多》的台词检查询问学生是否听过相应陈述，没有直接确认机器人是否被感知为更脆弱。表现力又同时改变脸部、灯光和动作，未分别估计各通道的作用。其短时高中生教程结果，不能直接推广为成人或长期陪伴关系中的披露规律，也未验证客观学习增益。参与者认为机器人不会评判或传播个人信息，是其信任理解的一部分，不能作为实际隐私保障的证据。[^tmm-case][^tmm-limits]
 
 减少披露同样需要结合语境解释。它可能体现稳定后的熟悉感，也可能涉及隐私需要或关系退却。社会渗透理论的非线性解释与Replika用户的日常分享叙述，均要求把披露变化放回具体关系中理解。[^theory][^stable]
+
+Guy Laban 等人开展的另一项研究让39名参与者在五周内通过 Zoom 与 Pepper 交谈10次，记录披露自评、回答语音时长和转录词数。论文正文在纳入全部回答的模型中报告，会话次数每增加一次，回答时长和词数的固定效应估计分别为2.10秒和4.97词，均为 *p*＜0.001。这表明随会话推进，参与者平均说得更久、使用更多词语。若要判断话题是否变得更加私人，还需要独立的内容或亲密程度评价。[^laban]
 
 ## 参见
 
@@ -155,7 +169,7 @@ My Chatbot Companion - a Study of Human-Chatbot Relationships考察用户从表�
 
 [^responses]: Skjuve等（2021），[原论文](https://doi.org/10.1016/j.ijhcs.2021.102601)，PDF物理第8—9页§6.3.1；前任案例见第9页§6.3.1.4。
 
-[^limits]: Skjuve等（2021），[原论文](https://doi.org/10.1016/j.ijhcs.2021.102601)，PDF物理第12页，§7.3、§7.5。
+[^limits]: Skjuve等（2021），[原论文](https://doi.org/10.1016/j.ijhcs.2021.102601)，PDF物理第12页§7.3、第12–13页§7.5。
 
 [^inbox3672c1461]: Nikolas Martelaro、Victoria C. Nneji、Wendy Ju、Pamela Hinds（2016）。[Tell Me More: Designing HRI to Encourage More Trust, Disclosure, and Companionship](https://victorianneji.github.io/files/ieee_tellmemore.pdf)。PDF物理第7页／印刷187页，V，披露深度感知与行为的区分及讨论。
 
@@ -169,3 +183,17 @@ My Chatbot Companion - a Study of Human-Chatbot Relationships考察用户从表�
 [^tmm-case]: Martelaro等（2016），[论文全文](https://victorianneji.github.io/files/ieee_tellmemore.pdf)，PDF物理第6页／印刷186页，IV.G，披露学生人数、参与者10的会话及访谈观察。
 
 [^tmm-limits]: Martelaro等（2016），[论文全文](https://victorianneji.github.io/files/ieee_tellmemore.pdf)，PDF物理第7页／印刷187页，VI，操纵检查、短时任务、测量与推广限制。
+
+[^attention]: Deborah L. Johanson 等（2019）。[The Effect of Robot Attentional Behaviors on User Perceptions and Behaviors in a Simulated Health Care Interaction: Randomized Controlled Trial](https://www.jmir.org/2019/10/e13667)。Journal of Medical Internet Research，21(10)，e13667。见 Experimental Design、The Robot、Procedures、Participant Eye Gaze 和 Limitations。
+
+[^companion]: Sooyeon Jeong、Laura Aymerich-Franch、Sharifa Alghowinem、Rosalind W. Picard、Cynthia L. Breazeal、Hae Won Park（2023）。[A Robotic Companion for Psychological Well-being: A Long-term Investigation of Companionship and Therapeutic Alliance](https://doi.org/10.1145/3568162.3578625)。HRI 2023，485–494，见 [DBLP 会议目录](https://dblp.org/db/conf/hri/hri2023.html)。[PMC 作者手稿](https://pmc.ncbi.nlm.nih.gov/articles/PMC11094612/?trk=article-ssr-frontend-pulse_little-text-block)的出版说明另载484–495。以下引用作者手稿物理页，见第2–3页第1、2.2–2.3节，第14–15页文献31、42。
+
+[^companionDesign]: Jeong 等（2023），PDF 第4–6页第3.1–3.4节、第18–19页图1–2。
+
+[^companionExercises]: Jeong 等（2023），PDF 第6–7页第3.4节，会话2、10、11。
+
+[^companionResults]: Jeong 等（2023），PDF 第8页第4.1节、第9–10页第5.2节、第21页图4、第24页表2。两组直接比较依据正文。
+
+[^companionLimits]: Jeong 等（2023），PDF 第5–6页第3.2–3.3节、第8–12页第4–6节、第20–21页图3–4及第23–24页表1–2。
+
+[^laban]: Guy Laban 等。[Building Long-Term Human–Robot Relationships: Examining Disclosure, Perception and Well-Being Across Time](https://link.springer.com/article/10.1007/s12369-023-01076-z)。International Journal of Social Robotics，16，1–27，2023年11月30日在线发表，2024年卷期。见第3.1、3.2.1、3.3、3.5.2、4.1.1–4.1.3节及第5节。卷期PDF物理第9页（印刷第961页）为§3.5.2，第11–12页（印刷第963–964页）为§4.1.2–4.1.3及表2。时长系数在§4.1.2正文为2.10，在表2为2.09。
