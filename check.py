@@ -48,6 +48,7 @@ def run():
                 '信任', 'trust',
                 '主动性', '亲近感',
                 '社会线索',
+                '情感依赖',
             }:
                 continue
             if name == '模型对齐' and visible[:m.start()].rstrip().endswith(('物理','几何','建筑')):continue

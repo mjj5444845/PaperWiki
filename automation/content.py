@@ -173,6 +173,7 @@ def relink(body,entities,self_id):
                 '信任', 'trust',
                 '主动性', '亲近感',
                 '社会线索',
+                '情感依赖',
             }:
                 return term
             # A physical/geometric/architectural model may be aligned with an
