@@ -179,6 +179,8 @@ def relink(body,entities,self_id):
             # object; this local phrase does not identify language-model alignment.
             if term == '模型对齐' and segment[:m.start()].rstrip().endswith(('物理','几何','建筑')):return term
             if term == '语言模型' and segment[:m.start()].rstrip().endswith('视觉'):return term
+            # A variational autoencoder must not bind its method-family subterm.
+            if term == '自编码器' and segment[:m.start()].endswith('变分'):return term
             # A concrete DPO compound must not bind its method-family subterm.
             if term == '偏好优化' and segment[:m.start()].rstrip().endswith('直接'):return term
             if term.casefold() == 'preference optimization' and re.search(r'(?<![A-Za-z0-9_])direct\s+$',segment[:m.start()],re.I):return term

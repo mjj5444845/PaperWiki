@@ -52,6 +52,8 @@ def run():
                 continue
             if name == '模型对齐' and visible[:m.start()].rstrip().endswith(('物理','几何','建筑')):continue
             if name == '语言模型' and visible[:m.start()].rstrip().endswith('视觉'):continue
+            # A variational autoencoder must not bind its method-family subterm.
+            if name == '自编码器' and visible[:m.start()].endswith('变分'):continue
             # A concrete DPO compound must not bind its method-family subterm.
             if name == '偏好优化' and visible[:m.start()].rstrip().endswith('直接'):continue
             if name.casefold() == 'preference optimization' and re.search(r'(?<![A-Za-z0-9_])direct\s+$',visible[:m.start()],re.I):continue
