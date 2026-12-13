@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 87,
-    "concepts": 239,
+    "papers": 88,
+    "concepts": 241,
     "bibliographic_citation_edges": 24,
     "concept_candidates": 122
   },
@@ -2511,7 +2511,8 @@
         "P305e0b7caac9",
         "P30f03f8d7536",
         "P39689e8b71c5",
-        "P2279cafd0d55"
+        "P2279cafd0d55",
+        "P18a2c550f9d4"
       ],
       "inclusion_criterion": "essential_prerequisite",
       "inclusion_rationale": "理解P08的核心问题、方法或结果所需的稳定前置概念；不宣称由该论文首创。",
@@ -9286,6 +9287,77 @@
       ],
       "cites_papers": [],
       "source_sha256": "6d7a51dd74c1d697908d6a021cb88622616be8a51a3e6e82554248c2563b6ac5",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "Ce215c987a31c",
+      "canonical_name": "语义差异量表",
+      "type": "概念",
+      "aliases": [
+        "semantic differential scales"
+      ],
+      "appears_in_papers": [
+        "P18a2c550f9d4"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Ce215c987a31c.md",
+      "html_path": "concepts/Ce215c987a31c.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "In semantic differential scales the respondent is asked to\nindicate his or her position on a scale between two bipolar\nwords, the anchors (see Fig. 1, top)."
+        }
+      ],
+      "source_sha256": "18a2c550f9d4969a6366426f93cf712ae221c04a47dfe4bc954922808a71e022"
+    },
+    {
+      "id": "Cc5784e5331c2",
+      "canonical_name": "内部一致性信度",
+      "type": "概念",
+      "aliases": [
+        "internal consistency reliability"
+      ],
+      "appears_in_papers": [
+        "P18a2c550f9d4"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Cc5784e5331c2.md",
+      "html_path": "concepts/Cc5784e5331c2.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "1 Introduction",
+          "quote": "Internal consistency involves\nthe calculation of a statistic known as Cronbach’s Alpha. It\nmeasures the internal consistency reliability among a group\nof items that are combined to form a single scale. It reﬂects\nthe homogeneity of the scale."
+        }
+      ],
+      "source_sha256": "18a2c550f9d4969a6366426f93cf712ae221c04a47dfe4bc954922808a71e022"
+    },
+    {
+      "id": "P18a2c550f9d4",
+      "canonical_name": "Measurement Instruments for the Anthropomorphism, Animacy, Likeability, Perceived Intelligence, and Perceived Safety of Robots",
+      "type": "论文",
+      "aliases": [
+        "机器人拟人化、生命感、喜爱度、感知智能与感知安全的测量工具",
+        "Godspeed questionnaires"
+      ],
+      "appears_in_papers": [
+        "P18a2c550f9d4"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/P18a2c550f9d4.md",
+      "html_path": "papers/P18a2c550f9d4.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "题名",
+          "quote": "Measurement Instruments for the Anthropomorphism, Animacy,\nLikeability, Perceived Intelligence, and Perceived Safety of Robots"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "18a2c550f9d4969a6366426f93cf712ae221c04a47dfe4bc954922808a71e022",
       "collections": [
         "comprehensive-exam"
       ]
