@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 89,
-    "concepts": 243,
+    "papers": 90,
+    "concepts": 245,
     "bibliographic_citation_edges": 24,
     "concept_candidates": 122
   },
@@ -9251,7 +9251,8 @@
         "working alliance"
       ],
       "appears_in_papers": [
-        "P6d7a51dd74c1"
+        "P6d7a51dd74c1",
+        "P5faef57e8e4c"
       ],
       "field": "人类与机器人交互",
       "markdown_path": "concepts/Cf9947e564eeb.md",
@@ -9435,6 +9436,81 @@
       ],
       "cites_papers": [],
       "source_sha256": "0be5efaa741d517a5cbc00dc4ee1057009dd3dafd7ba9549ef171800cd0ef9ba",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "Cb7fdcae38cb7",
+      "canonical_name": "关系型智能体",
+      "type": "概念",
+      "aliases": [
+        "relational agents"
+      ],
+      "appears_in_papers": [
+        "P5faef57e8e4c"
+      ],
+      "field": "人机交互与关系型智能体",
+      "markdown_path": "concepts/Cb7fdcae38cb7.md",
+      "html_path": "concepts/Cb7fdcae38cb7.html",
+      "evidence": [
+        {
+          "page": 2,
+          "section": "1. INTRODUCTION",
+          "quote": "We define relational agents as computational artifacts designed to build long-term, \nsocial-emotional relationships with their users."
+        },
+        {
+          "page": 40,
+          "section": "REFERENCES",
+          "quote": "Bickmore, T. and J. Cassell 2001. Relational Agents: A Model and Implementation of \nBuilding User Trust. CHI'01, Seattle, WA."
+        }
+      ],
+      "source_sha256": "5faef57e8e4c54b0e7236f2eceeb2b7e6f3162d6c14e45661bb8fc2dd857a56d"
+    },
+    {
+      "id": "C376b7a9c56ad",
+      "canonical_name": "具身对话智能体",
+      "type": "概念",
+      "aliases": [
+        "embodied conversational agents"
+      ],
+      "appears_in_papers": [
+        "P5faef57e8e4c"
+      ],
+      "field": "人机交互与关系型智能体",
+      "markdown_path": "concepts/C376b7a9c56ad.md",
+      "html_path": "concepts/C376b7a9c56ad.html",
+      "evidence": [
+        {
+          "page": 14,
+          "section": "5. PREVIOUS WORK ON RELATIONAL AGENTS",
+          "quote": "The implementation of appropriate use of \nnonverbal behavior in simula ted face-to-face conversation w ith an animated interface \nagent has spawned the field of embodied conv ersational agents (Cassell, Sullivan et al. \n2000)."
+        }
+      ],
+      "source_sha256": "5faef57e8e4c54b0e7236f2eceeb2b7e6f3162d6c14e45661bb8fc2dd857a56d"
+    },
+    {
+      "id": "P5faef57e8e4c",
+      "canonical_name": "Establishing and Maintaining Long-Term Human-Computer Relationships",
+      "type": "论文",
+      "aliases": [
+        "建立和维持长期人机关系"
+      ],
+      "appears_in_papers": [
+        "P5faef57e8e4c"
+      ],
+      "field": "人机交互与关系型智能体",
+      "markdown_path": "papers/P5faef57e8e4c.md",
+      "html_path": "papers/P5faef57e8e4c.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "题名",
+          "quote": "Establishing and Maintaining Long-Term Human-\nComputer Relationships"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "5faef57e8e4c54b0e7236f2eceeb2b7e6f3162d6c14e45661bb8fc2dd857a56d",
       "collections": [
         "comprehensive-exam"
       ]
