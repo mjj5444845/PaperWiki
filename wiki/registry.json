@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 88,
-    "concepts": 241,
+    "papers": 89,
+    "concepts": 243,
     "bibliographic_citation_edges": 24,
     "concept_candidates": 122
   },
@@ -2930,7 +2930,8 @@
       "appears_in_papers": [
         "P17",
         "P20",
-        "P25"
+        "P25",
+        "P0be5efaa741d"
       ],
       "inclusion_criterion": "multiple_papers",
       "inclusion_rationale": "跨论文共同概念；计数仅基于本轮明确摘录，不计同名参考文献。",
@@ -9358,6 +9359,82 @@
       ],
       "cites_papers": [],
       "source_sha256": "18a2c550f9d4969a6366426f93cf712ae221c04a47dfe4bc954922808a71e022",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "C34aab13a51ce",
+      "canonical_name": "自编码器",
+      "type": "概念",
+      "aliases": [
+        "auto-encoders"
+      ],
+      "appears_in_papers": [
+        "P0be5efaa741d"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C34aab13a51ce.md",
+      "html_path": "concepts/C34aab13a51ce.html",
+      "evidence": [
+        {
+          "page": 8,
+          "section": "Feature fusion and autoencoding",
+          "quote": "The AE transforms x to a\nhidden representation h0 (with an encoder) through a deterministic\nmapping using a linear activation function (LaF),"
+        },
+        {
+          "page": 8,
+          "section": "Feature fusion and autoencoding",
+          "quote": "This hidden\nrepresentation is then mapped back to the input, producing the features"
+        }
+      ],
+      "source_sha256": "0be5efaa741d517a5cbc00dc4ee1057009dd3dafd7ba9549ef171800cd0ef9ba"
+    },
+    {
+      "id": "C7337fff41725",
+      "canonical_name": "组内相关系数",
+      "type": "概念",
+      "aliases": [
+        "intraclass correlation"
+      ],
+      "appears_in_papers": [
+        "P0be5efaa741d"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C7337fff41725.md",
+      "html_path": "concepts/C7337fff41725.html",
+      "evidence": [
+        {
+          "page": 19,
+          "section": "Note S4. Data coding",
+          "quote": "To measure coders’ agreement, we\nused the intra-class correlation (ICC) score, type (3,1) (28). This score measures the proportion\nof the variance that is attributable to objects of measurement compared to the overall variance of\nthe coders. The ICC is commonly used in behavioral sciences to assess the agreement of judges."
+        }
+      ],
+      "source_sha256": "0be5efaa741d517a5cbc00dc4ee1057009dd3dafd7ba9549ef171800cd0ef9ba"
+    },
+    {
+      "id": "P0be5efaa741d",
+      "canonical_name": "Personalized machine learning for robot perception of affect and engagement in autism therapy",
+      "type": "论文",
+      "aliases": [
+        "用于自闭症治疗中机器人情感与参与度感知的个性化机器学习",
+        "personalized perception of affect network (PPA-net)"
+      ],
+      "appears_in_papers": [
+        "P0be5efaa741d"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/P0be5efaa741d.md",
+      "html_path": "papers/P0be5efaa741d.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Personalized machine learning for robot perception of\naffect and engagement in autism therapy"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "0be5efaa741d517a5cbc00dc4ee1057009dd3dafd7ba9549ef171800cd0ef9ba",
       "collections": [
         "comprehensive-exam"
       ]
