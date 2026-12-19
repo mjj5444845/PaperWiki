@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 91,
-    "concepts": 247,
+    "papers": 92,
+    "concepts": 248,
     "bibliographic_citation_edges": 24,
     "concept_candidates": 122
   },
@@ -4250,7 +4250,8 @@
       ],
       "appears_in_papers": [
         "Pab8f6542f0a6",
-        "P91ccf274c9d8"
+        "P91ccf274c9d8",
+        "P5079bbbffd10"
       ],
       "field": "人机智能交互",
       "markdown_path": "concepts/C8520cf29cbbf.md",
@@ -9138,7 +9139,8 @@
         "joint attention"
       ],
       "appears_in_papers": [
-        "Pe3327185cbdc"
+        "Pe3327185cbdc",
+        "P5079bbbffd10"
       ],
       "field": "人类与机器人交互",
       "markdown_path": "concepts/C57442927fa90.md",
@@ -9582,6 +9584,54 @@
       ],
       "cites_papers": [],
       "source_sha256": "eabe5ce320e72503f422ea03e838c099708698d3985133779ae9034635b7ff1e",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "C6d40083b083c",
+      "canonical_name": "自闭症谱系障碍（autism spectrum disorder）",
+      "type": "概念",
+      "aliases": [
+        "autism spectrum disorder"
+      ],
+      "appears_in_papers": [
+        "P5079bbbffd10"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C6d40083b083c.md",
+      "html_path": "concepts/C6d40083b083c.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Introduction",
+          "quote": "Autism spectrum disorder (ASD) is a neurodevelopmental condition characterized by social \ninteraction and communication deficits"
+        }
+      ],
+      "source_sha256": "5079bbbffd10a47d3539444a61443e68c4630da828a2aeda0d279748f9375b26"
+    },
+    {
+      "id": "P5079bbbffd10",
+      "canonical_name": "Improving social skills in children with ASD using a long-term, in-home social robot",
+      "type": "论文",
+      "aliases": [
+        "利用长期居家社交机器人改善ASD儿童的社交技能"
+      ],
+      "appears_in_papers": [
+        "P5079bbbffd10"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/P5079bbbffd10.md",
+      "html_path": "papers/P5079bbbffd10.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Title",
+          "quote": "Improving social skills in children with ASD using a long-term, \nin-home social robot"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "5079bbbffd10a47d3539444a61443e68c4630da828a2aeda0d279748f9375b26",
       "collections": [
         "comprehensive-exam"
       ]
