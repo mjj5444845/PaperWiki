@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 93,
-    "concepts": 248,
+    "papers": 94,
+    "concepts": 250,
     "bibliographic_citation_edges": 24,
     "concept_candidates": 122
   },
@@ -4627,7 +4627,8 @@
         "Pf02df370ca3e",
         "Pee66a30f52de",
         "P2b398f4fe55e",
-        "Pf4a3bd044629"
+        "Pf4a3bd044629",
+        "Pb1e8558d15d1"
       ],
       "field": "人机智能交互",
       "markdown_path": "concepts/C5cb46451337d.md",
@@ -9661,6 +9662,76 @@
       ],
       "cites_papers": [],
       "source_sha256": "7e2b6bf8e52c2e75f8bffd1563f8b0174b62a053083e3ab4c93863fd5e81f9bb",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "Cda605a037ac3",
+      "canonical_name": "伙伴机器人",
+      "type": "概念",
+      "aliases": [
+        "partner robot"
+      ],
+      "appears_in_papers": [
+        "Pb1e8558d15d1"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/Cda605a037ac3.md",
+      "html_path": "concepts/Cda605a037ac3.html",
+      "evidence": [
+        {
+          "page": 4,
+          "section": "1.1. Research on Partner Robots",
+          "quote": "Typically equipped with an anthropomorphic body and various sensors used\nto interact with people naturally, the partner robot acts as a peer in everyday\nlife."
+        }
+      ],
+      "source_sha256": "b1e8558d15d1900873af691be45583bd67aef1651687206fb0f7b5617e39c7f0"
+    },
+    {
+      "id": "C7b1eeafdc8b9",
+      "canonical_name": "共同基础",
+      "type": "概念",
+      "aliases": [
+        "common ground"
+      ],
+      "appears_in_papers": [
+        "Pb1e8558d15d1"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C7b1eeafdc8b9.md",
+      "html_path": "concepts/C7b1eeafdc8b9.html",
+      "evidence": [
+        {
+          "page": 5,
+          "section": "1.2. Social Relationships Over Time",
+          "quote": "Recognizing the other person’s identity, discovering similarities, and find-\ning common ground are key issues in cementing social relationships. As Isaacs\nand Clark (1987) proposed, when people first meet, they gradually establish\ncommon ground through conversation."
+        }
+      ],
+      "source_sha256": "b1e8558d15d1900873af691be45583bd67aef1651687206fb0f7b5617e39c7f0"
+    },
+    {
+      "id": "Pb1e8558d15d1",
+      "canonical_name": "Interactive Robots as Social Partners and Peer Tutors for Children: A Field Trial",
+      "type": "论文",
+      "aliases": [
+        "作为儿童社会伙伴与同伴导师的互动机器人：一项实地试验"
+      ],
+      "appears_in_papers": [
+        "Pb1e8558d15d1"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/Pb1e8558d15d1.md",
+      "html_path": "papers/Pb1e8558d15d1.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "出版信息",
+          "quote": "Interactive Robots as Social Partners and Peer\nTutors for Children: A Field Trial"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "b1e8558d15d1900873af691be45583bd67aef1651687206fb0f7b5617e39c7f0",
       "collections": [
         "comprehensive-exam"
       ]
