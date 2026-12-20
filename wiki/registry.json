@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 94,
-    "concepts": 250,
+    "papers": 95,
+    "concepts": 252,
     "bibliographic_citation_edges": 24,
     "concept_candidates": 122
   },
@@ -8207,7 +8207,8 @@
       ],
       "appears_in_papers": [
         "P3672c1468b7a",
-        "P94c5687d0781"
+        "P94c5687d0781",
+        "Pf6210eb43d08"
       ],
       "field": "人类与机器人交互",
       "markdown_path": "concepts/Cd1cd931be84c.md",
@@ -9732,6 +9733,76 @@
       ],
       "cites_papers": [],
       "source_sha256": "b1e8558d15d1900873af691be45583bd67aef1651687206fb0f7b5617e39c7f0",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "C9fbcdb8ac406",
+      "canonical_name": "可信赖性",
+      "type": "概念",
+      "aliases": [
+        "trustworthiness"
+      ],
+      "appears_in_papers": [
+        "Pf6210eb43d08"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C9fbcdb8ac406.md",
+      "html_path": "concepts/C9fbcdb8ac406.html",
+      "evidence": [
+        {
+          "page": 3,
+          "section": "III.D. Categorization of Outcomes",
+          "quote": "trustworthiness, which refers to a \ntrustor’s expectations about the trustee’s ability, benevolence, \nand integrity [21], [24]."
+        }
+      ],
+      "source_sha256": "f6210eb43d081853c5f9ab257ebd4cfeeb171169dd180dfc54522944ad186b07"
+    },
+    {
+      "id": "C4542c01a6fdf",
+      "canonical_name": "心理测量元分析",
+      "type": "概念",
+      "aliases": [
+        "psychometric meta-analysis"
+      ],
+      "appears_in_papers": [
+        "Pf6210eb43d08"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C4542c01a6fdf.md",
+      "html_path": "concepts/C4542c01a6fdf.html",
+      "evidence": [
+        {
+          "page": 4,
+          "section": "III.F.1. Effect Size Calculation",
+          "quote": "The psychometric approach to meta-analysis involves \ncorrecting the distributions of observed correlation coefficients \nto estimate the distribution of population correlation coef-\nficients [19]."
+        }
+      ],
+      "source_sha256": "f6210eb43d081853c5f9ab257ebd4cfeeb171169dd180dfc54522944ad186b07"
+    },
+    {
+      "id": "Pf6210eb43d08",
+      "canonical_name": "Repairing Trust in Robots?: A Meta-analysis of HRI Trust Repair Studies with A No-Repair Condition",
+      "type": "论文",
+      "aliases": [
+        "修复对机器人的信任？——包含不修复条件的人类—机器人交互信任修复研究元分析"
+      ],
+      "appears_in_papers": [
+        "Pf6210eb43d08"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/Pf6210eb43d08.md",
+      "html_path": "papers/Pf6210eb43d08.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Title",
+          "quote": "Repairing Trust in Robots?: A Meta-analysis of HRI \nTrust Repair Studies with A No-Repair Condition"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "f6210eb43d081853c5f9ab257ebd4cfeeb171169dd180dfc54522944ad186b07",
       "collections": [
         "comprehensive-exam"
       ]
