@@ -11,6 +11,36 @@ class Document(HTMLParser):
         a=dict(attrs)
         if a.get('id'):self.ids.add(a['id'])
         if tag=='a' and a.get('href'):self.links.append(a['href'])
+# Three independently rejected implicit uses of a generic term require an
+# explicit link. Other pages, contexts, terms, and existing links are unchanged.
+# This rule is mirrored in the standalone structural checker and relinker.
+_DECEPTION_CONTEXTS = {
+    'P18': (
+        '相较之下，研究设计中的',
+        '安排、访谈者为何不预先定义术语等选择，有时会得到解释。',
+    ),
+    'P9e10ebe4adad': (
+        '谈判、自然交流、人机共同创作和',
+        '能力只是作者讨论的潜在应用含义，本文没有直接测试这些场景。',
+    ),
+    'P81b5e96d7fcf': (
+        '该研究以76项情境任务探测规避关闭、系统入侵、自身复制、隐藏行为、'
+        '策略性表现为对齐及',
+        '推理。',
+    ),
+}
+
+def _explicit_deception_context(page_id, target_id, text, start, end):
+    if target_id != 'C7ca9107d16c7' or text[start:end] != '欺骗':
+        return False
+
+    context = _DECEPTION_CONTEXTS.get(page_id)
+    return bool(
+        context
+        and text[:start].endswith(context[0])
+        and text[end:].startswith(context[1])
+    )
+
 def run():
     reg=json.loads((ROOT/'wiki/registry.json').read_text());report=json.loads((ROOT/'site/link-report.json').read_text());base=report['base_url'];errors=report['errors'][:];docs={p.relative_to(ROOT/'site').as_posix():Document(p.read_text()) for p in (ROOT/'site').rglob('*.html')}
     for path,doc in docs.items():
@@ -37,6 +67,10 @@ def run():
         found={}
         for m in re.finditer('|'.join(re.escape(a) for a in all_names),visible,re.I):
             name=m.group();other=lookup[name.casefold()]
+            if _explicit_deception_context(
+                e['id'], other['id'], visible, m.start(), m.end()
+            ):
+                continue
             # Ambiguous generic terms require an explicit wiki link.
             if name.casefold() in {
                 'awareness', 'explanations', 'precision', 'replication', 'acf', 'nfc', 'irr',

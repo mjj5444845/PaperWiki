@@ -137,6 +137,36 @@ def front(meta,body):return '---\n'+yaml.safe_dump(meta,allow_unicode=True,sort_
 def split(text):
     _,head,body=text.split('---',2)
     return yaml.safe_load(head),body.strip()
+# Three independently rejected implicit uses of a generic term require an
+# explicit link. Other pages, contexts, terms, and existing links are unchanged.
+# This rule is mirrored in the standalone structural checker and relinker.
+_DECEPTION_CONTEXTS = {
+    'P18': (
+        '相较之下，研究设计中的',
+        '安排、访谈者为何不预先定义术语等选择，有时会得到解释。',
+    ),
+    'P9e10ebe4adad': (
+        '谈判、自然交流、人机共同创作和',
+        '能力只是作者讨论的潜在应用含义，本文没有直接测试这些场景。',
+    ),
+    'P81b5e96d7fcf': (
+        '该研究以76项情境任务探测规避关闭、系统入侵、自身复制、隐藏行为、'
+        '策略性表现为对齐及',
+        '推理。',
+    ),
+}
+
+def _explicit_deception_context(page_id, target_id, text, start, end):
+    if target_id != 'C7ca9107d16c7' or text[start:end] != '欺骗':
+        return False
+
+    context = _DECEPTION_CONTEXTS.get(page_id)
+    return bool(
+        context
+        and text[:start].endswith(context[0])
+        and text[end:].startswith(context[1])
+    )
+
 def relink(body,entities,self_id):
     """First occurrence only; protect references, code and existing links."""
     lookup={a.casefold():e for e in entities for a in [e['canonical_name']]+e['aliases']}
@@ -162,6 +192,10 @@ def relink(body,entities,self_id):
                 seen.add(e['id']);return m.group()
             term=m.group('term')
             if not term:return m.group()
+            if _explicit_deception_context(
+                self_id, lookup[term.casefold()]['id'], segment, m.start(), m.end()
+            ):
+                return term
             # Ambiguous generic terms require an explicit wiki link.
             if term.casefold() in {
                 'awareness', 'explanations', 'precision', 'replication', 'acf', 'nfc', 'irr',
