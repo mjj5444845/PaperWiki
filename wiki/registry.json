@@ -11,7 +11,7 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 92,
+    "papers": 93,
     "concepts": 248,
     "bibliographic_citation_edges": 24,
     "concept_candidates": 122
@@ -790,7 +790,8 @@
         "P05f28c931eb7",
         "Pea25d70e1a5f",
         "P4e5a93573a03",
-        "P0a3d22fb960c"
+        "P0a3d22fb960c",
+        "P7e2b6bf8e52c"
       ],
       "inclusion_criterion": "essential_prerequisite",
       "inclusion_rationale": "理解P18的核心问题、方法或结果所需的稳定前置概念；不宣称由该论文首创。",
@@ -7961,7 +7962,8 @@
       "appears_in_papers": [
         "P371e08db6187",
         "P3672c1468b7a",
-        "P6d7a51dd74c1"
+        "P6d7a51dd74c1",
+        "P7e2b6bf8e52c"
       ],
       "field": "人机智能交互",
       "markdown_path": "concepts/C54ec2b1fbd05.md",
@@ -8636,7 +8638,8 @@
       ],
       "appears_in_papers": [
         "P2279cafd0d55",
-        "Pf4a3bd044629"
+        "Pf4a3bd044629",
+        "P7e2b6bf8e52c"
       ],
       "field": "人类与机器人交互",
       "markdown_path": "concepts/Cad6db9c39638.md",
@@ -9632,6 +9635,32 @@
       ],
       "cites_papers": [],
       "source_sha256": "5079bbbffd10a47d3539444a61443e68c4630da828a2aeda0d279748f9375b26",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "P7e2b6bf8e52c",
+      "canonical_name": "Social Robots as Social Proxies for Fostering Connection and Empathy Towards Humanity",
+      "type": "论文",
+      "aliases": [
+        "社交机器人作为社会代理：促进人际联结与共情"
+      ],
+      "appears_in_papers": [
+        "P7e2b6bf8e52c"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/P7e2b6bf8e52c.md",
+      "html_path": "papers/P7e2b6bf8e52c.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "Social Robots as Social Proxies for Fostering \nConnection and Empathy Towards Humanity"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "7e2b6bf8e52c2e75f8bffd1563f8b0174b62a053083e3ab4c93863fd5e81f9bb",
       "collections": [
         "comprehensive-exam"
       ]

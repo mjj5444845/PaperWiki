@@ -6,7 +6,7 @@ aliases:
 type: 概念
 field: 人机智能交互
 created: '2026-12-04'
-updated: '2026-12-12'
+updated: '2026-12-19'
 ---
 
 自我披露（self-disclosure）是向他人透露关于自身的个人信息的行为。[^auto1]这些信息包括个人经历、想法、评价和感受，私密程度可以不同。关系研究关注的不只是一个人说了多少，还包括向谁分享、分享什么，以及对方的回应如何被理解。自我披露与[[亲密感]]的联系，因而涉及表达、回应和解释共同构成的交流过程。[^collins][^responsiveness]
@@ -120,6 +120,14 @@ Jeong 等人的研究有70名成年人完成八周观察，其中四周在家使
 
 研究人员录制了心理练习并转录音频，受访者 P20 也表示喜欢机器人讲述的例子和轶事。但是，论文没有报告用户披露次数、深度或互惠程度的编码结果。角色、示范、邀请和自述又同时发生变化，因此不能把联盟评价或幸福感改善直接解释为机器人自述使用户披露得更多。作者提出，部分负面反馈可能源于机器人表现出的亲近程度与用户感知的关系阶段不相称，并将持续观察及调节交互方式列为后续研究方向。[^companionLimits]
 
+Shen等人在《[[Social Robots as Social Proxies for Fostering Connection and Empathy Towards Humanity|社交机器人作为社会代理：促进人际联结与共情]]》中也使用了Jibo，但将用户的自我披露作为寻找他人故事的起点。研究者鼓励参与者在两周的家庭使用期间写日记。每次交谈时，机器人先询问近况，再邀请用户讲述日记中的经历或自行选择其他话题。作者把不评判的倾听列为第二项设计原则（D2），希望用户较少担心受到评价，能够更自在地讲述个人经历。[^inbox7e2b6bf81][^proxy1]
+
+用户讲出的故事同时决定了系统接下来提供哪些阅读材料。系统用在EmpathicStories故事库上微调的BART-base模型，从1,568篇个人叙事中检索可能引起共鸣的故事。机器人回应用户的感受并口头概述三篇故事，用户在平板上阅读全文，逐篇给出1—5分的共情评分，再选择最有共鸣的一篇讨论。反思问题引导用户说明自己与叙述者有哪些相似之处、对方可能有何感受、如何安慰对方，以及自己可以从中学到什么。图2的会话示例中，用户先谈到一位接受心脏手术的朋友及其与丈夫为食物银行收集余粮的经历，随后在讨论所选故事时表达了帮助别人带给自己的温暖感受。两次表达分别涉及生活见闻及其对自己的情感意义。[^proxy2]
+
+这项研究还改变了机器人回应披露的方式。46名招募者中有40人完成末次问卷和访谈，其中19人进入社会代理条件，机器人明确说明故事来自其他人。另21人进入社会主体条件，机器人把检索出的故事当作自己的经历讲述。两种角色贯穿故事介绍和后续反思。作者公开的对话提示要求社会代理先回应用户的情绪，再说明自己没有人类那样的生活经历，并介绍有相似感受的其他人。这样，用户可以在披露后接触另一人的经历，同时知道负责回应和转述的机器人与原叙述者各自承担什么角色。[^proxy3][^proxy4]
+
+在研究结束后的远程访谈中，P03表示，与人交谈时担心受到评判，向机器人说话时则较少焦虑。P15自述平时害羞、难以主动与人交谈，却借此说出了有关已故兄弟的往事。研究者将这类体验纳入改善交互的机器人积极特质。公开编码本中的“不评判”包括因认为机器人不会评判自己而容易开口，或向它讲出难以告诉别人的事情。“积极倾听”则另行编码，涉及机器人记住先前会话内容或复述用户所说的话。两项编码分别描述开口时的顾虑和表达后感到被理解的体验。[^proxy5][^proxy6]
+
 ## 适用条件与证据边界
 
 自我披露的作用取决于交流内容、对象和回应情境。Replika研究中，提问、关注和接纳被用户视为有助开放的行为；理解失败及不敏感的追问则可能伤害交流。一名参与者谈到前任时，机器人以积极口吻要求进一步说明。参与者表示那件事令人难受，并要求不要再谈。这个例子表明，获取更多个人内容与恰当地回应这些内容，是两个需要分别考察的环节。[^responses]
@@ -132,6 +140,8 @@ Jeong 等人的研究有70名成年人完成八周观察，其中四周在家使
 
 Guy Laban 等人开展的另一项研究让39名参与者在五周内通过 Zoom 与 Pepper 交谈10次，记录披露自评、回答语音时长和转录词数。论文正文在纳入全部回答的模型中报告，会话次数每增加一次，回答时长和词数的固定效应估计分别为2.10秒和4.97词，均为 *p*＜0.001。这表明随会话推进，参与者平均说得更久、使用更多词语。若要判断话题是否变得更加私人，还需要独立的内容或亲密程度评价。[^laban]
 
+Shen等人的家庭研究直接比较了故事归属，两个条件都邀请用户分享个人经历，也都提供共情回应。研究没有单独设置评判性与非评判性回应的对照。访谈说明了部分参与者为何愿意开口，论文所列的故事共情评分和社会联结量表也各有测量对象，不能据此估计不评判的倾听使用户多披露了多少信息，或使内容深入了多少。研究另有一人因隐私顾虑退出。作者关于不评判倾听的设计建议还提出，后续可以向用户说明其分享的信息将如何使用。[^proxy3][^proxy5][^proxy7]
+
 ## 参见
 
 - [[My Chatbot Companion - a Study of Human-Chatbot Relationships]]
@@ -143,7 +153,7 @@ Guy Laban 等人开展的另一项研究让39名参与者在五周内通过 Zoom
 
 ## 参考文献
 
-[^auto1]: Marita Skjuve、Asbjørn Følstad、Knut Inge Fostervold、Petter Bae Brandtzaeg（2021）。[My Chatbot Companion - a Study of Human-Chatbot Relationships](https://doi.org/10.1016/j.ijhcs.2021.102601)。《International Journal of Human–Computer Studies》，149，102601。PDF物理第3页，§3。本轮查阅的[作者公开全文](https://www.researchgate.net/profile/Asbjorn-Folstad/publication/348707261_My_Chatbot_Companion_-_a_Study_of_Human-Chatbot_Relationships/links/60192af2299bf1b33e407ef3/My-Chatbot-Companion-a-Study-of-Human-Chatbot-Relationships.pdf)共14页，以下页码对应这一版本。
+[^auto1]: Marita Skjuve、Asbjørn Følstad、Knut Inge Fostervold、Petter Bae Brandtzaeg（2021）。[My Chatbot Companion - a Study of Human-Chatbot Relationships](https://doi.org/10.1016/j.ijhcs.2021.102601)。《International Journal of Human–Computer Studies》，149，102601。PDF物理第3页，§3。[作者公开全文](https://www.researchgate.net/profile/Asbjorn-Folstad/publication/348707261_My_Chatbot_Companion_-_a_Study_of_Human-Chatbot_Relationships/links/60192af2299bf1b33e407ef3/My-Chatbot-Companion-a-Study-of-Human-Chatbot-Relationships.pdf)共14页，以下页码对应这一版本。
 
 [^auto2]: Skjuve等（2021），[原论文](https://doi.org/10.1016/j.ijhcs.2021.102601)，PDF物理第7页，§6.2.3.1中的Self-disclosure及ID16的叙述。
 
@@ -196,4 +206,20 @@ Guy Laban 等人开展的另一项研究让39名参与者在五周内通过 Zoom
 
 [^companionLimits]: Jeong 等（2023），PDF 第5–6页第3.2–3.3节、第8–12页第4–6节、第20–21页图3–4及第23–24页表1–2。
 
-[^laban]: Guy Laban 等。[Building Long-Term Human–Robot Relationships: Examining Disclosure, Perception and Well-Being Across Time](https://link.springer.com/article/10.1007/s12369-023-01076-z)。International Journal of Social Robotics，16，1–27，2023年11月30日在线发表，2024年卷期。见第3.1、3.2.1、3.3、3.5.2、4.1.1–4.1.3节及第5节。卷期PDF物理第9页（印刷第961页）为§3.5.2，第11–12页（印刷第963–964页）为§4.1.2–4.1.3及表2。时长系数在§4.1.2正文为2.10，在表2为2.09。
+[^laban]: Guy Laban 等。[Building Long-Term Human–Robot Relationships: Examining Disclosure, Perception and Well-Being Across Time](https://link.springer.com/article/10.1007/s12369-023-01076-z)。International Journal of Social Robotics，16，953–979，2023年11月30日在线发表，2024年卷期。出版网页列为1–27页，卷期页码以正式PDF为准。见第3.1、3.2.1、3.3、3.5.2、4.1.1–4.1.3节及第5节。卷期PDF物理第9页（印刷第961页）为§3.5.2，第11–12页（印刷第963–964页）为§4.1.2–4.1.3及表2。时长系数在§4.1.2正文为2.10，在表2为2.09。
+
+[^inbox7e2b6bf81]: Jocelyn Shen、Audrey Lee、Sharifa Alghowinem、River Adkins、Cynthia Breazeal、Hae Won Park（2025）。[Social Robots as Social Proxies for Fostering Connection and Empathy Towards Humanity](https://doi.org/10.1109/HRI61500.2025.10973992)。PDF 第2页，III-A. Design Principles / D2。
+
+[^proxy1]: Shen等（2025），[会议论文](https://doi.org/10.1109/HRI61500.2025.10973992)，PDF物理第2—3页（印刷第990—991页），III-A的D2及III-B的暖场、故事分享阶段，物理第5页（印刷第993页），V-B的日记与居家使用安排。
+
+[^proxy2]: Shen等（2025），[会议论文](https://doi.org/10.1109/HRI61500.2025.10973992)，PDF物理第3—4页（印刷第991—992页），图2、III-B、IV-B，故事分享示例、检索与反思流程。
+
+[^proxy3]: Shen等（2025），[会议论文](https://doi.org/10.1109/HRI61500.2025.10973992)，PDF物理第4—5页（印刷第992—993页），V-A、表I及V-B，招募、退出、完成样本及故事归属的组间操纵。
+
+[^proxy4]: Shen等（2025），[作者公开预印本 arXiv:2502.00221v1](https://arxiv.org/pdf/2502.00221v1)，PDF物理第12页，附录A，社会代理条件下介绍三篇故事的首轮对话提示。
+
+[^proxy5]: Shen等（2025），[会议论文](https://doi.org/10.1109/HRI61500.2025.10973992)，PDF物理第5—7页（印刷第993—995页），V-B、V-C1—2、表II、VI-Ba，访谈程序、测量对象、积极特质主题及P03、P15的陈述。
+
+[^proxy6]: Shen等（2025），[作者公开预印本 arXiv:2502.00221v1](https://arxiv.org/pdf/2502.00221v1)，PDF物理第16页，表III“Full codebook with definitions”，judgement-free与active listening两项编码的定义。
+
+[^proxy7]: Shen等（2025），[会议论文](https://doi.org/10.1109/HRI61500.2025.10973992)，PDF物理第8页（印刷第996页），VIII的D2，参与者披露意愿与信息用途透明度建议。
