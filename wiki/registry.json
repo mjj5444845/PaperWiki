@@ -11,8 +11,8 @@
     "redirects": "aliases redirect to canonical entity; concept takes priority over ambiguous paper short names; all aliases presently unique"
   },
   "counts": {
-    "papers": 95,
-    "concepts": 252,
+    "papers": 96,
+    "concepts": 253,
     "bibliographic_citation_edges": 24,
     "concept_candidates": 122
   },
@@ -2514,7 +2514,8 @@
         "P30f03f8d7536",
         "P39689e8b71c5",
         "P2279cafd0d55",
-        "P18a2c550f9d4"
+        "P18a2c550f9d4",
+        "Pab030ea8176e"
       ],
       "inclusion_criterion": "essential_prerequisite",
       "inclusion_rationale": "理解P08的核心问题、方法或结果所需的稳定前置概念；不宣称由该论文首创。",
@@ -8641,7 +8642,8 @@
       "appears_in_papers": [
         "P2279cafd0d55",
         "Pf4a3bd044629",
-        "P7e2b6bf8e52c"
+        "P7e2b6bf8e52c",
+        "Pab030ea8176e"
       ],
       "field": "人类与机器人交互",
       "markdown_path": "concepts/Cad6db9c39638.md",
@@ -9803,6 +9805,59 @@
       ],
       "cites_papers": [],
       "source_sha256": "f6210eb43d081853c5f9ab257ebd4cfeeb171169dd180dfc54522944ad186b07",
+      "collections": [
+        "comprehensive-exam"
+      ]
+    },
+    {
+      "id": "C7ca9107d16c7",
+      "canonical_name": "欺骗",
+      "type": "概念",
+      "aliases": [
+        "deception"
+      ],
+      "appears_in_papers": [
+        "Pab030ea8176e"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "concepts/C7ca9107d16c7.md",
+      "html_path": "concepts/C7ca9107d16c7.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "Abstract",
+          "quote": "By focusing on the deceived rather than the deceiver, we propose that false beliefs can be cre-\nated in the absence of intention."
+        },
+        {
+          "page": 2,
+          "section": "Deception without intention",
+          "quote": "We agree with Bok that intention is not a necessary \ncondition for a deception to have occurred."
+        }
+      ],
+      "source_sha256": "ab030ea8176ea73d0e7f39d06a69c935efff6f3a40e40b8228d0bf5a695b928d"
+    },
+    {
+      "id": "Pab030ea8176e",
+      "canonical_name": "We need to talk about deception in social robotics!",
+      "type": "论文",
+      "aliases": [
+        "我们需要谈谈社会机器人中的欺骗！"
+      ],
+      "appears_in_papers": [
+        "Pab030ea8176e"
+      ],
+      "field": "人类与机器人交互",
+      "markdown_path": "papers/Pab030ea8176e.md",
+      "html_path": "papers/Pab030ea8176e.html",
+      "evidence": [
+        {
+          "page": 1,
+          "section": "标题",
+          "quote": "We need to talk about deception in social robotics!"
+        }
+      ],
+      "cites_papers": [],
+      "source_sha256": "ab030ea8176ea73d0e7f39d06a69c935efff6f3a40e40b8228d0bf5a695b928d",
       "collections": [
         "comprehensive-exam"
       ]
